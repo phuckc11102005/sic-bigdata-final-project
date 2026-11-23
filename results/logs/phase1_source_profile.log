@@ -1,0 +1,19 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/23 05:49:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+PROFILED yellow_tripdata_2024-01.parquet: rows=2,964,624, columns=19
+PROFILED yellow_tripdata_2024-02.parquet: rows=3,007,526, columns=19
+PROFILED yellow_tripdata_2024-03.parquet: rows=3,582,628, columns=19
+PROFILED yellow_tripdata_2024-04.parquet: rows=3,514,289, columns=19
+PROFILED yellow_tripdata_2024-05.parquet: rows=3,723,833, columns=19
+PROFILED yellow_tripdata_2024-06.parquet: rows=3,539,193, columns=19
+PROFILED yellow_tripdata_2024-07.parquet: rows=3,076,903, columns=19
+PROFILED yellow_tripdata_2024-08.parquet: rows=2,979,183, columns=19
+PROFILED yellow_tripdata_2024-09.parquet: rows=3,633,030, columns=19
+PROFILED yellow_tripdata_2024-10.parquet: rows=3,833,771, columns=19
+PROFILED yellow_tripdata_2024-11.parquet: rows=3,646,369, columns=19
+PROFILED yellow_tripdata_2024-12.parquet: rows=3,668,371, columns=19
+PROFILED taxi_zone_lookup.csv: rows=265, columns=4
+SUMMARY trip_months=12 rows=41,169,720 bytes=693,001,713 profile=data/metadata/observed_source_profile.json

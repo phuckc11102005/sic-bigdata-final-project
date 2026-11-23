@@ -1,0 +1,1288 @@
+{
+  "profiled_at_utc": "2026-11-23T05:49:35.502616+00:00",
+  "engine": "Apache Spark local[4]",
+  "source_manifest": "data/metadata/acquisition_manifest.json",
+  "verified_file_count": 13,
+  "trip_month_file_count": 12,
+  "trip_row_count": 41169720,
+  "trip_file_bytes": 693001713,
+  "files": [
+    {
+      "name": "yellow_tripdata_2024-01.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 49961641,
+      "sha256_verified": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+      "row_count": 2964624,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-02.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 50349284,
+      "sha256_verified": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+      "row_count": 3007526,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-03.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 60078280,
+      "sha256_verified": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+      "row_count": 3582628,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-04.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 59133625,
+      "sha256_verified": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+      "row_count": 3514289,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-05.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 62553128,
+      "sha256_verified": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+      "row_count": 3723833,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-06.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 59859922,
+      "sha256_verified": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+      "row_count": 3539193,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-07.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 52299432,
+      "sha256_verified": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+      "row_count": 3076903,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-08.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 51067350,
+      "sha256_verified": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+      "row_count": 2979183,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-09.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 61170186,
+      "sha256_verified": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+      "row_count": 3633030,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-10.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 64346071,
+      "sha256_verified": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+      "row_count": 3833771,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-11.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 60658709,
+      "sha256_verified": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+      "row_count": 3646369,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "yellow_tripdata_2024-12.parquet",
+      "kind": "yellow_taxi_trip_records",
+      "bytes": 61524085,
+      "sha256_verified": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78",
+      "row_count": 3668371,
+      "columns": [
+        {
+          "name": "VendorID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "tpep_pickup_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "tpep_dropoff_datetime",
+          "type": "timestamp_ntz",
+          "nullable": true
+        },
+        {
+          "name": "passenger_count",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "trip_distance",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "RatecodeID",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "store_and_fwd_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "PULocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "DOLocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "payment_type",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "fare_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "extra",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "mta_tax",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tip_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "tolls_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "improvement_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_amount",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "congestion_surcharge",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Airport_fee",
+          "type": "double",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "taxi_zone_lookup.csv",
+      "kind": "taxi_zone_lookup",
+      "bytes": 12331,
+      "sha256_verified": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+      "row_count": 265,
+      "columns": [
+        {
+          "name": "LocationID",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Borough",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Zone",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "service_zone",
+          "type": "string",
+          "nullable": true
+        }
+      ]
+    }
+  ]
+}

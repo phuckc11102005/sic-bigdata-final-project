@@ -1,0 +1,18 @@
+services:
+  spark:
+    image: apache/spark:4.3.0-java21-python3
+    working_dir: /workspace
+    command: ["bash", "-lc", "sleep infinity"]
+    init: true
+    stdin_open: true
+    tty: true
+    cpus: 4.0
+    mem_limit: 8g
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONPATH: /opt/spark/python/lib/pyspark.zip:/opt/spark/python/lib/py4j-0.10.9.9-src.zip
+      SPARK_HOME: /opt/spark
+      SPARK_LOCAL_IP: "127.0.0.1"
+      PATH: /opt/spark/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    volumes:
+      - .:/workspace

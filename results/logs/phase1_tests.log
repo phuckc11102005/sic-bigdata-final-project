@@ -1,0 +1,10 @@
+test_all_downloaded_files_match_recorded_hash_and_size (test_source_profile.SourceProfileTests) ... ok
+test_manifest_contains_complete_2024_scope (test_source_profile.SourceProfileTests) ... ok
+test_monthly_schema_is_consistent_and_contains_required_fields (test_source_profile.SourceProfileTests) ... ok
+test_trip_profiles_cover_each_month_and_reconcile_rows (test_source_profile.SourceProfileTests) ... ok
+test_zone_lookup_profile_is_readable (test_source_profile.SourceProfileTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.237s
+
+OK
