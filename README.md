@@ -8,7 +8,7 @@
 - Đã tải 12 tệp Parquet và bảng zone lookup từ trang chính thức TLC.
 - Đã dùng Spark 4.3.0 local để đếm **41,169,720 dòng** taxi, đọc được schema thống nhất 19 cột; lookup có 265 dòng, 4 cột. Raw trip data chiếm 693,001,713 byte.
 - SHA-256, URL, thời điểm tải, byte, schema và row count được lưu trong `data/metadata/`.
-- ETL Silver/Gold, dashboard, benchmark và báo cáo cuối: **NOT RUN**.
+- Silver ETL đã chạy và kiểm tra trên đủ 12 tháng: 41,169,720 dòng nguồn, 41,155,786 accepted, 13,934 quarantine. Gold, dashboard, benchmark so sánh và báo cáo cuối: **NOT RUN**.
 - Spark chạy local trong một máy Windows, không phải cụm nhiều node.
 
 ## Kiến trúc
@@ -42,7 +42,7 @@ TLC cho biết dữ liệu do nhà cung cấp công nghệ gửi và TLC không 
 
 - Windows 11 với Docker Desktop Linux containers/WSL 2 đang chạy.
 - Ít nhất 4 CPU khả dụng và 8 GB RAM cho Spark container; máy kiểm tra có 12 logical processors, RAM 15.7 GB.
-- Khoảng 1 GB trống cho raw và profile; cần thêm dung lượng cho Silver/Gold và output benchmark.
+- Ít nhất khoảng 4 GB trống để chứa raw, Silver (đã sinh thực tế khoảng 1.09 GB) và staging khi chạy lại; Gold và benchmark cần thêm dung lượng.
 - Git để quản lý mã. Không cần cài Python/Java/Spark riêng trên host.
 
 ## Cài đặt và lấy dữ liệu
@@ -54,9 +54,13 @@ docker compose config --quiet
 docker compose up -d
 docker compose exec spark python3 /workspace/scripts/acquire_data.py
 docker compose exec spark python3 /workspace/src/nyc_taxi/profile_sources.py
+docker compose exec spark python3 /workspace/scripts/run_silver_etl.py --month 1
+# Chỉ chạy toàn năm sau khi pilot một tháng đạt kiểm thử
+docker compose exec spark python3 /workspace/scripts/run_silver_etl.py --all
 ```
 
 Script tải file thiếu, tiếp tục file `.part` nếu máy chủ hỗ trợ HTTP Range, và ghi URL/thời gian/bytes/SHA-256 vào `data/metadata/acquisition_manifest.json`. Spark profile kiểm tra hash, row count và schema trong `data/metadata/observed_source_profile.json`. Raw data nằm trong `data/raw/` và bị Git ignore.
+Silver ETL đọc từng file Parquet tháng, ghi accepted/rejected theo `data/silver/year=2024/month=MM/`, ghi thống kê thực tế vào `results/metrics/` và publish partition tháng theo staging/overwrite để chạy lại không append dữ liệu.
 
 ## Kiểm thử
 
@@ -64,11 +68,13 @@ Script tải file thiếu, tiếp tục file `.part` nếu máy chủ hỗ trợ
 docker compose exec spark python3 -m unittest discover -s /workspace/tests -v
 ```
 
-Các bước ETL và benchmark sẽ được bổ sung sau khi quy tắc chất lượng được chốt bằng schema thực tế. Chưa có kết quả nào được tạo giả.
+Các bài kiểm thử gồm kiểm tra manifest/schema nguồn, unit test quy tắc Silver, đối soát 12 tháng và đọc lại output Parquet. Toàn năm: 41,169,720 dòng nguồn = 41,155,786 accepted + 13,934 quarantine; 4 bản sao exact duplicate được giữ trong quarantine. Mỗi năm-tháng có metrics và schema trong `results/metrics/`.
+
+Chạy đủ 12 tháng mất **957.174 giây (15 phút 57.174 giây)** (Spark local[4], container giới hạn 4 CPU/8 GB). Accepted Parquet chiếm 1,091,910,157 bytes; quarantine chiếm 1,076,271 bytes. Năm trường optional có 4,091,232 NULL mỗi trường trước xử lý (9,9375%) và 4,089,638 mỗi trường trong accepted (9,9370%); không impute. Xem `docs/TEST_REPORT.md` và `results/metrics/phase2_silver_etl.json` để biết chi tiết.
 
 ## Giới hạn và kết quả
 
-Kết quả hiện có là kiểm chứng nguồn dữ liệu và môi trường. Chưa có kết luận về chất lượng, demand pattern hay hiệu năng ETL. Local Spark không chứng minh horizontal scaling. Bản ghi TLC không đại diện toàn bộ chuyến đi trong NYC; `tip_amount` không gồm tiền tip mặt.
+Đã có kết quả chất lượng dữ liệu Silver và thời gian một lần chạy ETL đủ năm; phân tích demand, thí nghiệm scaling/định dạng, Gold và dashboard chưa chạy. Local Spark không chứng minh horizontal scaling. Bản ghi TLC không đại diện toàn bộ chuyến đi trong NYC; `tip_amount` không gồm tiền tip mặt.
 
 ## Tài liệu
 
@@ -80,4 +86,4 @@ Kết quả hiện có là kiểm chứng nguồn dữ liệu và môi trường
 
 ## GitHub
 
-Git repository cục bộ đã được khởi tạo cho milestone Phase 1 sau khi rà staged scope, secrets và file lớn. Chưa có GitHub remote. Tạo GitHub repository/push chỉ tiến hành sau khi kiểm tra đích và xác nhận tên/visibility theo hướng dẫn dự án.
+Git repository cục bộ đã tồn tại và nhánh `main` đang track `origin/main`. Phiên này không tạo repository, không commit và không push. Mọi thay đổi Phase 2 hiện vẫn là thay đổi cục bộ chưa commit.

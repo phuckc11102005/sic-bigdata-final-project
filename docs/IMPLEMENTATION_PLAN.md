@@ -13,7 +13,7 @@
 | Python 3.10 / Java 21 | Runtime của script lấy dữ liệu và Spark; cung cấp từ image, không cài riêng trên Windows. |
 | Parquet | Raw nguồn và dữ liệu phân tích dạng cột; CSV chỉ dùng cho so sánh định dạng có kiểm soát. |
 | DuckDB + Streamlit | Truy vấn Gold và dashboard sau khi pipeline sinh kết quả thực. |
-| Git | Quản lý mã/tài liệu theo các mốc; chưa khởi tạo repository. |
+| Git | Quản lý mã/tài liệu theo các mốc; repository cục bộ đã tồn tại trên `main`, đang track `origin/main`. |
 
 ## Cấu trúc thư mục mục tiêu
 
@@ -44,13 +44,13 @@ Chỉ tạo thư mục khi có artifact thực tế cần lưu; raw và kết qu
 | Giai đoạn | Công việc và đầu ra kiểm chứng | Trạng thái |
 |---|---|---|
 | 0. Khảo sát và duyệt hướng | Kiểm tra workspace/máy/tài liệu tham khảo; so sánh 5 đề tài; duyệt đề tài, phạm vi và kiến trúc. | Hoàn tất trước lượt này; xem tài liệu Phase 0. |
-| 1. Nguồn dữ liệu và môi trường chạy | Kiểm tra Docker/Spark; tải nguồn TLC; tạo manifest URL/thời gian/byte/SHA-256; Spark xác minh hash, schema, số dòng; kiểm thử nguồn. | Đang hoàn tất trong lượt này. |
-| 2. Hợp đồng dữ liệu và chất lượng | Chuẩn hóa schema, xác định quy tắc và reason code; giữ reject; kiểm tra số lượng trước/sau, zone join và khả năng chạy lại. | Chưa bắt đầu. |
-| 3. Silver và Gold | Xử lý theo tháng; tạo accepted/rejected Parquet và aggregate theo giờ/ngày/zone; lưu log và metrics; kiểm tra reconcile. | Chưa bắt đầu. |
+| 1. Nguồn dữ liệu và môi trường chạy | Kiểm tra Docker/Spark; tải nguồn TLC; tạo manifest URL/thời gian/byte/SHA-256; Spark xác minh hash, schema, số dòng; kiểm thử nguồn. | Hoàn tất; 5/5 kiểm thử nguồn đạt. |
+| 2. Hợp đồng dữ liệu và chất lượng | Chuẩn hóa schema, xác định quy tắc và reason code; giữ reject; kiểm tra số lượng trước/sau, zone join và khả năng chạy lại. | Hoàn tất; 12 tháng đã đối soát, đọc lại output đạt, 7/7 kiểm thử PASS. Xem `TEST_REPORT.md`. |
+| 3. Silver và Gold | Xử lý theo tháng; tạo accepted/rejected Parquet và aggregate theo giờ/ngày/zone; lưu log và metrics; kiểm tra reconcile. | Silver hoàn tất cho cả năm; Gold chưa bắt đầu. |
 | 4. Thực nghiệm | Chạy workload 1/3/6/12 tháng; so sánh CSV/Parquet trên cùng tháng; lưu cấu hình, thời gian, kích thước, số lần chạy và hạn chế. | Chưa bắt đầu. |
 | 5. Dashboard và bằng chứng | Dashboard lấy dữ liệu Gold thật; kiểm tra trạng thái lỗi/rỗng; chụp ảnh từ ứng dụng đang chạy. | Chưa bắt đầu. |
 | 6. Tài liệu và báo cáo | README chạy sạch; test plan/report; báo cáo và slide tiếng Việt dựa trên số liệu đã lưu. | Chưa bắt đầu. |
-| 7. Git và bàn giao | Commit cục bộ theo milestone; rà secrets/file lớn; fresh-clone check. Chỉ tạo GitHub repo/push sau khi kiểm tra đích và được duyệt riêng. | Đã khởi tạo Git cục bộ và commit Phase 1; chưa tạo remote. |
+| 7. Git và bàn giao | Commit cục bộ theo milestone; rà secrets/file lớn; fresh-clone check. Không tạo GitHub repo/push nếu chưa được xác nhận. | Repo cục bộ đang track `origin/main`; thay đổi Phase 2 chưa commit; phiên này không tạo repo hoặc push. |
 
 ## Quy tắc chuyển giai đoạn
 

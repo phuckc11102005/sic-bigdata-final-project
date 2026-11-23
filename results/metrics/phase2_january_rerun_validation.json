@@ -1,0 +1,31 @@
+{
+  "exact_full_row_comparison": "NOT VERIFIED; Java heap exhausted during comparison only",
+  "isolated_reruns": [
+    {
+      "accepted_rows": 2963736,
+      "duplicate_rows": 0,
+      "elapsed_seconds": 73.615,
+      "rejected_rows": 888,
+      "source_rows": 2964624
+    },
+    {
+      "accepted_rows": 2963736,
+      "duplicate_rows": 0,
+      "elapsed_seconds": 112.363,
+      "rejected_rows": 888,
+      "source_rows": 2964624
+    }
+  ],
+  "isolated_test_output_cleaned": true,
+  "official_partition_rerun": {
+    "accepted_rows": 2963736,
+    "duplicate_rows": 0,
+    "elapsed_seconds": 106.534,
+    "rejected_rows": 888,
+    "source_rows": 2964624
+  },
+  "rerun_counts_stable": true,
+  "rerun_validation_passed": true,
+  "staging_or_backup_leftovers": [],
+  "validated_at_utc": "2026-11-23T10:32:02.975460+00:00"
+}

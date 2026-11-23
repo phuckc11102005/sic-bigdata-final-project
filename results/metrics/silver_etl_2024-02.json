@@ -1,0 +1,367 @@
+{
+  "accepted_output": "data/silver/year=2024/month=02/accepted",
+  "accepted_output_bytes": 79367322,
+  "accepted_quality_flag_counts": {
+    "NEGATIVE_FARE_AMOUNT": 40653,
+    "NEGATIVE_TOTAL_AMOUNT": 36078,
+    "TRIP_DISTANCE_OVER_100_MILES": 71,
+    "TRIP_DURATION_OVER_24_HOURS": 12,
+    "ZERO_TRIP_DISTANCE": 67464
+  },
+  "accepted_rows": 3006707,
+  "accepted_rows_without_dropoff_zone_name": 0,
+  "accepted_rows_without_pickup_zone_name": 0,
+  "accepted_schema": [
+    {
+      "name": "vendor_id",
+      "type": "int"
+    },
+    {
+      "name": "pickup_datetime",
+      "type": "timestamp_ntz"
+    },
+    {
+      "name": "dropoff_datetime",
+      "type": "timestamp_ntz"
+    },
+    {
+      "name": "passenger_count",
+      "type": "int"
+    },
+    {
+      "name": "trip_distance",
+      "type": "double"
+    },
+    {
+      "name": "ratecode_id",
+      "type": "int"
+    },
+    {
+      "name": "store_and_fwd_flag",
+      "type": "string"
+    },
+    {
+      "name": "pickup_location_id",
+      "type": "int"
+    },
+    {
+      "name": "dropoff_location_id",
+      "type": "int"
+    },
+    {
+      "name": "payment_type",
+      "type": "int"
+    },
+    {
+      "name": "fare_amount",
+      "type": "double"
+    },
+    {
+      "name": "extra",
+      "type": "double"
+    },
+    {
+      "name": "mta_tax",
+      "type": "double"
+    },
+    {
+      "name": "tip_amount",
+      "type": "double"
+    },
+    {
+      "name": "tolls_amount",
+      "type": "double"
+    },
+    {
+      "name": "improvement_surcharge",
+      "type": "double"
+    },
+    {
+      "name": "total_amount",
+      "type": "double"
+    },
+    {
+      "name": "congestion_surcharge",
+      "type": "double"
+    },
+    {
+      "name": "airport_fee",
+      "type": "double"
+    },
+    {
+      "name": "pickup_zone_name",
+      "type": "string"
+    },
+    {
+      "name": "pickup_borough",
+      "type": "string"
+    },
+    {
+      "name": "dropoff_zone_name",
+      "type": "string"
+    },
+    {
+      "name": "dropoff_borough",
+      "type": "string"
+    },
+    {
+      "name": "source_year",
+      "type": "int"
+    },
+    {
+      "name": "source_month",
+      "type": "int"
+    },
+    {
+      "name": "pickup_date",
+      "type": "date"
+    },
+    {
+      "name": "pickup_hour",
+      "type": "int"
+    },
+    {
+      "name": "pickup_weekday",
+      "type": "int"
+    },
+    {
+      "name": "trip_duration_minutes",
+      "type": "double"
+    },
+    {
+      "name": "quality_flags",
+      "type": "array<string>"
+    }
+  ],
+  "distinct_source_rows": 3007525,
+  "elapsed_seconds": 64.847,
+  "exact_duplicate_rows": 1,
+  "full_run_elapsed_seconds": 64.847,
+  "null_counts_accepted": {
+    "airport_fee": 185547,
+    "congestion_surcharge": 185547,
+    "dropoff_datetime": 0,
+    "dropoff_location_id": 0,
+    "extra": 0,
+    "fare_amount": 0,
+    "improvement_surcharge": 0,
+    "mta_tax": 0,
+    "passenger_count": 185547,
+    "payment_type": 0,
+    "pickup_datetime": 0,
+    "pickup_location_id": 0,
+    "ratecode_id": 185547,
+    "store_and_fwd_flag": 185547,
+    "tip_amount": 0,
+    "tolls_amount": 0,
+    "total_amount": 0,
+    "trip_distance": 0,
+    "vendor_id": 0
+  },
+  "null_counts_before": {
+    "Airport_fee": 185610,
+    "DOLocationID": 0,
+    "PULocationID": 0,
+    "RatecodeID": 185610,
+    "VendorID": 0,
+    "congestion_surcharge": 185610,
+    "extra": 0,
+    "fare_amount": 0,
+    "improvement_surcharge": 0,
+    "mta_tax": 0,
+    "passenger_count": 185610,
+    "payment_type": 0,
+    "store_and_fwd_flag": 185610,
+    "tip_amount": 0,
+    "tolls_amount": 0,
+    "total_amount": 0,
+    "tpep_dropoff_datetime": 0,
+    "tpep_pickup_datetime": 0,
+    "trip_distance": 0
+  },
+  "null_rates_accepted": {
+    "airport_fee": 0.06171103469676294,
+    "congestion_surcharge": 0.06171103469676294,
+    "dropoff_datetime": 0.0,
+    "dropoff_location_id": 0.0,
+    "extra": 0.0,
+    "fare_amount": 0.0,
+    "improvement_surcharge": 0.0,
+    "mta_tax": 0.0,
+    "passenger_count": 0.06171103469676294,
+    "payment_type": 0.0,
+    "pickup_datetime": 0.0,
+    "pickup_location_id": 0.0,
+    "ratecode_id": 0.06171103469676294,
+    "store_and_fwd_flag": 0.06171103469676294,
+    "tip_amount": 0.0,
+    "tolls_amount": 0.0,
+    "total_amount": 0.0,
+    "trip_distance": 0.0,
+    "vendor_id": 0.0
+  },
+  "null_rates_before": {
+    "airport_fee": 0.061715177192150625,
+    "congestion_surcharge": 0.061715177192150625,
+    "dropoff_datetime": 0.0,
+    "dropoff_location_id": 0.0,
+    "extra": 0.0,
+    "fare_amount": 0.0,
+    "improvement_surcharge": 0.0,
+    "mta_tax": 0.0,
+    "passenger_count": 0.061715177192150625,
+    "payment_type": 0.0,
+    "pickup_datetime": 0.0,
+    "pickup_location_id": 0.0,
+    "ratecode_id": 0.061715177192150625,
+    "store_and_fwd_flag": 0.061715177192150625,
+    "tip_amount": 0.0,
+    "tolls_amount": 0.0,
+    "total_amount": 0.0,
+    "trip_distance": 0.0,
+    "vendor_id": 0.0
+  },
+  "reject_counts_by_reason": {
+    "DUPLICATE_EXACT": 1,
+    "NONPOSITIVE_TRIP_DURATION": 803,
+    "PICKUP_OUTSIDE_SOURCE_MONTH": 15
+  },
+  "reject_reconciliation_passed": true,
+  "rejected_output": "data/silver/year=2024/month=02/rejected",
+  "rejected_output_bytes": 72926,
+  "rejected_rows": 819,
+  "rejected_schema": [
+    {
+      "name": "vendor_id",
+      "type": "int"
+    },
+    {
+      "name": "pickup_datetime",
+      "type": "timestamp_ntz"
+    },
+    {
+      "name": "dropoff_datetime",
+      "type": "timestamp_ntz"
+    },
+    {
+      "name": "passenger_count",
+      "type": "int"
+    },
+    {
+      "name": "trip_distance",
+      "type": "double"
+    },
+    {
+      "name": "ratecode_id",
+      "type": "int"
+    },
+    {
+      "name": "store_and_fwd_flag",
+      "type": "string"
+    },
+    {
+      "name": "pickup_location_id",
+      "type": "int"
+    },
+    {
+      "name": "dropoff_location_id",
+      "type": "int"
+    },
+    {
+      "name": "payment_type",
+      "type": "int"
+    },
+    {
+      "name": "fare_amount",
+      "type": "double"
+    },
+    {
+      "name": "extra",
+      "type": "double"
+    },
+    {
+      "name": "mta_tax",
+      "type": "double"
+    },
+    {
+      "name": "tip_amount",
+      "type": "double"
+    },
+    {
+      "name": "tolls_amount",
+      "type": "double"
+    },
+    {
+      "name": "improvement_surcharge",
+      "type": "double"
+    },
+    {
+      "name": "total_amount",
+      "type": "double"
+    },
+    {
+      "name": "congestion_surcharge",
+      "type": "double"
+    },
+    {
+      "name": "airport_fee",
+      "type": "double"
+    },
+    {
+      "name": "pickup_zone_name",
+      "type": "string"
+    },
+    {
+      "name": "pickup_borough",
+      "type": "string"
+    },
+    {
+      "name": "dropoff_zone_name",
+      "type": "string"
+    },
+    {
+      "name": "dropoff_borough",
+      "type": "string"
+    },
+    {
+      "name": "source_year",
+      "type": "int"
+    },
+    {
+      "name": "source_month",
+      "type": "int"
+    },
+    {
+      "name": "pickup_date",
+      "type": "date"
+    },
+    {
+      "name": "pickup_hour",
+      "type": "int"
+    },
+    {
+      "name": "pickup_weekday",
+      "type": "int"
+    },
+    {
+      "name": "trip_duration_minutes",
+      "type": "double"
+    },
+    {
+      "name": "quality_reasons",
+      "type": "array<string>"
+    },
+    {
+      "name": "quality_flags",
+      "type": "array<string>"
+    }
+  ],
+  "rejected_unique_rows": 818,
+  "row_reconciliation_passed": true,
+  "source_bytes": 50349284,
+  "source_file": "yellow_tripdata_2024-02.parquet",
+  "source_month": 2,
+  "source_rows": 3007526,
+  "source_year": 2024,
+  "zone_lookup_rows": 265
+}

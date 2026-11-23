@@ -1,6 +1,6 @@
 # System Architecture
 
-**Status:** Approved design, finalized 2026-11-23. Acquisition and source profiling are implemented; ETL, serving and experiments remain pending.
+**Status:** Approved design, finalized 2026-11-23. Acquisition, source profiling, and Silver ETL are implemented. Gold, serving, and broader experiments remain pending.
 
 ## Components
 
@@ -10,7 +10,7 @@
 | Python acquisition/manifest script | Fetches twelve approved monthly files and lookup; records URL, date, bytes and SHA-256. Spark profiler records row counts and observed schema. |
 | Docker Compose Spark service | Spark 4.3.0 / Python 3.10 / Java 21, local mode, 4 CPU and 8 GB RAM limit. |
 | Bronze | Source-aligned raw files kept unchanged outside Git. |
-| Silver | Typed records and derived fields; rejected records retained with reason codes. |
+| Silver | Typed, zone-enriched records and derived fields; rejected records retained with reason codes. |
 | Gold | Aggregates by month, pickup hour/weekday and pickup/drop-off zones; quality summaries. |
 | Parquet | Source and analytical storage. CSV is produced only for one controlled format comparison. |
 | DuckDB + Streamlit | Local SQL over Gold Parquet and dashboard serving, after pipeline output exists. |
@@ -24,8 +24,8 @@ data/
   raw/tlc_yellow_2024/taxi_zone_lookup.csv
   metadata/acquisition_manifest.json
   metadata/observed_source_profile.json
-  silver/valid/year=2024/month=MM/...
-  silver/rejected/year=2024/month=MM/...
+  silver/year=2024/month=MM/accepted/...
+  silver/year=2024/month=MM/rejected/...
   gold/trips_by_hour/year=2024/month=MM/...
   gold/trips_by_zone/year=2024/month=MM/...
   gold/quality/year=2024/month=MM/...
@@ -40,17 +40,17 @@ Raw and generated data are excluded from Git. The source tree and configuration 
 2. Inspect each monthly Parquet schema and compare required fields to the TLC dictionary.
 3. Fail clearly if required columns are missing or incompatible.
 4. Add source-month metadata; parse/cast into Silver without altering raw inputs.
-5. Apply named quality checks; retain rejects and reason codes.
-6. Join pickup/drop-off zone IDs to the official lookup and count unmatched IDs.
-7. Write accepted/rejected data and Gold aggregates as Parquet, partitioning by year/month where useful.
-8. Persist row reconciliation, quality counts, settings, runtime and output sizes.
-9. Dashboard queries Gold only and labels period and aggregation level.
+5. Apply named quality checks; retain rejects and reason codes, and preserve optional NULLs.
+6. Join pickup/drop-off zone IDs to the official lookup; reject unknown IDs and count unmatched accepted rows.
+7. Write accepted/rejected Silver Parquet to a staging directory, then publish the complete month by directory rename; reruns replace that month.
+8. Persist row reconciliation, per-column NULL rates, quality counts, output schemas, runtime and output sizes.
+9. Build Gold aggregates and serve them only after Silver outputs pass reconciliation.
 
 ## Runtime and recovery
 
 - Run one local Spark job at a time in a container capped at 4 CPU and 8 GB memory.
 - Process monthly inputs in batches; use deterministic, rerunnable outputs and write to a temporary target before publishing a completed output.
-- Keep raw files so processing can be repeated. Log monthly progress so a failed run can resume without rewriting completed months.
+- Keep raw files so processing can be repeated. Run one month with `--month N` to retry or continue from a specific month; `--all` intentionally rewrites all twelve monthly outputs.
 - Do not collect trip-level data to the Spark driver; aggregate in Spark before serving.
 - No HDFS, cluster manager, Kafka, Hive or ML runtime is included.
 
