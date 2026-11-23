@@ -50,7 +50,7 @@ Chỉ tạo thư mục khi có artifact thực tế cần lưu; raw và kết qu
 | 4. Thực nghiệm | Chạy workload 1/3/6/12 tháng; so sánh CSV/Parquet trên cùng tháng; lưu cấu hình, thời gian, kích thước, số lần chạy và hạn chế. | Chưa bắt đầu. |
 | 5. Dashboard và bằng chứng | Dashboard lấy dữ liệu Gold thật; kiểm tra trạng thái lỗi/rỗng; chụp ảnh từ ứng dụng đang chạy. | Chưa bắt đầu. |
 | 6. Tài liệu và báo cáo | README chạy sạch; test plan/report; báo cáo và slide tiếng Việt dựa trên số liệu đã lưu. | Chưa bắt đầu. |
-| 7. Git và bàn giao | Commit cục bộ theo milestone; rà secrets/file lớn; fresh-clone check. Chỉ tạo GitHub repo/push sau khi kiểm tra đích và được duyệt riêng. | Đã khởi tạo Git cục bộ; commit Phase 1 đang được tạo. |
+| 7. Git và bàn giao | Commit cục bộ theo milestone; rà secrets/file lớn; fresh-clone check. Chỉ tạo GitHub repo/push sau khi kiểm tra đích và được duyệt riêng. | Đã khởi tạo Git cục bộ và commit Phase 1; chưa tạo remote. |
 
 ## Quy tắc chuyển giai đoạn
 

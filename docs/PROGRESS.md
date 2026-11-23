@@ -43,9 +43,10 @@ Raw source files are present locally under `data/raw/tlc_yellow_2024/` and exclu
 
 ## Git and GitHub
 
-- Local Git repository initialized for this milestone after staged-scope, secret-pattern and large-file checks; references/raw files remain excluded.
-- GitHub remote/repository: none. No push performed. Before any GitHub creation, check auth/status and inspect target; request separate approval for destination/visibility as instructed in the master brief.
-- Latest commit: none.
+- Local Git repository initialized for this milestone; references/raw files and the internal master instruction file are excluded. Staged diff check passed. Secret-pattern scan found no credential-like assignments; scan hits were documentation prose only. No project files larger than 10 MiB were included.
+- GitHub CLI authentication is available; no remote or repository is configured/created, and no push was performed. Before any GitHub creation, inspect the destination and obtain approval for repository name/visibility as instructed in the master brief.
+- Phase 1 implementation commit: `707e6c5 feat: add TLC data acquisition and source profiling`.
+- Latest commit after closing this phase: `docs: record Phase 1 evidence and status`.
 
 ## Blockers and next actions
 
