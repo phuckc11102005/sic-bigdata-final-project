@@ -1,0 +1,329 @@
+{
+  "accepted_missing_zone_names": 0,
+  "accepted_nonpositive_duration_rows": 0,
+  "accepted_null_quality_flags": 0,
+  "accepted_rows": 41155786,
+  "accepted_schema": [
+    {
+      "name": "vendor_id",
+      "type": "int"
+    },
+    {
+      "name": "pickup_datetime",
+      "type": "timestamp_ntz"
+    },
+    {
+      "name": "dropoff_datetime",
+      "type": "timestamp_ntz"
+    },
+    {
+      "name": "passenger_count",
+      "type": "int"
+    },
+    {
+      "name": "trip_distance",
+      "type": "double"
+    },
+    {
+      "name": "ratecode_id",
+      "type": "int"
+    },
+    {
+      "name": "store_and_fwd_flag",
+      "type": "string"
+    },
+    {
+      "name": "pickup_location_id",
+      "type": "int"
+    },
+    {
+      "name": "dropoff_location_id",
+      "type": "int"
+    },
+    {
+      "name": "payment_type",
+      "type": "int"
+    },
+    {
+      "name": "fare_amount",
+      "type": "double"
+    },
+    {
+      "name": "extra",
+      "type": "double"
+    },
+    {
+      "name": "mta_tax",
+      "type": "double"
+    },
+    {
+      "name": "tip_amount",
+      "type": "double"
+    },
+    {
+      "name": "tolls_amount",
+      "type": "double"
+    },
+    {
+      "name": "improvement_surcharge",
+      "type": "double"
+    },
+    {
+      "name": "total_amount",
+      "type": "double"
+    },
+    {
+      "name": "congestion_surcharge",
+      "type": "double"
+    },
+    {
+      "name": "airport_fee",
+      "type": "double"
+    },
+    {
+      "name": "pickup_zone_name",
+      "type": "string"
+    },
+    {
+      "name": "pickup_borough",
+      "type": "string"
+    },
+    {
+      "name": "dropoff_zone_name",
+      "type": "string"
+    },
+    {
+      "name": "dropoff_borough",
+      "type": "string"
+    },
+    {
+      "name": "source_year",
+      "type": "int"
+    },
+    {
+      "name": "source_month",
+      "type": "int"
+    },
+    {
+      "name": "pickup_date",
+      "type": "date"
+    },
+    {
+      "name": "pickup_hour",
+      "type": "int"
+    },
+    {
+      "name": "pickup_weekday",
+      "type": "int"
+    },
+    {
+      "name": "trip_duration_minutes",
+      "type": "double"
+    },
+    {
+      "name": "quality_flags",
+      "type": "array<string>"
+    }
+  ],
+  "accepted_source_month_mismatch_rows": 0,
+  "engine": "Apache Spark local[4]",
+  "matches_full_etl_metrics": true,
+  "months": [
+    {
+      "accepted_rows": 2963736,
+      "month": 1,
+      "rejected_rows": 888
+    },
+    {
+      "accepted_rows": 3006707,
+      "month": 2,
+      "rejected_rows": 819
+    },
+    {
+      "accepted_rows": 3581477,
+      "month": 3,
+      "rejected_rows": 1151
+    },
+    {
+      "accepted_rows": 3513191,
+      "month": 4,
+      "rejected_rows": 1098
+    },
+    {
+      "accepted_rows": 3722653,
+      "month": 5,
+      "rejected_rows": 1180
+    },
+    {
+      "accepted_rows": 3538002,
+      "month": 6,
+      "rejected_rows": 1191
+    },
+    {
+      "accepted_rows": 3075787,
+      "month": 7,
+      "rejected_rows": 1116
+    },
+    {
+      "accepted_rows": 2978114,
+      "month": 8,
+      "rejected_rows": 1069
+    },
+    {
+      "accepted_rows": 3631820,
+      "month": 9,
+      "rejected_rows": 1210
+    },
+    {
+      "accepted_rows": 3832727,
+      "month": 10,
+      "rejected_rows": 1044
+    },
+    {
+      "accepted_rows": 3644458,
+      "month": 11,
+      "rejected_rows": 1911
+    },
+    {
+      "accepted_rows": 3667114,
+      "month": 12,
+      "rejected_rows": 1257
+    }
+  ],
+  "reject_counts_by_reason": {
+    "DUPLICATE_EXACT": 4,
+    "NONPOSITIVE_TRIP_DURATION": 13510,
+    "PICKUP_OUTSIDE_SOURCE_MONTH": 420
+  },
+  "rejected_rows": 13934,
+  "rejected_rows_missing_reason": 0,
+  "rejected_schema": [
+    {
+      "name": "vendor_id",
+      "type": "int"
+    },
+    {
+      "name": "pickup_datetime",
+      "type": "timestamp_ntz"
+    },
+    {
+      "name": "dropoff_datetime",
+      "type": "timestamp_ntz"
+    },
+    {
+      "name": "passenger_count",
+      "type": "int"
+    },
+    {
+      "name": "trip_distance",
+      "type": "double"
+    },
+    {
+      "name": "ratecode_id",
+      "type": "int"
+    },
+    {
+      "name": "store_and_fwd_flag",
+      "type": "string"
+    },
+    {
+      "name": "pickup_location_id",
+      "type": "int"
+    },
+    {
+      "name": "dropoff_location_id",
+      "type": "int"
+    },
+    {
+      "name": "payment_type",
+      "type": "int"
+    },
+    {
+      "name": "fare_amount",
+      "type": "double"
+    },
+    {
+      "name": "extra",
+      "type": "double"
+    },
+    {
+      "name": "mta_tax",
+      "type": "double"
+    },
+    {
+      "name": "tip_amount",
+      "type": "double"
+    },
+    {
+      "name": "tolls_amount",
+      "type": "double"
+    },
+    {
+      "name": "improvement_surcharge",
+      "type": "double"
+    },
+    {
+      "name": "total_amount",
+      "type": "double"
+    },
+    {
+      "name": "congestion_surcharge",
+      "type": "double"
+    },
+    {
+      "name": "airport_fee",
+      "type": "double"
+    },
+    {
+      "name": "pickup_zone_name",
+      "type": "string"
+    },
+    {
+      "name": "pickup_borough",
+      "type": "string"
+    },
+    {
+      "name": "dropoff_zone_name",
+      "type": "string"
+    },
+    {
+      "name": "dropoff_borough",
+      "type": "string"
+    },
+    {
+      "name": "source_year",
+      "type": "int"
+    },
+    {
+      "name": "source_month",
+      "type": "int"
+    },
+    {
+      "name": "pickup_date",
+      "type": "date"
+    },
+    {
+      "name": "pickup_hour",
+      "type": "int"
+    },
+    {
+      "name": "pickup_weekday",
+      "type": "int"
+    },
+    {
+      "name": "trip_duration_minutes",
+      "type": "double"
+    },
+    {
+      "name": "quality_reasons",
+      "type": "array<string>"
+    },
+    {
+      "name": "quality_flags",
+      "type": "array<string>"
+    }
+  ],
+  "source_rows_reconciled": 41169720,
+  "validated_at_utc": "2026-11-23T10:18:44.082292+00:00",
+  "validation_elapsed_seconds": 14.902
+}

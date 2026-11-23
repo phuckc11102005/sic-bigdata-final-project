@@ -1,56 +1,56 @@
 # Project Progress
 
-**Current phase:** Phase 1 — source acquisition and environment verification complete; phase 2 data-quality contract is next.
+**Current phase:** Phase 2 — Silver data cleaning and validation complete. Phase 3 — Gold analytics is next.
 **Updated:** 2026-11-23.
 
-## Completed before this implementation turn
+## Completed
 
-- Read master instructions; surveyed workspace, hardware and tools.
-- Reviewed the accessible project reference artifacts and clearly marked PDF materials that could not be reviewed.
-- Compared five topics; NYC Yellow Taxi 2024 and the initial architecture were approved.
-- Installed Docker Desktop/WSL in the previous setup work and prepared the Spark Compose service.
-- Finalized proposal, architecture, data flow, logical dictionary, technology stack and dataset card.
+### Phase 1 — source and environment
 
-## Completed in Phase 1
+- Acquired the 12 official TLC 2024 Yellow Taxi Parquet files and zone lookup; source hashes, bytes, schemas, and row counts are recorded.
+- Profiled all monthly schemas with Spark: 19 consistent source fields, 41,169,720 trip rows, and 265 lookup rows.
+- Verified source acquisition and profiling with 5/5 tests.
 
-- Rechecked OS/resources and actual runtime. Docker Desktop had been stopped; started the existing installation and started the Compose service. Verified Java 21.0.13, Python 3.10.12, Spark/PySpark 4.3.0.
-- Created a reproducible TLC acquisition script. Downloaded all 12 Yellow Taxi 2024 monthly Parquet files and official zone lookup. Recorded official URLs, UTC acquisition times, HTTP statuses, byte sizes and SHA-256 hashes.
-- Spark `local[4]` verified every file checksum and profiled all source files. Twelve trip files have one consistent 19-column physical schema.
-- Observed 41,169,720 taxi rows in 693,001,713 trip-file bytes. Lookup has 265 rows and 4 columns (12,331 bytes).
-- Added five source acquisition/profile regression tests; all five passed, including recomputing all 13 SHA-256 values.
-- Updated the Vietnamese-facing README, implementation plan, environment report, dataset card, data dictionary, architecture and progress documents.
-- Added `.gitignore` rules for raw/reference data, local config, credentials and generated ETL outputs.
+### Phase 2 — Silver contract and processing
 
-## Current artifacts
+- Inspected actual January data before defining reject rules, optional NULL treatment, duplicate handling, and anomaly flags. Full rules and reason codes are in `docs/DATA_DICTIONARY.md`.
+- Implemented `src/nyc_taxi/silver_etl.py` and `scripts/run_silver_etl.py`: Spark schema contract, lowercase typed Silver fields, timestamp/duration/calendar derivations, zone enrichment, exact-duplicate quarantine, reject reasons, non-blocking quality flags, per-month metrics, and staging/overwrite publishing.
+- January pilot passed row reconciliation; then processed all 12 months. A fresh Spark read of all output Parquet confirmed schemas and aggregate counts.
+- Final regression/unit suite: **7/7 PASS in 13.942 seconds**.
 
-- `scripts/acquire_data.py`
-- `src/nyc_taxi/profile_sources.py`
-- `tests/test_source_profile.py`
-- `data/metadata/acquisition_manifest.json`
-- `data/metadata/observed_source_profile.json`
-- `results/logs/phase1_tests.log`
-- `docs/IMPLEMENTATION_PLAN.md`
-- `README.md`
+## Full-year Silver results
 
-Raw source files are present locally under `data/raw/tlc_yellow_2024/` and excluded from Git.
+- Input: **41,169,720** rows.
+- Accepted: **41,155,786** rows.
+- Quarantined: **13,934** rows; **4** exact duplicate copies retained with reason codes.
+- Reconciliation: `41,169,720 = 41,155,786 + 13,934`, and each month reconciles.
+- Reject reasons: 13,510 nonpositive durations; 420 pickups outside the source month; 4 exact duplicate copies.
+- Five optional fields each had 4,091,232 NULLs before cleaning (9.9375%) and 4,089,638 among accepted rows (9.9370%); values were not imputed.
+- Accepted zones were fully mapped; no accepted rows had invalid duration/month membership; all quarantine rows had reasons.
+- Accepted output: 1,091,910,157 bytes. Quarantine output: 1,076,271 bytes.
+- Full-year pipeline elapsed: **957.174 seconds** (15 min 57.174 sec), Spark local[4], container cap 4 CPU / 8 GB. This is a local single-machine result, not a cluster/scaling claim.
+- Outputs: `data/silver/year=2024/month=MM/{accepted,rejected}/`.
+- Evidence: `results/logs/phase2_full_etl.log`, `results/logs/phase2_silver_validation.log`, `results/metrics/phase2_silver_etl.json`, `results/metrics/phase2_silver_validation.json`, `results/metrics/phase2_january_rerun_validation.json`.
 
-## Tests and evidence
+## Known issues and risks
 
-- Acquisition: 13 direct TLC source files downloaded; HTTP 200; manifest saved.
-- Spark profiling: PASS — 12 monthly Parquet files and lookup opened; 41,169,720 trip rows counted; identical monthly schema observed.
-- `python3 -m unittest discover -s /workspace/tests -v`: **PASS, 5/5 tests**, log at `results/logs/phase1_tests.log`.
-- Silver/Gold pipeline, business quality rules, benchmark, dashboard and report: **NOT RUN**.
+- A full-row exact comparison attempt for rerun testing exhausted Java heap during the comparison shuffle; both ETL reruns completed with identical counts. Staging/overwrite was separately exercised twice, with stable counts and no leftover staging/backup directories. Exact whole-output equality is not claimed.
+- Five optional fields remain roughly 9.94% NULL. Do not silently impute them in Gold; use field-specific aggregation rules.
+- Negative fares/totals and other outlier cases remain accepted with flags; downstream financial analysis must decide how to treat them.
+- TLC cautions submitted records may be inaccurate; direct dataset license remains unconfirmed. Keep raw source local and excluded from distribution.
+- Silver does not establish multi-node scaling. Gold, benchmark comparisons, dashboard, final report, and slides are **NOT RUN**.
 
-## Git and GitHub
+## Git and handoff
 
-- Local Git repository initialized for this milestone; references/raw files and the internal master instruction file are excluded. Staged diff check passed. Secret-pattern scan found no credential-like assignments; scan hits were documentation prose only. No project files larger than 10 MiB were included.
-- GitHub CLI authentication is available; no remote or repository is configured/created, and no push was performed. Before any GitHub creation, inspect the destination and obtain approval for repository name/visibility as instructed in the master brief.
-- Phase 1 implementation commit: `707e6c5 feat: add TLC data acquisition and source profiling`.
-- Latest commit after closing this phase: `docs: record Phase 1 evidence and status`.
+- Current branch is `main`, tracking `origin/main`; latest commit observed before Phase 2 edits: `1f54bb3 docs: record Phase 1 evidence and status`.
+- Phase 2 changes and evidence are local and uncommitted. No GitHub repository was created and no push was performed in this phase.
+- Raw data and Silver output remain excluded from Git. Metrics and logs are kept under `results/`.
+- `docs/DECISIONS.md` and `docs/NEXT_STEPS.md` were not present; current decisions and next work are captured in `docs/IMPLEMENTATION_PLAN.md`, this file, and `docs/TEST_REPORT.md`.
 
-## Blockers and next actions
+## Next steps
 
-- No blocker to continue implementation. The TLC page does not confirm a separate license for direct Parquet downloads; raw files stay local and excluded from distribution.
-- Next phase: define explicit quality rules and reason codes using the acquired physical schema; run a month-level validation prototype; verify reject retention and count reconciliation before scaling to all 12 months.
-- The reference-review document still lists sample PDFs that were not reviewable with available tools. This does not block the original project.
-- All performance claims remain **NOT RUN**; execution is local single-machine Spark, not a multi-node cluster.
+1. Define and implement Gold aggregates for demand by time and taxi zone, with accepted-row and quality-count reconciliation.
+2. Test Gold outputs against Silver counts and document query schemas.
+3. Execute planned workload/format experiments on fixed inputs; record repetitions, timings, file sizes, cache conditions, and local-machine limitations.
+4. Build the dashboard only from verified Gold outputs, then complete the Vietnamese report and presentation.
+5. Before any commit/push, inspect the current staged/unstaged scope and confirm the GitHub action with the user.
