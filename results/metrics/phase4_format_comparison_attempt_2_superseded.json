@@ -1,0 +1,1997 @@
+﻿{
+    "aggregation":  "The same three Gold demand aggregations and measure formulas are applied to the same January accepted rows.",
+    "comparison":  {
+                       "aggregation_equality_passed":  true,
+                       "paired_repetitions":  [
+                                                  {
+                                                      "aggregation_equality":  {
+                                                                                   "outputs":  {
+                                                                                                   "demand_by_dropoff_zone":  {
+                                                                                                                                  "double_tolerance":  "max(1e-8 absolute, 1e-12 relative)",
+                                                                                                                                  "mismatched_rows":  0,
+                                                                                                                                  "passed":  true,
+                                                                                                                                  "schema_match":  true
+                                                                                                                              },
+                                                                                                   "demand_by_pickup_zone":  {
+                                                                                                                                 "double_tolerance":  "max(1e-8 absolute, 1e-12 relative)",
+                                                                                                                                 "mismatched_rows":  0,
+                                                                                                                                 "passed":  true,
+                                                                                                                                 "schema_match":  true
+                                                                                                                             },
+                                                                                                   "demand_by_time":  {
+                                                                                                                          "double_tolerance":  "max(1e-8 absolute, 1e-12 relative)",
+                                                                                                                          "mismatched_rows":  0,
+                                                                                                                          "passed":  true,
+                                                                                                                          "schema_match":  true
+                                                                                                                      }
+                                                                                               },
+                                                                                   "passed":  true
+                                                                               },
+                                                      "input_rows_match":  true,
+                                                      "output_bytes":  {
+                                                                           "demand_by_dropoff_zone":  {
+                                                                                                          "csv":  4619567,
+                                                                                                          "parquet":  4620183
+                                                                                                      },
+                                                                           "demand_by_pickup_zone":  {
+                                                                                                         "csv":  3379210,
+                                                                                                         "parquet":  3381642
+                                                                                                     },
+                                                                           "demand_by_time":  {
+                                                                                                  "csv":  50007,
+                                                                                                  "parquet":  49651
+                                                                                              }
+                                                                       },
+                                                      "output_rows_match":  true,
+                                                      "passed":  true,
+                                                      "repetition":  1
+                                                  },
+                                                  {
+                                                      "aggregation_equality":  {
+                                                                                   "outputs":  {
+                                                                                                   "demand_by_dropoff_zone":  {
+                                                                                                                                  "double_tolerance":  "max(1e-8 absolute, 1e-12 relative)",
+                                                                                                                                  "mismatched_rows":  0,
+                                                                                                                                  "passed":  true,
+                                                                                                                                  "schema_match":  true
+                                                                                                                              },
+                                                                                                   "demand_by_pickup_zone":  {
+                                                                                                                                 "double_tolerance":  "max(1e-8 absolute, 1e-12 relative)",
+                                                                                                                                 "mismatched_rows":  0,
+                                                                                                                                 "passed":  true,
+                                                                                                                                 "schema_match":  true
+                                                                                                                             },
+                                                                                                   "demand_by_time":  {
+                                                                                                                          "double_tolerance":  "max(1e-8 absolute, 1e-12 relative)",
+                                                                                                                          "mismatched_rows":  0,
+                                                                                                                          "passed":  true,
+                                                                                                                          "schema_match":  true
+                                                                                                                      }
+                                                                                               },
+                                                                                   "passed":  true
+                                                                               },
+                                                      "input_rows_match":  true,
+                                                      "output_bytes":  {
+                                                                           "demand_by_dropoff_zone":  {
+                                                                                                          "csv":  4619567,
+                                                                                                          "parquet":  4620183
+                                                                                                      },
+                                                                           "demand_by_pickup_zone":  {
+                                                                                                         "csv":  3379210,
+                                                                                                         "parquet":  3381642
+                                                                                                     },
+                                                                           "demand_by_time":  {
+                                                                                                  "csv":  50007,
+                                                                                                  "parquet":  49651
+                                                                                              }
+                                                                       },
+                                                      "output_rows_match":  true,
+                                                      "passed":  true,
+                                                      "repetition":  2
+                                                  },
+                                                  {
+                                                      "aggregation_equality":  {
+                                                                                   "outputs":  {
+                                                                                                   "demand_by_dropoff_zone":  {
+                                                                                                                                  "double_tolerance":  "max(1e-8 absolute, 1e-12 relative)",
+                                                                                                                                  "mismatched_rows":  0,
+                                                                                                                                  "passed":  true,
+                                                                                                                                  "schema_match":  true
+                                                                                                                              },
+                                                                                                   "demand_by_pickup_zone":  {
+                                                                                                                                 "double_tolerance":  "max(1e-8 absolute, 1e-12 relative)",
+                                                                                                                                 "mismatched_rows":  0,
+                                                                                                                                 "passed":  true,
+                                                                                                                                 "schema_match":  true
+                                                                                                                             },
+                                                                                                   "demand_by_time":  {
+                                                                                                                          "double_tolerance":  "max(1e-8 absolute, 1e-12 relative)",
+                                                                                                                          "mismatched_rows":  0,
+                                                                                                                          "passed":  true,
+                                                                                                                          "schema_match":  true
+                                                                                                                      }
+                                                                                               },
+                                                                                   "passed":  true
+                                                                               },
+                                                      "input_rows_match":  true,
+                                                      "output_bytes":  {
+                                                                           "demand_by_dropoff_zone":  {
+                                                                                                          "csv":  4619567,
+                                                                                                          "parquet":  4620183
+                                                                                                      },
+                                                                           "demand_by_pickup_zone":  {
+                                                                                                         "csv":  3379210,
+                                                                                                         "parquet":  3381642
+                                                                                                     },
+                                                                           "demand_by_time":  {
+                                                                                                  "csv":  50007,
+                                                                                                  "parquet":  49651
+                                                                                              }
+                                                                       },
+                                                      "output_rows_match":  true,
+                                                      "passed":  true,
+                                                      "repetition":  3
+                                                  }
+                                              ],
+                       "status":  "PASS"
+                   },
+    "completed_at_utc":  "2026-11-26T11:58:31.169834+00:00",
+    "csv_generation":  {
+                           "bytes":  356776992,
+                           "cleanup":  "Temporary CSV and outputs are removed after final metrics are written.",
+                           "data_file_count":  4,
+                           "elapsed_seconds":  10.715,
+                           "source":  "January Silver accepted Parquet",
+                           "temporary_path":  "data/benchmark_tmp/phase4-format-e6edd2582b1042ce888b9a6b47566dde/january_silver_csv"
+                       },
+    "disk_preflight":  {
+                           "free_bytes_before_run":  342430183424,
+                           "required_free_bytes":  2147483648
+                       },
+    "environment":  {
+                        "container_limits":  {
+                                                 "cpu_limit":  4.0,
+                                                 "memory_limit_bytes":  8589934592
+                                             },
+                        "jvm_session_behavior":  "One Spark/JVM session per script invocation, reused across repetitions.",
+                        "runtime_versions":  {
+                                                 "java":  "21.0.13",
+                                                 "platform":  "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+                                                 "pyspark":  "4.3.0",
+                                                 "python":  "3.10.12",
+                                                 "spark":  "4.3.0"
+                                             },
+                        "spark_configuration":  {
+                                                    "spark.driver.memory":  "4g",
+                                                    "spark.master":  "local[4]",
+                                                    "spark.sql.adaptive.enabled":  "true",
+                                                    "spark.sql.parquet.mergeSchema":  "false",
+                                                    "spark.sql.session.timeZone":  "America/New_York",
+                                                    "spark.sql.shuffle.partitions":  "8"
+                                                },
+                        "spark_master":  "local[4]",
+                        "spark_session_start_seconds":  5.096
+                    },
+    "experiment":  "January Silver accepted CSV vs Parquet read and aggregation",
+    "fixed_month":  "2024-01",
+    "format_summaries":  {
+                             "csv":  {
+                                         "aggregation_write_seconds":  {
+                                                                           "max":  8.503,
+                                                                           "mean":  8.397,
+                                                                           "median":  8.345,
+                                                                           "min":  8.344
+                                                                       },
+                                         "elapsed_wall_seconds":  {
+                                                                      "max":  19.076,
+                                                                      "mean":  18.532,
+                                                                      "median":  18.428,
+                                                                      "min":  18.091
+                                                                  },
+                                         "input_bytes":  356776992,
+                                         "input_file_count":  4,
+                                         "input_load_seconds":  {
+                                                                    "max":  7.788,
+                                                                    "mean":  7.325,
+                                                                    "median":  7.268,
+                                                                    "min":  6.92
+                                                                },
+                                         "output_validation_seconds":  {
+                                                                           "max":  2.826,
+                                                                           "mean":  2.809,
+                                                                           "median":  2.816,
+                                                                           "min":  2.784
+                                                                       }
+                                     },
+                             "parquet":  {
+                                             "aggregation_write_seconds":  {
+                                                                               "max":  12.567,
+                                                                               "mean":  10.027,
+                                                                               "median":  9.014,
+                                                                               "min":  8.499
+                                                                           },
+                                             "elapsed_wall_seconds":  {
+                                                                          "max":  21.187,
+                                                                          "mean":  17.059,
+                                                                          "median":  15.119,
+                                                                          "min":  14.872
+                                                                      },
+                                             "input_bytes":  78713258,
+                                             "input_file_count":  4,
+                                             "input_load_seconds":  {
+                                                                        "max":  5.299,
+                                                                        "mean":  4.051,
+                                                                        "median":  3.548,
+                                                                        "min":  3.307
+                                                                    },
+                                             "output_validation_seconds":  {
+                                                                               "max":  3.321,
+                                                                               "mean":  2.981,
+                                                                               "median":  2.824,
+                                                                               "min":  2.798
+                                                                           }
+                                         }
+                         },
+    "input_formats":  {
+                          "csv":  {
+                                      "bytes":  356776992,
+                                      "data_file_count":  4,
+                                      "schema_mode":  "explicit Silver schema; no inference"
+                                  },
+                          "parquet":  {
+                                          "bytes":  78713258,
+                                          "data_file_count":  4,
+                                          "schema_mode":  "Silver Parquet physical schema"
+                                      }
+                      },
+    "input_layer":  "Existing January Silver accepted Parquet; CSV is generated from this Silver partition only.",
+    "methodology":  {
+                        "execution":  "Apache Spark local single-machine; no distributed cluster claim.",
+                        "os_page_cache":  "Not controlled or flushed; first/subsequent reads are labeled with cache uncertainty.",
+                        "repetitions_requested":  3,
+                        "session_start":  "One Spark session/JVM is started per command and reused across repetitions; startup is measured separately.",
+                        "spark_cache":  "Input DataFrames use DISK_ONLY within a repetition and are unpersisted afterward to avoid retaining trip-level rows in the local JVM heap."
+                    },
+    "runs":  [
+                 {
+                     "aggregation_write_seconds":  12.567,
+                     "cache_state":  "Spark DataFrame cache starts empty and is populated for this repetition; OS/page cache is uncontrolled. First measured parquet source read for format comparison; overlapping prior workloads may already have touched these months.",
+                     "container_limits":  {
+                                              "cpu_limit":  4.0,
+                                              "memory_limit_bytes":  8589934592
+                                          },
+                     "elapsed_wall_seconds":  21.187,
+                     "input_bytes":  78713258,
+                     "input_file_count":  4,
+                     "input_format":  "parquet",
+                     "input_load_seconds":  5.299,
+                     "input_rows":  2963736,
+                     "input_schema_mode":  "Silver Parquet physical schema",
+                     "months":  [
+                                    1
+                                ],
+                     "output_bytes":  8051476,
+                     "output_file_count":  11,
+                     "output_rows":  194307,
+                     "output_validation_seconds":  3.321,
+                     "outputs":  {
+                                     "demand_by_dropoff_zone":  {
+                                                                    "bytes":  4620183,
+                                                                    "parquet_part_file_count":  4,
+                                                                    "rows":  116056,
+                                                                    "schema":  [
+                                                                                   {
+                                                                                       "name":  "source_year",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "source_month",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_date",
+                                                                                       "type":  "date"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_hour",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_weekday",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_location_id",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_zone_name",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_borough",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "trip_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "reported_passenger_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_fare_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_tip_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_amount",
+                                                                                       "type":  "double"
+                                                                                   }
+                                                                               ],
+                                                                    "silver_trip_count_reconciles":  true,
+                                                                    "summary_measures":  {
+                                                                                             "output_rows":  116056,
+                                                                                             "reported_passenger_count":  3781764.0,
+                                                                                             "total_amount":  79413931.91000023,
+                                                                                             "total_fare_amount":  53844071.32000008,
+                                                                                             "total_tip_amount":  9888727.99999996,
+                                                                                             "total_trip_distance_miles":  10826611.410000015,
+                                                                                             "total_trip_duration_minutes":  46286364.08333331,
+                                                                                             "trip_count_sum":  2963736
+                                                                                         }
+                                                                },
+                                     "demand_by_pickup_zone":  {
+                                                                   "bytes":  3381642,
+                                                                   "parquet_part_file_count":  6,
+                                                                   "rows":  77507,
+                                                                   "schema":  [
+                                                                                  {
+                                                                                      "name":  "source_year",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "source_month",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_date",
+                                                                                      "type":  "date"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_hour",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_weekday",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_location_id",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_zone_name",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_borough",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "trip_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "reported_passenger_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_fare_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_tip_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_amount",
+                                                                                      "type":  "double"
+                                                                                  }
+                                                                              ],
+                                                                   "silver_trip_count_reconciles":  true,
+                                                                   "summary_measures":  {
+                                                                                            "output_rows":  77507,
+                                                                                            "reported_passenger_count":  3781764.0,
+                                                                                            "total_amount":  79413931.91000007,
+                                                                                            "total_fare_amount":  53844071.31999971,
+                                                                                            "total_tip_amount":  9888728.000000065,
+                                                                                            "total_trip_distance_miles":  10826611.409999996,
+                                                                                            "total_trip_duration_minutes":  46286364.083332956,
+                                                                                            "trip_count_sum":  2963736
+                                                                                        }
+                                                               },
+                                     "demand_by_time":  {
+                                                            "bytes":  49651,
+                                                            "parquet_part_file_count":  1,
+                                                            "rows":  744,
+                                                            "schema":  [
+                                                                           {
+                                                                               "name":  "source_year",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "source_month",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_date",
+                                                                               "type":  "date"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_hour",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_weekday",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "trip_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "reported_passenger_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_fare_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_tip_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_amount",
+                                                                               "type":  "double"
+                                                                           }
+                                                                       ],
+                                                            "silver_trip_count_reconciles":  true,
+                                                            "summary_measures":  {
+                                                                                     "output_rows":  744,
+                                                                                     "reported_passenger_count":  3781764.0,
+                                                                                     "total_amount":  79413931.90999997,
+                                                                                     "total_fare_amount":  53844071.31999999,
+                                                                                     "total_tip_amount":  9888727.999999993,
+                                                                                     "total_trip_distance_miles":  10826611.410000006,
+                                                                                     "total_trip_duration_minutes":  46286364.08333334,
+                                                                                     "trip_count_sum":  2963736
+                                                                                 }
+                                                        }
+                                 },
+                     "repetition":  1,
+                     "runtime_versions":  {
+                                              "java":  "21.0.13",
+                                              "platform":  "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+                                              "pyspark":  "4.3.0",
+                                              "python":  "3.10.12",
+                                              "spark":  "4.3.0"
+                                          },
+                     "spark_configuration":  {
+                                                 "spark.driver.memory":  "4g",
+                                                 "spark.master":  "local[4]",
+                                                 "spark.sql.adaptive.enabled":  "true",
+                                                 "spark.sql.parquet.mergeSchema":  "false",
+                                                 "spark.sql.session.timeZone":  "America/New_York",
+                                                 "spark.sql.shuffle.partitions":  "8"
+                                             },
+                     "spark_master":  "local[4]",
+                     "spark_session_start_seconds":  5.096,
+                     "status":  "PASS"
+                 },
+                 {
+                     "aggregation_write_seconds":  8.503,
+                     "cache_state":  "Spark DataFrame cache starts empty and is populated for this repetition; OS/page cache is uncontrolled. First measured csv source read for format comparison; overlapping prior workloads may already have touched these months.",
+                     "container_limits":  {
+                                              "cpu_limit":  4.0,
+                                              "memory_limit_bytes":  8589934592
+                                          },
+                     "elapsed_wall_seconds":  19.076,
+                     "input_bytes":  356776992,
+                     "input_file_count":  4,
+                     "input_format":  "csv",
+                     "input_load_seconds":  7.788,
+                     "input_rows":  2963736,
+                     "input_schema_mode":  "explicit schema copied from January Silver Parquet",
+                     "months":  [
+                                    1
+                                ],
+                     "output_bytes":  8048784,
+                     "output_file_count":  11,
+                     "output_rows":  194307,
+                     "output_validation_seconds":  2.784,
+                     "outputs":  {
+                                     "demand_by_dropoff_zone":  {
+                                                                    "bytes":  4619567,
+                                                                    "parquet_part_file_count":  4,
+                                                                    "rows":  116056,
+                                                                    "schema":  [
+                                                                                   {
+                                                                                       "name":  "source_year",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "source_month",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_date",
+                                                                                       "type":  "date"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_hour",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_weekday",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_location_id",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_zone_name",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_borough",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "trip_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "reported_passenger_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_fare_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_tip_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_amount",
+                                                                                       "type":  "double"
+                                                                                   }
+                                                                               ],
+                                                                    "silver_trip_count_reconciles":  true,
+                                                                    "summary_measures":  {
+                                                                                             "output_rows":  116056,
+                                                                                             "reported_passenger_count":  3781764.0,
+                                                                                             "total_amount":  79413931.91000023,
+                                                                                             "total_fare_amount":  53844071.32000008,
+                                                                                             "total_tip_amount":  9888727.99999996,
+                                                                                             "total_trip_distance_miles":  10826611.410000015,
+                                                                                             "total_trip_duration_minutes":  46286364.08333331,
+                                                                                             "trip_count_sum":  2963736
+                                                                                         }
+                                                                },
+                                     "demand_by_pickup_zone":  {
+                                                                   "bytes":  3379210,
+                                                                   "parquet_part_file_count":  6,
+                                                                   "rows":  77507,
+                                                                   "schema":  [
+                                                                                  {
+                                                                                      "name":  "source_year",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "source_month",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_date",
+                                                                                      "type":  "date"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_hour",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_weekday",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_location_id",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_zone_name",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_borough",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "trip_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "reported_passenger_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_fare_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_tip_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_amount",
+                                                                                      "type":  "double"
+                                                                                  }
+                                                                              ],
+                                                                   "silver_trip_count_reconciles":  true,
+                                                                   "summary_measures":  {
+                                                                                            "output_rows":  77507,
+                                                                                            "reported_passenger_count":  3781764.0,
+                                                                                            "total_amount":  79413931.91000007,
+                                                                                            "total_fare_amount":  53844071.31999971,
+                                                                                            "total_tip_amount":  9888728.000000065,
+                                                                                            "total_trip_distance_miles":  10826611.409999996,
+                                                                                            "total_trip_duration_minutes":  46286364.083332956,
+                                                                                            "trip_count_sum":  2963736
+                                                                                        }
+                                                               },
+                                     "demand_by_time":  {
+                                                            "bytes":  50007,
+                                                            "parquet_part_file_count":  1,
+                                                            "rows":  744,
+                                                            "schema":  [
+                                                                           {
+                                                                               "name":  "source_year",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "source_month",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_date",
+                                                                               "type":  "date"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_hour",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_weekday",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "trip_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "reported_passenger_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_fare_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_tip_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_amount",
+                                                                               "type":  "double"
+                                                                           }
+                                                                       ],
+                                                            "silver_trip_count_reconciles":  true,
+                                                            "summary_measures":  {
+                                                                                     "output_rows":  744,
+                                                                                     "reported_passenger_count":  3781764.0,
+                                                                                     "total_amount":  79413931.90999995,
+                                                                                     "total_fare_amount":  53844071.31999999,
+                                                                                     "total_tip_amount":  9888727.999999993,
+                                                                                     "total_trip_distance_miles":  10826611.410000006,
+                                                                                     "total_trip_duration_minutes":  46286364.08333334,
+                                                                                     "trip_count_sum":  2963736
+                                                                                 }
+                                                        }
+                                 },
+                     "repetition":  1,
+                     "runtime_versions":  {
+                                              "java":  "21.0.13",
+                                              "platform":  "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+                                              "pyspark":  "4.3.0",
+                                              "python":  "3.10.12",
+                                              "spark":  "4.3.0"
+                                          },
+                     "spark_configuration":  {
+                                                 "spark.driver.memory":  "4g",
+                                                 "spark.master":  "local[4]",
+                                                 "spark.sql.adaptive.enabled":  "true",
+                                                 "spark.sql.parquet.mergeSchema":  "false",
+                                                 "spark.sql.session.timeZone":  "America/New_York",
+                                                 "spark.sql.shuffle.partitions":  "8"
+                                             },
+                     "spark_master":  "local[4]",
+                     "spark_session_start_seconds":  5.096,
+                     "status":  "PASS"
+                 },
+                 {
+                     "aggregation_write_seconds":  8.345,
+                     "cache_state":  "Spark DataFrame cache starts empty after prior repetition was unpersisted; OS/page cache is uncontrolled and may be warm for csv source format comparison. No OS cache flush was attempted.",
+                     "container_limits":  {
+                                              "cpu_limit":  4.0,
+                                              "memory_limit_bytes":  8589934592
+                                          },
+                     "elapsed_wall_seconds":  18.091,
+                     "input_bytes":  356776992,
+                     "input_file_count":  4,
+                     "input_format":  "csv",
+                     "input_load_seconds":  6.92,
+                     "input_rows":  2963736,
+                     "input_schema_mode":  "explicit schema copied from January Silver Parquet",
+                     "months":  [
+                                    1
+                                ],
+                     "output_bytes":  8048784,
+                     "output_file_count":  11,
+                     "output_rows":  194307,
+                     "output_validation_seconds":  2.826,
+                     "outputs":  {
+                                     "demand_by_dropoff_zone":  {
+                                                                    "bytes":  4619567,
+                                                                    "parquet_part_file_count":  4,
+                                                                    "rows":  116056,
+                                                                    "schema":  [
+                                                                                   {
+                                                                                       "name":  "source_year",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "source_month",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_date",
+                                                                                       "type":  "date"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_hour",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_weekday",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_location_id",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_zone_name",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_borough",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "trip_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "reported_passenger_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_fare_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_tip_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_amount",
+                                                                                       "type":  "double"
+                                                                                   }
+                                                                               ],
+                                                                    "silver_trip_count_reconciles":  true,
+                                                                    "summary_measures":  {
+                                                                                             "output_rows":  116056,
+                                                                                             "reported_passenger_count":  3781764.0,
+                                                                                             "total_amount":  79413931.91000023,
+                                                                                             "total_fare_amount":  53844071.32000008,
+                                                                                             "total_tip_amount":  9888727.99999996,
+                                                                                             "total_trip_distance_miles":  10826611.410000015,
+                                                                                             "total_trip_duration_minutes":  46286364.08333331,
+                                                                                             "trip_count_sum":  2963736
+                                                                                         }
+                                                                },
+                                     "demand_by_pickup_zone":  {
+                                                                   "bytes":  3379210,
+                                                                   "parquet_part_file_count":  6,
+                                                                   "rows":  77507,
+                                                                   "schema":  [
+                                                                                  {
+                                                                                      "name":  "source_year",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "source_month",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_date",
+                                                                                      "type":  "date"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_hour",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_weekday",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_location_id",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_zone_name",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_borough",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "trip_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "reported_passenger_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_fare_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_tip_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_amount",
+                                                                                      "type":  "double"
+                                                                                  }
+                                                                              ],
+                                                                   "silver_trip_count_reconciles":  true,
+                                                                   "summary_measures":  {
+                                                                                            "output_rows":  77507,
+                                                                                            "reported_passenger_count":  3781764.0,
+                                                                                            "total_amount":  79413931.91000007,
+                                                                                            "total_fare_amount":  53844071.31999971,
+                                                                                            "total_tip_amount":  9888728.000000065,
+                                                                                            "total_trip_distance_miles":  10826611.409999996,
+                                                                                            "total_trip_duration_minutes":  46286364.083332956,
+                                                                                            "trip_count_sum":  2963736
+                                                                                        }
+                                                               },
+                                     "demand_by_time":  {
+                                                            "bytes":  50007,
+                                                            "parquet_part_file_count":  1,
+                                                            "rows":  744,
+                                                            "schema":  [
+                                                                           {
+                                                                               "name":  "source_year",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "source_month",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_date",
+                                                                               "type":  "date"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_hour",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_weekday",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "trip_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "reported_passenger_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_fare_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_tip_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_amount",
+                                                                               "type":  "double"
+                                                                           }
+                                                                       ],
+                                                            "silver_trip_count_reconciles":  true,
+                                                            "summary_measures":  {
+                                                                                     "output_rows":  744,
+                                                                                     "reported_passenger_count":  3781764.0,
+                                                                                     "total_amount":  79413931.90999995,
+                                                                                     "total_fare_amount":  53844071.31999999,
+                                                                                     "total_tip_amount":  9888727.999999993,
+                                                                                     "total_trip_distance_miles":  10826611.410000006,
+                                                                                     "total_trip_duration_minutes":  46286364.08333334,
+                                                                                     "trip_count_sum":  2963736
+                                                                                 }
+                                                        }
+                                 },
+                     "repetition":  2,
+                     "runtime_versions":  {
+                                              "java":  "21.0.13",
+                                              "platform":  "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+                                              "pyspark":  "4.3.0",
+                                              "python":  "3.10.12",
+                                              "spark":  "4.3.0"
+                                          },
+                     "spark_configuration":  {
+                                                 "spark.driver.memory":  "4g",
+                                                 "spark.master":  "local[4]",
+                                                 "spark.sql.adaptive.enabled":  "true",
+                                                 "spark.sql.parquet.mergeSchema":  "false",
+                                                 "spark.sql.session.timeZone":  "America/New_York",
+                                                 "spark.sql.shuffle.partitions":  "8"
+                                             },
+                     "spark_master":  "local[4]",
+                     "spark_session_start_seconds":  5.096,
+                     "status":  "PASS"
+                 },
+                 {
+                     "aggregation_write_seconds":  9.014,
+                     "cache_state":  "Spark DataFrame cache starts empty after prior repetition was unpersisted; OS/page cache is uncontrolled and may be warm for parquet source format comparison. No OS cache flush was attempted.",
+                     "container_limits":  {
+                                              "cpu_limit":  4.0,
+                                              "memory_limit_bytes":  8589934592
+                                          },
+                     "elapsed_wall_seconds":  15.119,
+                     "input_bytes":  78713258,
+                     "input_file_count":  4,
+                     "input_format":  "parquet",
+                     "input_load_seconds":  3.307,
+                     "input_rows":  2963736,
+                     "input_schema_mode":  "Silver Parquet physical schema",
+                     "months":  [
+                                    1
+                                ],
+                     "output_bytes":  8051476,
+                     "output_file_count":  11,
+                     "output_rows":  194307,
+                     "output_validation_seconds":  2.798,
+                     "outputs":  {
+                                     "demand_by_dropoff_zone":  {
+                                                                    "bytes":  4620183,
+                                                                    "parquet_part_file_count":  4,
+                                                                    "rows":  116056,
+                                                                    "schema":  [
+                                                                                   {
+                                                                                       "name":  "source_year",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "source_month",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_date",
+                                                                                       "type":  "date"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_hour",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_weekday",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_location_id",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_zone_name",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_borough",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "trip_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "reported_passenger_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_fare_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_tip_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_amount",
+                                                                                       "type":  "double"
+                                                                                   }
+                                                                               ],
+                                                                    "silver_trip_count_reconciles":  true,
+                                                                    "summary_measures":  {
+                                                                                             "output_rows":  116056,
+                                                                                             "reported_passenger_count":  3781764.0,
+                                                                                             "total_amount":  79413931.91000023,
+                                                                                             "total_fare_amount":  53844071.32000008,
+                                                                                             "total_tip_amount":  9888727.99999996,
+                                                                                             "total_trip_distance_miles":  10826611.410000015,
+                                                                                             "total_trip_duration_minutes":  46286364.08333331,
+                                                                                             "trip_count_sum":  2963736
+                                                                                         }
+                                                                },
+                                     "demand_by_pickup_zone":  {
+                                                                   "bytes":  3381642,
+                                                                   "parquet_part_file_count":  6,
+                                                                   "rows":  77507,
+                                                                   "schema":  [
+                                                                                  {
+                                                                                      "name":  "source_year",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "source_month",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_date",
+                                                                                      "type":  "date"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_hour",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_weekday",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_location_id",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_zone_name",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_borough",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "trip_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "reported_passenger_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_fare_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_tip_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_amount",
+                                                                                      "type":  "double"
+                                                                                  }
+                                                                              ],
+                                                                   "silver_trip_count_reconciles":  true,
+                                                                   "summary_measures":  {
+                                                                                            "output_rows":  77507,
+                                                                                            "reported_passenger_count":  3781764.0,
+                                                                                            "total_amount":  79413931.91000007,
+                                                                                            "total_fare_amount":  53844071.31999971,
+                                                                                            "total_tip_amount":  9888728.000000065,
+                                                                                            "total_trip_distance_miles":  10826611.409999996,
+                                                                                            "total_trip_duration_minutes":  46286364.083332956,
+                                                                                            "trip_count_sum":  2963736
+                                                                                        }
+                                                               },
+                                     "demand_by_time":  {
+                                                            "bytes":  49651,
+                                                            "parquet_part_file_count":  1,
+                                                            "rows":  744,
+                                                            "schema":  [
+                                                                           {
+                                                                               "name":  "source_year",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "source_month",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_date",
+                                                                               "type":  "date"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_hour",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_weekday",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "trip_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "reported_passenger_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_fare_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_tip_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_amount",
+                                                                               "type":  "double"
+                                                                           }
+                                                                       ],
+                                                            "silver_trip_count_reconciles":  true,
+                                                            "summary_measures":  {
+                                                                                     "output_rows":  744,
+                                                                                     "reported_passenger_count":  3781764.0,
+                                                                                     "total_amount":  79413931.90999997,
+                                                                                     "total_fare_amount":  53844071.31999999,
+                                                                                     "total_tip_amount":  9888727.999999993,
+                                                                                     "total_trip_distance_miles":  10826611.410000006,
+                                                                                     "total_trip_duration_minutes":  46286364.08333334,
+                                                                                     "trip_count_sum":  2963736
+                                                                                 }
+                                                        }
+                                 },
+                     "repetition":  2,
+                     "runtime_versions":  {
+                                              "java":  "21.0.13",
+                                              "platform":  "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+                                              "pyspark":  "4.3.0",
+                                              "python":  "3.10.12",
+                                              "spark":  "4.3.0"
+                                          },
+                     "spark_configuration":  {
+                                                 "spark.driver.memory":  "4g",
+                                                 "spark.master":  "local[4]",
+                                                 "spark.sql.adaptive.enabled":  "true",
+                                                 "spark.sql.parquet.mergeSchema":  "false",
+                                                 "spark.sql.session.timeZone":  "America/New_York",
+                                                 "spark.sql.shuffle.partitions":  "8"
+                                             },
+                     "spark_master":  "local[4]",
+                     "spark_session_start_seconds":  5.096,
+                     "status":  "PASS"
+                 },
+                 {
+                     "aggregation_write_seconds":  8.499,
+                     "cache_state":  "Spark DataFrame cache starts empty after prior repetition was unpersisted; OS/page cache is uncontrolled and may be warm for parquet source format comparison. No OS cache flush was attempted.",
+                     "container_limits":  {
+                                              "cpu_limit":  4.0,
+                                              "memory_limit_bytes":  8589934592
+                                          },
+                     "elapsed_wall_seconds":  14.872,
+                     "input_bytes":  78713258,
+                     "input_file_count":  4,
+                     "input_format":  "parquet",
+                     "input_load_seconds":  3.548,
+                     "input_rows":  2963736,
+                     "input_schema_mode":  "Silver Parquet physical schema",
+                     "months":  [
+                                    1
+                                ],
+                     "output_bytes":  8051476,
+                     "output_file_count":  11,
+                     "output_rows":  194307,
+                     "output_validation_seconds":  2.824,
+                     "outputs":  {
+                                     "demand_by_dropoff_zone":  {
+                                                                    "bytes":  4620183,
+                                                                    "parquet_part_file_count":  4,
+                                                                    "rows":  116056,
+                                                                    "schema":  [
+                                                                                   {
+                                                                                       "name":  "source_year",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "source_month",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_date",
+                                                                                       "type":  "date"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_hour",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_weekday",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_location_id",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_zone_name",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_borough",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "trip_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "reported_passenger_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_fare_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_tip_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_amount",
+                                                                                       "type":  "double"
+                                                                                   }
+                                                                               ],
+                                                                    "silver_trip_count_reconciles":  true,
+                                                                    "summary_measures":  {
+                                                                                             "output_rows":  116056,
+                                                                                             "reported_passenger_count":  3781764.0,
+                                                                                             "total_amount":  79413931.91000023,
+                                                                                             "total_fare_amount":  53844071.32000008,
+                                                                                             "total_tip_amount":  9888727.99999996,
+                                                                                             "total_trip_distance_miles":  10826611.410000015,
+                                                                                             "total_trip_duration_minutes":  46286364.08333331,
+                                                                                             "trip_count_sum":  2963736
+                                                                                         }
+                                                                },
+                                     "demand_by_pickup_zone":  {
+                                                                   "bytes":  3381642,
+                                                                   "parquet_part_file_count":  6,
+                                                                   "rows":  77507,
+                                                                   "schema":  [
+                                                                                  {
+                                                                                      "name":  "source_year",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "source_month",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_date",
+                                                                                      "type":  "date"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_hour",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_weekday",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_location_id",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_zone_name",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_borough",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "trip_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "reported_passenger_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_fare_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_tip_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_amount",
+                                                                                      "type":  "double"
+                                                                                  }
+                                                                              ],
+                                                                   "silver_trip_count_reconciles":  true,
+                                                                   "summary_measures":  {
+                                                                                            "output_rows":  77507,
+                                                                                            "reported_passenger_count":  3781764.0,
+                                                                                            "total_amount":  79413931.91000007,
+                                                                                            "total_fare_amount":  53844071.31999971,
+                                                                                            "total_tip_amount":  9888728.000000065,
+                                                                                            "total_trip_distance_miles":  10826611.409999996,
+                                                                                            "total_trip_duration_minutes":  46286364.083332956,
+                                                                                            "trip_count_sum":  2963736
+                                                                                        }
+                                                               },
+                                     "demand_by_time":  {
+                                                            "bytes":  49651,
+                                                            "parquet_part_file_count":  1,
+                                                            "rows":  744,
+                                                            "schema":  [
+                                                                           {
+                                                                               "name":  "source_year",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "source_month",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_date",
+                                                                               "type":  "date"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_hour",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_weekday",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "trip_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "reported_passenger_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_fare_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_tip_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_amount",
+                                                                               "type":  "double"
+                                                                           }
+                                                                       ],
+                                                            "silver_trip_count_reconciles":  true,
+                                                            "summary_measures":  {
+                                                                                     "output_rows":  744,
+                                                                                     "reported_passenger_count":  3781764.0,
+                                                                                     "total_amount":  79413931.90999997,
+                                                                                     "total_fare_amount":  53844071.31999999,
+                                                                                     "total_tip_amount":  9888727.999999993,
+                                                                                     "total_trip_distance_miles":  10826611.410000006,
+                                                                                     "total_trip_duration_minutes":  46286364.08333334,
+                                                                                     "trip_count_sum":  2963736
+                                                                                 }
+                                                        }
+                                 },
+                     "repetition":  3,
+                     "runtime_versions":  {
+                                              "java":  "21.0.13",
+                                              "platform":  "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+                                              "pyspark":  "4.3.0",
+                                              "python":  "3.10.12",
+                                              "spark":  "4.3.0"
+                                          },
+                     "spark_configuration":  {
+                                                 "spark.driver.memory":  "4g",
+                                                 "spark.master":  "local[4]",
+                                                 "spark.sql.adaptive.enabled":  "true",
+                                                 "spark.sql.parquet.mergeSchema":  "false",
+                                                 "spark.sql.session.timeZone":  "America/New_York",
+                                                 "spark.sql.shuffle.partitions":  "8"
+                                             },
+                     "spark_master":  "local[4]",
+                     "spark_session_start_seconds":  5.096,
+                     "status":  "PASS"
+                 },
+                 {
+                     "aggregation_write_seconds":  8.344,
+                     "cache_state":  "Spark DataFrame cache starts empty after prior repetition was unpersisted; OS/page cache is uncontrolled and may be warm for csv source format comparison. No OS cache flush was attempted.",
+                     "container_limits":  {
+                                              "cpu_limit":  4.0,
+                                              "memory_limit_bytes":  8589934592
+                                          },
+                     "elapsed_wall_seconds":  18.428,
+                     "input_bytes":  356776992,
+                     "input_file_count":  4,
+                     "input_format":  "csv",
+                     "input_load_seconds":  7.268,
+                     "input_rows":  2963736,
+                     "input_schema_mode":  "explicit schema copied from January Silver Parquet",
+                     "months":  [
+                                    1
+                                ],
+                     "output_bytes":  8048784,
+                     "output_file_count":  11,
+                     "output_rows":  194307,
+                     "output_validation_seconds":  2.816,
+                     "outputs":  {
+                                     "demand_by_dropoff_zone":  {
+                                                                    "bytes":  4619567,
+                                                                    "parquet_part_file_count":  4,
+                                                                    "rows":  116056,
+                                                                    "schema":  [
+                                                                                   {
+                                                                                       "name":  "source_year",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "source_month",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_date",
+                                                                                       "type":  "date"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_hour",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "pickup_weekday",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_location_id",
+                                                                                       "type":  "int"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_zone_name",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "dropoff_borough",
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "trip_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_distance_miles",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "avg_trip_duration_minutes",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "reported_passenger_count",
+                                                                                       "type":  "bigint"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_fare_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_tip_amount",
+                                                                                       "type":  "double"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "total_amount",
+                                                                                       "type":  "double"
+                                                                                   }
+                                                                               ],
+                                                                    "silver_trip_count_reconciles":  true,
+                                                                    "summary_measures":  {
+                                                                                             "output_rows":  116056,
+                                                                                             "reported_passenger_count":  3781764.0,
+                                                                                             "total_amount":  79413931.91000023,
+                                                                                             "total_fare_amount":  53844071.32000008,
+                                                                                             "total_tip_amount":  9888727.99999996,
+                                                                                             "total_trip_distance_miles":  10826611.410000015,
+                                                                                             "total_trip_duration_minutes":  46286364.08333331,
+                                                                                             "trip_count_sum":  2963736
+                                                                                         }
+                                                                },
+                                     "demand_by_pickup_zone":  {
+                                                                   "bytes":  3379210,
+                                                                   "parquet_part_file_count":  6,
+                                                                   "rows":  77507,
+                                                                   "schema":  [
+                                                                                  {
+                                                                                      "name":  "source_year",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "source_month",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_date",
+                                                                                      "type":  "date"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_hour",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_weekday",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_location_id",
+                                                                                      "type":  "int"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_zone_name",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "pickup_borough",
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "trip_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_distance_miles",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "avg_trip_duration_minutes",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "reported_passenger_count",
+                                                                                      "type":  "bigint"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_fare_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_tip_amount",
+                                                                                      "type":  "double"
+                                                                                  },
+                                                                                  {
+                                                                                      "name":  "total_amount",
+                                                                                      "type":  "double"
+                                                                                  }
+                                                                              ],
+                                                                   "silver_trip_count_reconciles":  true,
+                                                                   "summary_measures":  {
+                                                                                            "output_rows":  77507,
+                                                                                            "reported_passenger_count":  3781764.0,
+                                                                                            "total_amount":  79413931.91000007,
+                                                                                            "total_fare_amount":  53844071.31999971,
+                                                                                            "total_tip_amount":  9888728.000000065,
+                                                                                            "total_trip_distance_miles":  10826611.409999996,
+                                                                                            "total_trip_duration_minutes":  46286364.083332956,
+                                                                                            "trip_count_sum":  2963736
+                                                                                        }
+                                                               },
+                                     "demand_by_time":  {
+                                                            "bytes":  50007,
+                                                            "parquet_part_file_count":  1,
+                                                            "rows":  744,
+                                                            "schema":  [
+                                                                           {
+                                                                               "name":  "source_year",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "source_month",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_date",
+                                                                               "type":  "date"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_hour",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "pickup_weekday",
+                                                                               "type":  "int"
+                                                                           },
+                                                                           {
+                                                                               "name":  "trip_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_distance_miles",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "avg_trip_duration_minutes",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "reported_passenger_count",
+                                                                               "type":  "bigint"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_fare_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_tip_amount",
+                                                                               "type":  "double"
+                                                                           },
+                                                                           {
+                                                                               "name":  "total_amount",
+                                                                               "type":  "double"
+                                                                           }
+                                                                       ],
+                                                            "silver_trip_count_reconciles":  true,
+                                                            "summary_measures":  {
+                                                                                     "output_rows":  744,
+                                                                                     "reported_passenger_count":  3781764.0,
+                                                                                     "total_amount":  79413931.90999995,
+                                                                                     "total_fare_amount":  53844071.31999999,
+                                                                                     "total_tip_amount":  9888727.999999993,
+                                                                                     "total_trip_distance_miles":  10826611.410000006,
+                                                                                     "total_trip_duration_minutes":  46286364.08333334,
+                                                                                     "trip_count_sum":  2963736
+                                                                                 }
+                                                        }
+                                 },
+                     "repetition":  3,
+                     "runtime_versions":  {
+                                              "java":  "21.0.13",
+                                              "platform":  "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+                                              "pyspark":  "4.3.0",
+                                              "python":  "3.10.12",
+                                              "spark":  "4.3.0"
+                                          },
+                     "spark_configuration":  {
+                                                 "spark.driver.memory":  "4g",
+                                                 "spark.master":  "local[4]",
+                                                 "spark.sql.adaptive.enabled":  "true",
+                                                 "spark.sql.parquet.mergeSchema":  "false",
+                                                 "spark.sql.session.timeZone":  "America/New_York",
+                                                 "spark.sql.shuffle.partitions":  "8"
+                                             },
+                     "spark_master":  "local[4]",
+                     "spark_session_start_seconds":  5.096,
+                     "status":  "PASS"
+                 }
+             ],
+    "schema_contract":  "CSV is read with an explicit schema copied from January Silver Parquet; schema inference is disabled.",
+    "started_at_utc":  "2026-11-26T11:56:14.510530+00:00",
+    "status":  "SUPERSEDED",
+    "suite_elapsed_scope":  "Includes CSV setup, all paired repetitions, and equality checks; excludes Spark/JVM startup/shutdown and temporary-file cleanup.",
+    "suite_elapsed_seconds":  136.659,
+    "superseded_reason":  "This completed comparison wrote CSV from the demand-column projection but used the full Silver accepted Parquet partition as the Parquet-format input. Although counts and aggregates matched, physical input columns/bytes were not symmetric; this result is retained for audit and excluded from final comparison."
+}

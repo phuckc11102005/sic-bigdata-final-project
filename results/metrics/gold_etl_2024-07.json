@@ -1,0 +1,262 @@
+{
+  "accepted_rows": 3075787,
+  "elapsed_seconds": 20.569,
+  "elapsed_seconds_scope": "Silver read, Gold aggregation, Parquet publish, and aggregate counts; excludes Spark startup/shutdown.",
+  "engine": "Apache Spark local[4]",
+  "outputs": {
+    "demand_by_dropoff_zone": {
+      "bytes": 4961824,
+      "path": "data/gold/demand_by_dropoff_zone/year=2024/month=07",
+      "rows": 123975,
+      "schema": [
+        {
+          "name": "source_year",
+          "type": "int"
+        },
+        {
+          "name": "source_month",
+          "type": "int"
+        },
+        {
+          "name": "pickup_date",
+          "type": "date"
+        },
+        {
+          "name": "pickup_hour",
+          "type": "int"
+        },
+        {
+          "name": "pickup_weekday",
+          "type": "int"
+        },
+        {
+          "name": "dropoff_location_id",
+          "type": "int"
+        },
+        {
+          "name": "dropoff_zone_name",
+          "type": "string"
+        },
+        {
+          "name": "dropoff_borough",
+          "type": "string"
+        },
+        {
+          "name": "trip_count",
+          "type": "bigint"
+        },
+        {
+          "name": "total_trip_distance_miles",
+          "type": "double"
+        },
+        {
+          "name": "avg_trip_distance_miles",
+          "type": "double"
+        },
+        {
+          "name": "total_trip_duration_minutes",
+          "type": "double"
+        },
+        {
+          "name": "avg_trip_duration_minutes",
+          "type": "double"
+        },
+        {
+          "name": "reported_passenger_count",
+          "type": "bigint"
+        },
+        {
+          "name": "total_fare_amount",
+          "type": "double"
+        },
+        {
+          "name": "total_tip_amount",
+          "type": "double"
+        },
+        {
+          "name": "total_amount",
+          "type": "double"
+        }
+      ]
+    },
+    "demand_by_pickup_zone": {
+      "bytes": 3693634,
+      "path": "data/gold/demand_by_pickup_zone/year=2024/month=07",
+      "rows": 87525,
+      "schema": [
+        {
+          "name": "source_year",
+          "type": "int"
+        },
+        {
+          "name": "source_month",
+          "type": "int"
+        },
+        {
+          "name": "pickup_date",
+          "type": "date"
+        },
+        {
+          "name": "pickup_hour",
+          "type": "int"
+        },
+        {
+          "name": "pickup_weekday",
+          "type": "int"
+        },
+        {
+          "name": "pickup_location_id",
+          "type": "int"
+        },
+        {
+          "name": "pickup_zone_name",
+          "type": "string"
+        },
+        {
+          "name": "pickup_borough",
+          "type": "string"
+        },
+        {
+          "name": "trip_count",
+          "type": "bigint"
+        },
+        {
+          "name": "total_trip_distance_miles",
+          "type": "double"
+        },
+        {
+          "name": "avg_trip_distance_miles",
+          "type": "double"
+        },
+        {
+          "name": "total_trip_duration_minutes",
+          "type": "double"
+        },
+        {
+          "name": "avg_trip_duration_minutes",
+          "type": "double"
+        },
+        {
+          "name": "reported_passenger_count",
+          "type": "bigint"
+        },
+        {
+          "name": "total_fare_amount",
+          "type": "double"
+        },
+        {
+          "name": "total_tip_amount",
+          "type": "double"
+        },
+        {
+          "name": "total_amount",
+          "type": "double"
+        }
+      ]
+    },
+    "demand_by_time": {
+      "bytes": 51097,
+      "path": "data/gold/demand_by_time/year=2024/month=07",
+      "rows": 744,
+      "schema": [
+        {
+          "name": "source_year",
+          "type": "int"
+        },
+        {
+          "name": "source_month",
+          "type": "int"
+        },
+        {
+          "name": "pickup_date",
+          "type": "date"
+        },
+        {
+          "name": "pickup_hour",
+          "type": "int"
+        },
+        {
+          "name": "pickup_weekday",
+          "type": "int"
+        },
+        {
+          "name": "trip_count",
+          "type": "bigint"
+        },
+        {
+          "name": "total_trip_distance_miles",
+          "type": "double"
+        },
+        {
+          "name": "avg_trip_distance_miles",
+          "type": "double"
+        },
+        {
+          "name": "total_trip_duration_minutes",
+          "type": "double"
+        },
+        {
+          "name": "avg_trip_duration_minutes",
+          "type": "double"
+        },
+        {
+          "name": "reported_passenger_count",
+          "type": "bigint"
+        },
+        {
+          "name": "total_fare_amount",
+          "type": "double"
+        },
+        {
+          "name": "total_tip_amount",
+          "type": "double"
+        },
+        {
+          "name": "total_amount",
+          "type": "double"
+        }
+      ]
+    },
+    "quality_summary": {
+      "bytes": 14581,
+      "path": "data/gold/quality_summary/year=2024/month=07",
+      "rows": 20,
+      "schema": [
+        {
+          "name": "source_year",
+          "type": "int"
+        },
+        {
+          "name": "source_month",
+          "type": "int"
+        },
+        {
+          "name": "quality_category",
+          "type": "string"
+        },
+        {
+          "name": "quality_code",
+          "type": "string"
+        },
+        {
+          "name": "record_count",
+          "type": "bigint"
+        },
+        {
+          "name": "denominator_count",
+          "type": "bigint"
+        },
+        {
+          "name": "record_rate",
+          "type": "double"
+        }
+      ]
+    }
+  },
+  "rejected_rows": 1116,
+  "run_at_utc": "2026-11-26T11:07:46.139001+00:00",
+  "source": "Silver accepted/rejected Parquet only",
+  "source_month": 7,
+  "source_rows": 3076903,
+  "source_year": 2024
+}

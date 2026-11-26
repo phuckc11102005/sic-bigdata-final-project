@@ -1,0 +1,122 @@
+docker : WARNING: Using incubator modules: jdk.incubator.vector
+At line:2 char:1
++ docker compose exec -T spark python3 /workspace/scripts/run_experimen ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Using ...ncubator.vector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/26 11:56:11 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java 
+classes where applicable
+
+[Stage 1:>                                                          (0 + 4) / 4]
+
+                                                                                
+
+[Stage 3:>                                                          (0 + 4) / 4]
+
+                                                                                
+
+[Stage 7:>                                                          (0 + 4) / 4]
+
+[Stage 9:>                                                          (0 + 1) / 1]
+
+                                                                                
+
+[Stage 10:>                                                         (0 + 4) / 4]
+
+[Stage 12:>                                                         (0 + 4) / 6]
+
+[Stage 12:===================>                                      (2 + 4) / 6]
+
+[Stage 12:======================================>                   (4 + 2) / 6]
+
+[Stage 12:================================================>         (5 + 1) / 6]
+
+                                                                                
+
+[Stage 13:>                                                         (0 + 4) / 4]
+
+[Stage 15:>                                                         (0 + 4) / 4]
+
+[Stage 15:===========================================>              (3 + 1) / 4]
+
+FORMAT format=parquet repetition=1/3 input_rows=2963736 read=5.299s aggregation=12.567s elapsed=21.187s
+                                                                                
+
+[Stage 37:>                                                         (0 + 4) / 4]
+
+                                                                                
+
+[Stage 44:>                                                         (0 + 4) / 4]
+
+[Stage 46:================================================>         (5 + 1) / 6]
+
+                                                                                
+
+[Stage 49:===========================================>              (3 + 1) / 4]
+
+FORMAT format=csv repetition=1/3 input_rows=2963736 read=7.788s aggregation=8.503s elapsed=19.076s
+                                                                                
+
+[Stage 88:==============>                                           (1 + 3) / 4]
+
+                                                                                
+
+[Stage 104:>                                                        (0 + 4) / 4]
+
+[Stage 104:==========================================>              (3 + 1) / 4]
+
+                                                                                
+
+[Stage 111:==========================================>              (3 + 1) / 4]
+
+[Stage 113:===============================================>         (5 + 1) / 6]
+
+                                                                                
+
+[Stage 116:==========================================>              (3 + 1) / 4]
+
+FORMAT format=csv repetition=2/3 input_rows=2963736 read=6.920s aggregation=8.345s elapsed=18.091s
+                                                                                
+
+[Stage 139:>                                                        (0 + 4) / 4]
+
+                                                                                
+
+[Stage 146:>                                                        (0 + 4) / 4]
+
+[Stage 148:===============================================>         (5 + 1) / 6]
+
+                                                                                
+
+[Stage 149:>                                                        (0 + 4) / 4]
+
+[Stage 151:==============>                                          (1 + 3) / 4]
+
+FORMAT format=parquet repetition=2/3 input_rows=2963736 read=3.307s aggregation=9.014s elapsed=15.119s
+                                                                                
+
+[Stage 207:>                                                        (0 + 4) / 4]
+
+                                                                                
+
+[Stage 219:============================>                            (2 + 2) / 4]
+
+[Stage 219:==========================================>              (3 + 1) / 4]
+
+FORMAT format=parquet repetition=3/3 input_rows=2963736 read=3.548s aggregation=8.499s elapsed=14.872s
+                                                                                
+
+[Stage 241:>                                                        (0 + 4) / 4]
+
+                                                                                
+
+[Stage 251:>                                                        (0 + 4) / 4]
+
+[Stage 253:==========================================>              (3 + 1) / 4]
+
+FORMAT format=csv repetition=3/3 input_rows=2963736 read=7.268s aggregation=8.344s elapsed=18.428s
+                                                                                

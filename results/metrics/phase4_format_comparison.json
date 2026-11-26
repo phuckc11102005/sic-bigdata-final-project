@@ -1,0 +1,2027 @@
+{
+  "aggregation": "The same three Gold demand aggregations and measure formulas are applied to the same January accepted rows.",
+  "comparison": {
+    "aggregation_equality_passed": true,
+    "paired_repetitions": [
+      {
+        "aggregation_equality": {
+          "outputs": {
+            "demand_by_dropoff_zone": {
+              "double_tolerance": "max(1e-8 absolute, 1e-12 relative)",
+              "mismatched_rows": 0,
+              "passed": true,
+              "schema_match": true
+            },
+            "demand_by_pickup_zone": {
+              "double_tolerance": "max(1e-8 absolute, 1e-12 relative)",
+              "mismatched_rows": 0,
+              "passed": true,
+              "schema_match": true
+            },
+            "demand_by_time": {
+              "double_tolerance": "max(1e-8 absolute, 1e-12 relative)",
+              "mismatched_rows": 0,
+              "passed": true,
+              "schema_match": true
+            }
+          },
+          "passed": true
+        },
+        "input_rows_match": true,
+        "output_bytes": {
+          "demand_by_dropoff_zone": {
+            "csv": 4619567,
+            "parquet": 4620183
+          },
+          "demand_by_pickup_zone": {
+            "csv": 3379210,
+            "parquet": 3381642
+          },
+          "demand_by_time": {
+            "csv": 50007,
+            "parquet": 49651
+          }
+        },
+        "output_rows_match": true,
+        "passed": true,
+        "repetition": 1
+      },
+      {
+        "aggregation_equality": {
+          "outputs": {
+            "demand_by_dropoff_zone": {
+              "double_tolerance": "max(1e-8 absolute, 1e-12 relative)",
+              "mismatched_rows": 0,
+              "passed": true,
+              "schema_match": true
+            },
+            "demand_by_pickup_zone": {
+              "double_tolerance": "max(1e-8 absolute, 1e-12 relative)",
+              "mismatched_rows": 0,
+              "passed": true,
+              "schema_match": true
+            },
+            "demand_by_time": {
+              "double_tolerance": "max(1e-8 absolute, 1e-12 relative)",
+              "mismatched_rows": 0,
+              "passed": true,
+              "schema_match": true
+            }
+          },
+          "passed": true
+        },
+        "input_rows_match": true,
+        "output_bytes": {
+          "demand_by_dropoff_zone": {
+            "csv": 4619567,
+            "parquet": 4620183
+          },
+          "demand_by_pickup_zone": {
+            "csv": 3379210,
+            "parquet": 3381642
+          },
+          "demand_by_time": {
+            "csv": 50007,
+            "parquet": 49651
+          }
+        },
+        "output_rows_match": true,
+        "passed": true,
+        "repetition": 2
+      },
+      {
+        "aggregation_equality": {
+          "outputs": {
+            "demand_by_dropoff_zone": {
+              "double_tolerance": "max(1e-8 absolute, 1e-12 relative)",
+              "mismatched_rows": 0,
+              "passed": true,
+              "schema_match": true
+            },
+            "demand_by_pickup_zone": {
+              "double_tolerance": "max(1e-8 absolute, 1e-12 relative)",
+              "mismatched_rows": 0,
+              "passed": true,
+              "schema_match": true
+            },
+            "demand_by_time": {
+              "double_tolerance": "max(1e-8 absolute, 1e-12 relative)",
+              "mismatched_rows": 0,
+              "passed": true,
+              "schema_match": true
+            }
+          },
+          "passed": true
+        },
+        "input_rows_match": true,
+        "output_bytes": {
+          "demand_by_dropoff_zone": {
+            "csv": 4619567,
+            "parquet": 4620183
+          },
+          "demand_by_pickup_zone": {
+            "csv": 3379210,
+            "parquet": 3381642
+          },
+          "demand_by_time": {
+            "csv": 50007,
+            "parquet": 49651
+          }
+        },
+        "output_rows_match": true,
+        "passed": true,
+        "repetition": 3
+      }
+    ],
+    "status": "PASS"
+  },
+  "completed_at_utc": "2026-11-26T12:04:31.315212+00:00",
+  "csv_generation": {
+    "bytes": 356776992,
+    "cleanup": "Temporary CSV, projected Parquet, and aggregate outputs are removed after final metrics are written.",
+    "data_file_count": 4,
+    "elapsed_seconds": 6.734,
+    "schema_mode": "explicit common demand-column schema; inference disabled",
+    "source": "Common Gold-demand column projection from January Silver accepted Parquet",
+    "source_row_count": 2963736,
+    "temporary_path": "data/benchmark_tmp/phase4-format-56bd6846746c4a8a990f7280c273b3ab/january_silver_demand_csv"
+  },
+  "disk_preflight": {
+    "free_bytes_before_run": 342763323392,
+    "required_free_bytes": 2147483648
+  },
+  "environment": {
+    "container_limits": {
+      "cpu_limit": 4.0,
+      "memory_limit_bytes": 8589934592
+    },
+    "jvm_session_behavior": "One Spark/JVM session per script invocation, reused across repetitions.",
+    "runtime_versions": {
+      "java": "21.0.13",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+      "pyspark": "4.3.0",
+      "python": "3.10.12",
+      "spark": "4.3.0"
+    },
+    "spark_configuration": {
+      "spark.driver.memory": "4g",
+      "spark.master": "local[4]",
+      "spark.sql.adaptive.enabled": "true",
+      "spark.sql.parquet.mergeSchema": "false",
+      "spark.sql.session.timeZone": "America/New_York",
+      "spark.sql.shuffle.partitions": "8"
+    },
+    "spark_master": "local[4]",
+    "spark_session_start_seconds": 5.239
+  },
+  "experiment": "January Silver accepted CSV vs Parquet read and aggregation",
+  "fixed_month": "2024-01",
+  "format_summaries": {
+    "csv": {
+      "aggregation_write_seconds": {
+        "max": 8.591,
+        "mean": 8.496,
+        "median": 8.45,
+        "min": 8.447
+      },
+      "elapsed_wall_seconds": {
+        "max": 19.024,
+        "mean": 18.41,
+        "median": 18.364,
+        "min": 17.841
+      },
+      "input_bytes": 356776992,
+      "input_file_count": 4,
+      "input_load_seconds": {
+        "max": 7.717,
+        "mean": 7.152,
+        "median": 6.989,
+        "min": 6.75
+      },
+      "output_validation_seconds": {
+        "max": 2.859,
+        "mean": 2.761,
+        "median": 2.785,
+        "min": 2.64
+      }
+    },
+    "parquet": {
+      "aggregation_write_seconds": {
+        "max": 11.864,
+        "mean": 9.574,
+        "median": 8.611,
+        "min": 8.247
+      },
+      "elapsed_wall_seconds": {
+        "max": 19.693,
+        "mean": 16.128,
+        "median": 14.461,
+        "min": 14.231
+      },
+      "input_bytes": 37949698,
+      "input_file_count": 4,
+      "input_load_seconds": {
+        "max": 4.584,
+        "mean": 3.635,
+        "median": 3.207,
+        "min": 3.113
+      },
+      "output_validation_seconds": {
+        "max": 3.245,
+        "mean": 2.919,
+        "median": 2.87,
+        "min": 2.643
+      }
+    }
+  },
+  "input_formats": {
+    "csv": {
+      "bytes": 356776992,
+      "data_file_count": 4,
+      "schema_mode": "explicit projected-Silver schema; no inference"
+    },
+    "parquet": {
+      "bytes": 37949698,
+      "data_file_count": 4,
+      "schema_mode": "physical schema of projected January Silver Parquet",
+      "temporary_path": "data/benchmark_tmp/phase4-format-56bd6846746c4a8a990f7280c273b3ab/january_silver_demand_parquet"
+    }
+  },
+  "input_layer": "Common demand-column projection from January Silver accepted Parquet; projected CSV and Parquet inputs are staged temporarily.",
+  "input_preparation": {
+    "common_columns": [
+      "source_year",
+      "source_month",
+      "pickup_date",
+      "pickup_hour",
+      "pickup_weekday",
+      "pickup_location_id",
+      "pickup_zone_name",
+      "pickup_borough",
+      "dropoff_location_id",
+      "dropoff_zone_name",
+      "dropoff_borough",
+      "trip_distance",
+      "trip_duration_minutes",
+      "passenger_count",
+      "fare_amount",
+      "tip_amount",
+      "total_amount"
+    ],
+    "csv_generation_seconds": 6.734,
+    "original_silver_parquet_bytes": 78713258,
+    "original_silver_parquet_data_file_count": 4,
+    "projected_parquet_generation_seconds": 7.149,
+    "rows": 2963736,
+    "same_projected_silver_rows_and_columns_for_both_formats": true,
+    "total_source_read_and_format_preparation_seconds": 23.689
+  },
+  "methodology": {
+    "execution": "Apache Spark local single-machine; no distributed cluster claim.",
+    "os_page_cache": "Not controlled or flushed; first/subsequent reads are labeled with cache uncertainty.",
+    "repetitions_requested": 3,
+    "session_start": "One Spark session/JVM is started per command and reused across repetitions; startup is measured separately.",
+    "spark_cache": "Input DataFrames use DISK_ONLY within a repetition and are unpersisted afterward to avoid retaining trip-level rows in the local JVM heap."
+  },
+  "runs": [
+    {
+      "aggregation_write_seconds": 11.864,
+      "cache_state": "Spark DataFrame cache starts empty and is populated for this repetition; OS/page cache is uncontrolled. First measured parquet source read for format comparison; overlapping prior workloads may already have touched these months.",
+      "container_limits": {
+        "cpu_limit": 4.0,
+        "memory_limit_bytes": 8589934592
+      },
+      "elapsed_wall_seconds": 19.693,
+      "input_bytes": 37949698,
+      "input_file_count": 4,
+      "input_format": "parquet",
+      "input_load_seconds": 4.584,
+      "input_rows": 2963736,
+      "input_schema_mode": "Silver Parquet schema projected to common demand columns",
+      "months": [
+        1
+      ],
+      "output_bytes": 8051476,
+      "output_file_count": 11,
+      "output_rows": 194307,
+      "output_validation_seconds": 3.245,
+      "outputs": {
+        "demand_by_dropoff_zone": {
+          "bytes": 4620183,
+          "parquet_part_file_count": 4,
+          "rows": 116056,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_location_id",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "dropoff_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 116056,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000023,
+            "total_fare_amount": 53844071.32000008,
+            "total_tip_amount": 9888727.99999996,
+            "total_trip_distance_miles": 10826611.410000015,
+            "total_trip_duration_minutes": 46286364.08333331,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_pickup_zone": {
+          "bytes": 3381642,
+          "parquet_part_file_count": 6,
+          "rows": 77507,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "pickup_location_id",
+              "type": "int"
+            },
+            {
+              "name": "pickup_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "pickup_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 77507,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000007,
+            "total_fare_amount": 53844071.31999971,
+            "total_tip_amount": 9888728.000000065,
+            "total_trip_distance_miles": 10826611.409999996,
+            "total_trip_duration_minutes": 46286364.083332956,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_time": {
+          "bytes": 49651,
+          "parquet_part_file_count": 1,
+          "rows": 744,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 744,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.90999997,
+            "total_fare_amount": 53844071.31999999,
+            "total_tip_amount": 9888727.999999993,
+            "total_trip_distance_miles": 10826611.410000006,
+            "total_trip_duration_minutes": 46286364.08333334,
+            "trip_count_sum": 2963736
+          }
+        }
+      },
+      "repetition": 1,
+      "runtime_versions": {
+        "java": "21.0.13",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "pyspark": "4.3.0",
+        "python": "3.10.12",
+        "spark": "4.3.0"
+      },
+      "spark_configuration": {
+        "spark.driver.memory": "4g",
+        "spark.master": "local[4]",
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.parquet.mergeSchema": "false",
+        "spark.sql.session.timeZone": "America/New_York",
+        "spark.sql.shuffle.partitions": "8"
+      },
+      "spark_master": "local[4]",
+      "spark_session_start_seconds": 5.239,
+      "status": "PASS"
+    },
+    {
+      "aggregation_write_seconds": 8.447,
+      "cache_state": "Spark DataFrame cache starts empty and is populated for this repetition; OS/page cache is uncontrolled. First measured csv source read for format comparison; overlapping prior workloads may already have touched these months.",
+      "container_limits": {
+        "cpu_limit": 4.0,
+        "memory_limit_bytes": 8589934592
+      },
+      "elapsed_wall_seconds": 19.024,
+      "input_bytes": 356776992,
+      "input_file_count": 4,
+      "input_format": "csv",
+      "input_load_seconds": 7.717,
+      "input_rows": 2963736,
+      "input_schema_mode": "explicit common demand-column schema copied from projected Parquet",
+      "months": [
+        1
+      ],
+      "output_bytes": 8048784,
+      "output_file_count": 11,
+      "output_rows": 194307,
+      "output_validation_seconds": 2.859,
+      "outputs": {
+        "demand_by_dropoff_zone": {
+          "bytes": 4619567,
+          "parquet_part_file_count": 4,
+          "rows": 116056,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_location_id",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "dropoff_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 116056,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000023,
+            "total_fare_amount": 53844071.32000008,
+            "total_tip_amount": 9888727.99999996,
+            "total_trip_distance_miles": 10826611.410000015,
+            "total_trip_duration_minutes": 46286364.08333331,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_pickup_zone": {
+          "bytes": 3379210,
+          "parquet_part_file_count": 6,
+          "rows": 77507,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "pickup_location_id",
+              "type": "int"
+            },
+            {
+              "name": "pickup_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "pickup_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 77507,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000007,
+            "total_fare_amount": 53844071.31999971,
+            "total_tip_amount": 9888728.000000065,
+            "total_trip_distance_miles": 10826611.409999996,
+            "total_trip_duration_minutes": 46286364.083332956,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_time": {
+          "bytes": 50007,
+          "parquet_part_file_count": 1,
+          "rows": 744,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 744,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.90999995,
+            "total_fare_amount": 53844071.31999999,
+            "total_tip_amount": 9888727.999999993,
+            "total_trip_distance_miles": 10826611.410000006,
+            "total_trip_duration_minutes": 46286364.08333334,
+            "trip_count_sum": 2963736
+          }
+        }
+      },
+      "repetition": 1,
+      "runtime_versions": {
+        "java": "21.0.13",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "pyspark": "4.3.0",
+        "python": "3.10.12",
+        "spark": "4.3.0"
+      },
+      "spark_configuration": {
+        "spark.driver.memory": "4g",
+        "spark.master": "local[4]",
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.parquet.mergeSchema": "false",
+        "spark.sql.session.timeZone": "America/New_York",
+        "spark.sql.shuffle.partitions": "8"
+      },
+      "spark_master": "local[4]",
+      "spark_session_start_seconds": 5.239,
+      "status": "PASS"
+    },
+    {
+      "aggregation_write_seconds": 8.591,
+      "cache_state": "Spark DataFrame cache starts empty after prior repetition was unpersisted; OS/page cache is uncontrolled and may be warm for csv source format comparison. No OS cache flush was attempted.",
+      "container_limits": {
+        "cpu_limit": 4.0,
+        "memory_limit_bytes": 8589934592
+      },
+      "elapsed_wall_seconds": 18.364,
+      "input_bytes": 356776992,
+      "input_file_count": 4,
+      "input_format": "csv",
+      "input_load_seconds": 6.989,
+      "input_rows": 2963736,
+      "input_schema_mode": "explicit common demand-column schema copied from projected Parquet",
+      "months": [
+        1
+      ],
+      "output_bytes": 8048784,
+      "output_file_count": 11,
+      "output_rows": 194307,
+      "output_validation_seconds": 2.785,
+      "outputs": {
+        "demand_by_dropoff_zone": {
+          "bytes": 4619567,
+          "parquet_part_file_count": 4,
+          "rows": 116056,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_location_id",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "dropoff_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 116056,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000023,
+            "total_fare_amount": 53844071.32000008,
+            "total_tip_amount": 9888727.99999996,
+            "total_trip_distance_miles": 10826611.410000015,
+            "total_trip_duration_minutes": 46286364.08333331,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_pickup_zone": {
+          "bytes": 3379210,
+          "parquet_part_file_count": 6,
+          "rows": 77507,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "pickup_location_id",
+              "type": "int"
+            },
+            {
+              "name": "pickup_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "pickup_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 77507,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000007,
+            "total_fare_amount": 53844071.31999971,
+            "total_tip_amount": 9888728.000000065,
+            "total_trip_distance_miles": 10826611.409999996,
+            "total_trip_duration_minutes": 46286364.083332956,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_time": {
+          "bytes": 50007,
+          "parquet_part_file_count": 1,
+          "rows": 744,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 744,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.90999995,
+            "total_fare_amount": 53844071.31999999,
+            "total_tip_amount": 9888727.999999993,
+            "total_trip_distance_miles": 10826611.410000006,
+            "total_trip_duration_minutes": 46286364.08333334,
+            "trip_count_sum": 2963736
+          }
+        }
+      },
+      "repetition": 2,
+      "runtime_versions": {
+        "java": "21.0.13",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "pyspark": "4.3.0",
+        "python": "3.10.12",
+        "spark": "4.3.0"
+      },
+      "spark_configuration": {
+        "spark.driver.memory": "4g",
+        "spark.master": "local[4]",
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.parquet.mergeSchema": "false",
+        "spark.sql.session.timeZone": "America/New_York",
+        "spark.sql.shuffle.partitions": "8"
+      },
+      "spark_master": "local[4]",
+      "spark_session_start_seconds": 5.239,
+      "status": "PASS"
+    },
+    {
+      "aggregation_write_seconds": 8.611,
+      "cache_state": "Spark DataFrame cache starts empty after prior repetition was unpersisted; OS/page cache is uncontrolled and may be warm for parquet source format comparison. No OS cache flush was attempted.",
+      "container_limits": {
+        "cpu_limit": 4.0,
+        "memory_limit_bytes": 8589934592
+      },
+      "elapsed_wall_seconds": 14.461,
+      "input_bytes": 37949698,
+      "input_file_count": 4,
+      "input_format": "parquet",
+      "input_load_seconds": 3.207,
+      "input_rows": 2963736,
+      "input_schema_mode": "Silver Parquet schema projected to common demand columns",
+      "months": [
+        1
+      ],
+      "output_bytes": 8051476,
+      "output_file_count": 11,
+      "output_rows": 194307,
+      "output_validation_seconds": 2.643,
+      "outputs": {
+        "demand_by_dropoff_zone": {
+          "bytes": 4620183,
+          "parquet_part_file_count": 4,
+          "rows": 116056,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_location_id",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "dropoff_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 116056,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000023,
+            "total_fare_amount": 53844071.32000008,
+            "total_tip_amount": 9888727.99999996,
+            "total_trip_distance_miles": 10826611.410000015,
+            "total_trip_duration_minutes": 46286364.08333331,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_pickup_zone": {
+          "bytes": 3381642,
+          "parquet_part_file_count": 6,
+          "rows": 77507,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "pickup_location_id",
+              "type": "int"
+            },
+            {
+              "name": "pickup_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "pickup_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 77507,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000007,
+            "total_fare_amount": 53844071.31999971,
+            "total_tip_amount": 9888728.000000065,
+            "total_trip_distance_miles": 10826611.409999996,
+            "total_trip_duration_minutes": 46286364.083332956,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_time": {
+          "bytes": 49651,
+          "parquet_part_file_count": 1,
+          "rows": 744,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 744,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.90999997,
+            "total_fare_amount": 53844071.31999999,
+            "total_tip_amount": 9888727.999999993,
+            "total_trip_distance_miles": 10826611.410000006,
+            "total_trip_duration_minutes": 46286364.08333334,
+            "trip_count_sum": 2963736
+          }
+        }
+      },
+      "repetition": 2,
+      "runtime_versions": {
+        "java": "21.0.13",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "pyspark": "4.3.0",
+        "python": "3.10.12",
+        "spark": "4.3.0"
+      },
+      "spark_configuration": {
+        "spark.driver.memory": "4g",
+        "spark.master": "local[4]",
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.parquet.mergeSchema": "false",
+        "spark.sql.session.timeZone": "America/New_York",
+        "spark.sql.shuffle.partitions": "8"
+      },
+      "spark_master": "local[4]",
+      "spark_session_start_seconds": 5.239,
+      "status": "PASS"
+    },
+    {
+      "aggregation_write_seconds": 8.247,
+      "cache_state": "Spark DataFrame cache starts empty after prior repetition was unpersisted; OS/page cache is uncontrolled and may be warm for parquet source format comparison. No OS cache flush was attempted.",
+      "container_limits": {
+        "cpu_limit": 4.0,
+        "memory_limit_bytes": 8589934592
+      },
+      "elapsed_wall_seconds": 14.231,
+      "input_bytes": 37949698,
+      "input_file_count": 4,
+      "input_format": "parquet",
+      "input_load_seconds": 3.113,
+      "input_rows": 2963736,
+      "input_schema_mode": "Silver Parquet schema projected to common demand columns",
+      "months": [
+        1
+      ],
+      "output_bytes": 8051476,
+      "output_file_count": 11,
+      "output_rows": 194307,
+      "output_validation_seconds": 2.87,
+      "outputs": {
+        "demand_by_dropoff_zone": {
+          "bytes": 4620183,
+          "parquet_part_file_count": 4,
+          "rows": 116056,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_location_id",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "dropoff_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 116056,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000023,
+            "total_fare_amount": 53844071.32000008,
+            "total_tip_amount": 9888727.99999996,
+            "total_trip_distance_miles": 10826611.410000015,
+            "total_trip_duration_minutes": 46286364.08333331,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_pickup_zone": {
+          "bytes": 3381642,
+          "parquet_part_file_count": 6,
+          "rows": 77507,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "pickup_location_id",
+              "type": "int"
+            },
+            {
+              "name": "pickup_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "pickup_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 77507,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000007,
+            "total_fare_amount": 53844071.31999971,
+            "total_tip_amount": 9888728.000000065,
+            "total_trip_distance_miles": 10826611.409999996,
+            "total_trip_duration_minutes": 46286364.083332956,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_time": {
+          "bytes": 49651,
+          "parquet_part_file_count": 1,
+          "rows": 744,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 744,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.90999997,
+            "total_fare_amount": 53844071.31999999,
+            "total_tip_amount": 9888727.999999993,
+            "total_trip_distance_miles": 10826611.410000006,
+            "total_trip_duration_minutes": 46286364.08333334,
+            "trip_count_sum": 2963736
+          }
+        }
+      },
+      "repetition": 3,
+      "runtime_versions": {
+        "java": "21.0.13",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "pyspark": "4.3.0",
+        "python": "3.10.12",
+        "spark": "4.3.0"
+      },
+      "spark_configuration": {
+        "spark.driver.memory": "4g",
+        "spark.master": "local[4]",
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.parquet.mergeSchema": "false",
+        "spark.sql.session.timeZone": "America/New_York",
+        "spark.sql.shuffle.partitions": "8"
+      },
+      "spark_master": "local[4]",
+      "spark_session_start_seconds": 5.239,
+      "status": "PASS"
+    },
+    {
+      "aggregation_write_seconds": 8.45,
+      "cache_state": "Spark DataFrame cache starts empty after prior repetition was unpersisted; OS/page cache is uncontrolled and may be warm for csv source format comparison. No OS cache flush was attempted.",
+      "container_limits": {
+        "cpu_limit": 4.0,
+        "memory_limit_bytes": 8589934592
+      },
+      "elapsed_wall_seconds": 17.841,
+      "input_bytes": 356776992,
+      "input_file_count": 4,
+      "input_format": "csv",
+      "input_load_seconds": 6.75,
+      "input_rows": 2963736,
+      "input_schema_mode": "explicit common demand-column schema copied from projected Parquet",
+      "months": [
+        1
+      ],
+      "output_bytes": 8048784,
+      "output_file_count": 11,
+      "output_rows": 194307,
+      "output_validation_seconds": 2.64,
+      "outputs": {
+        "demand_by_dropoff_zone": {
+          "bytes": 4619567,
+          "parquet_part_file_count": 4,
+          "rows": 116056,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_location_id",
+              "type": "int"
+            },
+            {
+              "name": "dropoff_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "dropoff_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 116056,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000023,
+            "total_fare_amount": 53844071.32000008,
+            "total_tip_amount": 9888727.99999996,
+            "total_trip_distance_miles": 10826611.410000015,
+            "total_trip_duration_minutes": 46286364.08333331,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_pickup_zone": {
+          "bytes": 3379210,
+          "parquet_part_file_count": 6,
+          "rows": 77507,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "pickup_location_id",
+              "type": "int"
+            },
+            {
+              "name": "pickup_zone_name",
+              "type": "string"
+            },
+            {
+              "name": "pickup_borough",
+              "type": "string"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 77507,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.91000007,
+            "total_fare_amount": 53844071.31999971,
+            "total_tip_amount": 9888728.000000065,
+            "total_trip_distance_miles": 10826611.409999996,
+            "total_trip_duration_minutes": 46286364.083332956,
+            "trip_count_sum": 2963736
+          }
+        },
+        "demand_by_time": {
+          "bytes": 50007,
+          "parquet_part_file_count": 1,
+          "rows": 744,
+          "schema": [
+            {
+              "name": "source_year",
+              "type": "int"
+            },
+            {
+              "name": "source_month",
+              "type": "int"
+            },
+            {
+              "name": "pickup_date",
+              "type": "date"
+            },
+            {
+              "name": "pickup_hour",
+              "type": "int"
+            },
+            {
+              "name": "pickup_weekday",
+              "type": "int"
+            },
+            {
+              "name": "trip_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_distance_miles",
+              "type": "double"
+            },
+            {
+              "name": "total_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "avg_trip_duration_minutes",
+              "type": "double"
+            },
+            {
+              "name": "reported_passenger_count",
+              "type": "bigint"
+            },
+            {
+              "name": "total_fare_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_tip_amount",
+              "type": "double"
+            },
+            {
+              "name": "total_amount",
+              "type": "double"
+            }
+          ],
+          "silver_trip_count_reconciles": true,
+          "summary_measures": {
+            "output_rows": 744,
+            "reported_passenger_count": 3781764.0,
+            "total_amount": 79413931.90999995,
+            "total_fare_amount": 53844071.31999999,
+            "total_tip_amount": 9888727.999999993,
+            "total_trip_distance_miles": 10826611.410000006,
+            "total_trip_duration_minutes": 46286364.08333334,
+            "trip_count_sum": 2963736
+          }
+        }
+      },
+      "repetition": 3,
+      "runtime_versions": {
+        "java": "21.0.13",
+        "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+        "pyspark": "4.3.0",
+        "python": "3.10.12",
+        "spark": "4.3.0"
+      },
+      "spark_configuration": {
+        "spark.driver.memory": "4g",
+        "spark.master": "local[4]",
+        "spark.sql.adaptive.enabled": "true",
+        "spark.sql.parquet.mergeSchema": "false",
+        "spark.sql.session.timeZone": "America/New_York",
+        "spark.sql.shuffle.partitions": "8"
+      },
+      "spark_master": "local[4]",
+      "spark_session_start_seconds": 5.239,
+      "status": "PASS"
+    }
+  ],
+  "schema_contract": "Both input formats contain the same Gold-demand column projection from January Silver accepted. CSV is read using the explicit projected Parquet schema; inference is disabled.",
+  "started_at_utc": "2026-11-26T12:02:04.950211+00:00",
+  "status": "PASS",
+  "suite_elapsed_scope": "Includes CSV setup, all paired repetitions, and equality checks; excludes Spark/JVM startup/shutdown and temporary-file cleanup.",
+  "suite_elapsed_seconds": 146.365
+}

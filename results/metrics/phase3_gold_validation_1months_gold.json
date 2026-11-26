@@ -1,0 +1,37 @@
+{
+  "elapsed_seconds": 10.795,
+  "engine": "Apache Spark local[4]",
+  "months": [
+    {
+      "accepted_rows": 2963736,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 2963736,
+        "demand_by_pickup_zone": 2963736,
+        "demand_by_time": 2963736
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 116056,
+        "demand_by_pickup_zone": 77507,
+        "demand_by_time": 744,
+        "quality_summary": 19
+      },
+      "month": 1,
+      "passed": true,
+      "rejected_rows": 888
+    }
+  ],
+  "passed": true,
+  "source": "Silver and Gold Parquet reread",
+  "validated_at_utc": "2026-11-26T11:04:53.465851+00:00"
+}

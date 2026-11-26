@@ -21,6 +21,7 @@ data/raw/
 data/bronze/
 data/silver/
 data/gold/
+data/benchmark_tmp/
 results/**
 !results/logs/
 !results/logs/**

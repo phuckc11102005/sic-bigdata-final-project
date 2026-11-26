@@ -1,0 +1,7 @@
+2026-11-26 — Phase 3 execution environment
+
+Initial attempt: `docker compose exec spark ...` could not run because the existing Spark service was stopped (`service "spark" is not running`); Docker Desktop's Linux engine was also unavailable before startup.
+
+Recovery: started the already-installed Docker Desktop application, confirmed Docker Engine 29.9.3, and ran `docker compose up -d spark`. The existing `apache/spark:4.3.0-java21-python3` service started successfully. No packages or system configuration were installed or changed.
+
+Subsequent Phase 3 tests and Spark jobs use the existing Compose service. Detailed command output is recorded in the corresponding `phase3_*.log` files.

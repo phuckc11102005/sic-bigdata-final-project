@@ -1,0 +1,21 @@
+Phase 4 scaling benchmark — failed attempts and corrective action
+
+Attempt 1 command:
+docker compose exec -T spark python3 /workspace/scripts/run_experiments.py --scaling --repetitions 3
+
+Observed failure before any workload started:
+IllegalArgumentException: [INVALID_CONF_VALUE.TYPE_MISMATCH] The value '<unset>' in the config "spark.sql.adaptive.enabled" is invalid. It should be a/an 'boolean' value.
+
+Cause and fix:
+Spark SQLConf rejects a string fallback for a boolean setting. Configuration collection now reads SparkContext settings from SparkConf and reads typed SQL settings without a string fallback. The main entry point also persists FAIL/BLOCKED metrics for errors occurring before workload execution.
+
+Attempt 2 command:
+docker compose exec -T spark python3 /workspace/scripts/run_experiments.py --scaling --repetitions 3
+
+Observed failure:
+Nine repetitions completed (all 1-, 3-, and 6-month workloads). The first 12-month workload then emitted java.lang.OutOfMemoryError from Spark executor/cleanup threads while input was persisted with MEMORY_AND_DISK in the local[4] JVM (4 GiB driver heap, 8 GiB container). The exact output and partial run evidence are retained in `phase4_scaling_attempt_1_failure.json`.
+
+Cause and fix:
+The trip-level cached DataFrame expanded beyond the local JVM heap for the full-year workload. Input persistence was changed to DISK_ONLY for every workload/format, and each repetition unpersists its input before the next. The existing Spark/Docker CPU and memory limits were not changed. The interrupted process was stopped by its verified container PID; only its unique `data/benchmark_tmp/phase4-scaling-8aedf5e8b95847f5940074ecfdebc017` directory was cleaned after saving failure evidence.
+
+A rerun with the disk-only persistence strategy is recorded in `phase4_scaling_experiment.log` and the final metrics file.

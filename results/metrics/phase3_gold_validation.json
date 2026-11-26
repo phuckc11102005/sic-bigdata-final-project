@@ -1,0 +1,357 @@
+{
+  "elapsed_seconds": 76.519,
+  "engine": "Apache Spark local[4]",
+  "months": [
+    {
+      "accepted_rows": 2963736,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 2963736,
+        "demand_by_pickup_zone": 2963736,
+        "demand_by_time": 2963736
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 116056,
+        "demand_by_pickup_zone": 77507,
+        "demand_by_time": 744,
+        "quality_summary": 19
+      },
+      "month": 1,
+      "passed": true,
+      "rejected_rows": 888
+    },
+    {
+      "accepted_rows": 3006707,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3006707,
+        "demand_by_pickup_zone": 3006707,
+        "demand_by_time": 3006707
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 108836,
+        "demand_by_pickup_zone": 74356,
+        "demand_by_time": 696,
+        "quality_summary": 20
+      },
+      "month": 2,
+      "passed": true,
+      "rejected_rows": 819
+    },
+    {
+      "accepted_rows": 3581477,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3581477,
+        "demand_by_pickup_zone": 3581477,
+        "demand_by_time": 3581477
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 122349,
+        "demand_by_pickup_zone": 88991,
+        "demand_by_time": 743,
+        "quality_summary": 19
+      },
+      "month": 3,
+      "passed": true,
+      "rejected_rows": 1151
+    },
+    {
+      "accepted_rows": 3513191,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3513191,
+        "demand_by_pickup_zone": 3513191,
+        "demand_by_time": 3513191
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 119317,
+        "demand_by_pickup_zone": 85923,
+        "demand_by_time": 720,
+        "quality_summary": 19
+      },
+      "month": 4,
+      "passed": true,
+      "rejected_rows": 1098
+    },
+    {
+      "accepted_rows": 3722653,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3722653,
+        "demand_by_pickup_zone": 3722653,
+        "demand_by_time": 3722653
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 125534,
+        "demand_by_pickup_zone": 92940,
+        "demand_by_time": 744,
+        "quality_summary": 19
+      },
+      "month": 5,
+      "passed": true,
+      "rejected_rows": 1180
+    },
+    {
+      "accepted_rows": 3538002,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3538002,
+        "demand_by_pickup_zone": 3538002,
+        "demand_by_time": 3538002
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 121255,
+        "demand_by_pickup_zone": 89775,
+        "demand_by_time": 720,
+        "quality_summary": 19
+      },
+      "month": 6,
+      "passed": true,
+      "rejected_rows": 1191
+    },
+    {
+      "accepted_rows": 3075787,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3075787,
+        "demand_by_pickup_zone": 3075787,
+        "demand_by_time": 3075787
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 123975,
+        "demand_by_pickup_zone": 87525,
+        "demand_by_time": 744,
+        "quality_summary": 20
+      },
+      "month": 7,
+      "passed": true,
+      "rejected_rows": 1116
+    },
+    {
+      "accepted_rows": 2978114,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 2978114,
+        "demand_by_pickup_zone": 2978114,
+        "demand_by_time": 2978114
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 126195,
+        "demand_by_pickup_zone": 89317,
+        "demand_by_time": 744,
+        "quality_summary": 19
+      },
+      "month": 8,
+      "passed": true,
+      "rejected_rows": 1069
+    },
+    {
+      "accepted_rows": 3631820,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3631820,
+        "demand_by_pickup_zone": 3631820,
+        "demand_by_time": 3631820
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 123535,
+        "demand_by_pickup_zone": 93366,
+        "demand_by_time": 720,
+        "quality_summary": 19
+      },
+      "month": 9,
+      "passed": true,
+      "rejected_rows": 1210
+    },
+    {
+      "accepted_rows": 3832727,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3832727,
+        "demand_by_pickup_zone": 3832727,
+        "demand_by_time": 3832727
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 124793,
+        "demand_by_pickup_zone": 94660,
+        "demand_by_time": 744,
+        "quality_summary": 20
+      },
+      "month": 10,
+      "passed": true,
+      "rejected_rows": 1044
+    },
+    {
+      "accepted_rows": 3644458,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3644458,
+        "demand_by_pickup_zone": 3644458,
+        "demand_by_time": 3644458
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 121602,
+        "demand_by_pickup_zone": 94045,
+        "demand_by_time": 720,
+        "quality_summary": 19
+      },
+      "month": 11,
+      "passed": true,
+      "rejected_rows": 1911
+    },
+    {
+      "accepted_rows": 3667114,
+      "checks": {
+        "accepted_and_rejected_null_counts_reconcile": true,
+        "accepted_flag_counts_reconcile": true,
+        "demand_by_dropoff_zone_reconciles": true,
+        "demand_by_pickup_zone_reconciles": true,
+        "demand_by_time_reconciles": true,
+        "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
+        "quality_schema_matches_contract": true,
+        "quality_totals_reconcile": true,
+        "rejection_reason_counts_reconcile": true
+      },
+      "demand_trip_totals": {
+        "demand_by_dropoff_zone": 3667114,
+        "demand_by_pickup_zone": 3667114,
+        "demand_by_time": 3667114
+      },
+      "gold_rows": {
+        "demand_by_dropoff_zone": 123485,
+        "demand_by_pickup_zone": 93235,
+        "demand_by_time": 744,
+        "quality_summary": 19
+      },
+      "month": 12,
+      "passed": true,
+      "rejected_rows": 1257
+    }
+  ],
+  "passed": true,
+  "source": "Silver and Gold Parquet reread",
+  "validated_at_utc": "2026-11-26T11:11:17.025434+00:00"
+}

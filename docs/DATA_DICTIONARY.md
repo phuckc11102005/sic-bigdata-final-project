@@ -1,6 +1,6 @@
 # Data Dictionary
 
-**Status:** Source fields are checked against the acquired 2024 Parquet schema. Silver casts, derived fields, reject reasons, anomaly flags, and taxi-zone enrichment are implemented in `src/nyc_taxi/silver_etl.py`.
+**Status:** Source fields are checked against the acquired 2024 Parquet schema. Silver cleaning and the Phase 3 Gold contract are implemented in `src/nyc_taxi/` and verified against 2024 Silver inputs.
 
 Source: [TLC Yellow Taxi data dictionary](https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf). TLC states that `cbd_congestion_fee` is added from 2025 onward; it is outside the selected 2024 period.
 
@@ -57,3 +57,53 @@ All fields are nullable in the Parquet metadata. Spark reported these physical t
 | NULL in optional fields (including passenger count, rate code, flags, surcharges) | Preserve NULL; do not impute | Source does not provide a defensible replacement value; compare per-column NULL counts/rates before and after. |
 | Zero distance, distance over 100 miles, duration over 24 hours, or negative fare/total | Keep the structurally valid trip and attach a `quality_flags` code | These are reviewable anomalies, not proof that the submitted trip is invalid; count flags separately and do not silently exclude them from demand counts. |
 | String flag casing/whitespace and source field naming | Trim/uppercase the flag and use lowercase snake_case Silver names | Makes categorical values and schema consistent; validate output schema and normalized values. |
+
+## Gold analytics contract
+
+Gold reads only Silver Parquet under `data/silver/year=2024/month=MM/{accepted,rejected}/`. The job never reads raw TLC trip files and does not collect trip-level records to the driver. Each dataset is Parquet, stored in a month-scoped Hive-style path `data/gold/<dataset>/year=2024/month=MM/`; rerunning a month replaces that month rather than appending.
+
+All time keys use the local, timezone-naive pickup timestamp in Silver. `pickup_weekday` follows Spark numbering (Sunday=1 through Saturday=7). `source_year` and `source_month` identify the Silver source partition, while `pickup_date` and `pickup_hour` are pickup calendar values.
+
+### Demand datasets
+
+| Dataset | Grain (one row per distinct key) | Key schema |
+|---|---|---|
+| `demand_by_time` | Source year/month + pickup date + pickup hour + weekday | `source_year int`, `source_month int`, `pickup_date date`, `pickup_hour int`, `pickup_weekday int` |
+| `demand_by_pickup_zone` | Time grain + pickup zone ID, name and borough | Time keys + `pickup_location_id int`, `pickup_zone_name string`, `pickup_borough string` |
+| `demand_by_dropoff_zone` | Time grain + drop-off zone ID, name and borough | Time keys + `dropoff_location_id int`, `dropoff_zone_name string`, `dropoff_borough string` |
+
+The drop-off-zone dataset is grouped by the trip's **pickup** date/hour/weekday, not arrival time; it answers which drop-off zones receive trips that started in a given pickup time bucket. Zone names and boroughs come from the enriched Silver rows.
+
+All demand datasets share these measure fields:
+
+| Field | Type | Formula / unit |
+|---|---|---|
+| `trip_count` | `bigint` | Count of accepted Silver trip rows in the grain. |
+| `total_trip_distance_miles` | `double` | Sum of non-NULL `trip_distance`, miles. |
+| `avg_trip_distance_miles` | `double` | Average of non-NULL `trip_distance`, miles. |
+| `total_trip_duration_minutes` | `double` | Sum of non-NULL `trip_duration_minutes`, minutes. |
+| `avg_trip_duration_minutes` | `double` | Average of non-NULL `trip_duration_minutes`, minutes. |
+| `reported_passenger_count` | `bigint` | Sum of known, non-NULL driver-reported passenger counts; not an imputed estimate. |
+| `total_fare_amount` | `double` | Sum of non-NULL `fare_amount`, USD. |
+| `total_tip_amount` | `double` | Sum of non-NULL `tip_amount`, USD; cash tips are absent from this TLC field. |
+| `total_amount` | `double` | Sum of non-NULL `total_amount`, USD. |
+
+Spark `sum` and `avg` ignore NULL inputs; if a measure has no non-NULL values for a group, its result remains NULL. Counts count records, independent of optional measure NULLs. No measure is imputed or winsorized. Accepted rows carrying any `quality_flags` remain included in demand totals; negative and outlier monetary/distance/duration values are included as recorded, and are separately visible in the quality summary. Consequently financial sums are descriptive source totals, not audited revenue.
+
+### Quality dataset
+
+`quality_summary` has one row per source month, category and code:
+
+| Field | Type | Meaning |
+|---|---|---|
+| `source_year` | `int` | Silver source year. |
+| `source_month` | `int` | Silver source month. |
+| `quality_category` | `string` | One of `accepted_records`, `rejected_records`, `rejection_reason`, `accepted_anomaly_flag`, `accepted_null_values`, `rejected_null_values`. |
+| `quality_code` | `string` | Total code (`ALL_ACCEPTED` / `ALL_REJECTED`), Silver reason/flag code, or nullable field name. |
+| `record_count` | `bigint` | Rows with that status/reason/flag, or NULLs for that field. |
+| `denominator_count` | `bigint` | Source rows, rejected rows, accepted rows, or category-specific accepted/rejected row count. |
+| `record_rate` | `double` | `record_count / denominator_count`; NULL if the denominator is zero. |
+
+Accepted/rejected record rates use all Silver rows in the month as denominator. Each rejection reason uses rejected rows; a row may carry multiple reason codes, so reason counts are not mutually exclusive. Each anomaly flag uses accepted rows; flagged records are retained and may carry several flags. NULL-value categories count these five optional fields separately in accepted and rejected Silver: `passenger_count`, `ratecode_id`, `store_and_fwd_flag`, `congestion_surcharge`, and `airport_fee`. Their denominator is the respective accepted or rejected count. Rates are fractions from 0 to 1 (multiply by 100 for percent); zero-denominator rates are NULL.
+
+The run validates all three demand schemas and the quality schema against this contract, checks each demand `trip_count` sum against accepted Silver, and reconciles monthly total/reason/flag/NULL counts against a fresh Spark read of Silver and Gold Parquet.

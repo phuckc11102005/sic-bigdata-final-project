@@ -46,11 +46,11 @@ Chỉ tạo thư mục khi có artifact thực tế cần lưu; raw và kết qu
 | 0. Khảo sát và duyệt hướng | Kiểm tra workspace/máy/tài liệu tham khảo; so sánh 5 đề tài; duyệt đề tài, phạm vi và kiến trúc. | Hoàn tất trước lượt này; xem tài liệu Phase 0. |
 | 1. Nguồn dữ liệu và môi trường chạy | Kiểm tra Docker/Spark; tải nguồn TLC; tạo manifest URL/thời gian/byte/SHA-256; Spark xác minh hash, schema, số dòng; kiểm thử nguồn. | Hoàn tất; 5/5 kiểm thử nguồn đạt. |
 | 2. Hợp đồng dữ liệu và chất lượng | Chuẩn hóa schema, xác định quy tắc và reason code; giữ reject; kiểm tra số lượng trước/sau, zone join và khả năng chạy lại. | Hoàn tất; 12 tháng đã đối soát, đọc lại output đạt, 7/7 kiểm thử PASS. Xem `TEST_REPORT.md`. |
-| 3. Silver và Gold | Xử lý theo tháng; tạo accepted/rejected Parquet và aggregate theo giờ/ngày/zone; lưu log và metrics; kiểm tra reconcile. | Silver hoàn tất cho cả năm; Gold chưa bắt đầu. |
-| 4. Thực nghiệm | Chạy workload 1/3/6/12 tháng; so sánh CSV/Parquet trên cùng tháng; lưu cấu hình, thời gian, kích thước, số lần chạy và hạn chế. | Chưa bắt đầu. |
+| 3. Silver và Gold | Xử lý theo tháng; tạo accepted/rejected Parquet và aggregate theo giờ/ngày/zone; lưu log và metrics; kiểm tra reconcile. | Hoàn tất: Silver merge tại `3a1cc03`; Gold pilot tháng 1 và full-year ETL/validation PASS. 4 Gold Parquet datasets và metrics thực tế đã có. |
+| 4. Thực nghiệm | Chạy workload 1/3/6/12 tháng; so sánh CSV/Parquet trên cùng tháng; lưu cấu hình, thời gian, kích thước, số lần chạy và hạn chế. | Hoàn tất: 3 repetitions cho mỗi workload; 3 cặp CSV/projected-Parquet; kiểm tra aggregate PASS; 18/18 tests PASS. Chỉ là kết quả Spark local single-machine; xem `TEST_REPORT.md` và `PROGRESS.md`. |
 | 5. Dashboard và bằng chứng | Dashboard lấy dữ liệu Gold thật; kiểm tra trạng thái lỗi/rỗng; chụp ảnh từ ứng dụng đang chạy. | Chưa bắt đầu. |
 | 6. Tài liệu và báo cáo | README chạy sạch; test plan/report; báo cáo và slide tiếng Việt dựa trên số liệu đã lưu. | Chưa bắt đầu. |
-| 7. Git và bàn giao | Commit cục bộ theo milestone; rà secrets/file lớn; fresh-clone check. Không tạo GitHub repo/push nếu chưa được xác nhận. | Repo cục bộ đang track `origin/main`; thay đổi Phase 2 chưa commit; phiên này không tạo repo hoặc push. |
+| 7. Git và bàn giao | Commit cục bộ theo milestone; rà secrets/file lớn; fresh-clone check. Không tạo GitHub repo/push nếu chưa được xác nhận. | Repo cục bộ đang track `origin/main`; Phase 2 đã merge tại `3a1cc03`; Phase 3 thay đổi trong phiên này chưa commit. Không tạo repo hoặc push. |
 
 ## Quy tắc chuyển giai đoạn
 

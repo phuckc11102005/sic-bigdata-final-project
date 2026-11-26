@@ -66,6 +66,99 @@ The total elapsed time is one full-year local run (15 minutes 57.174 seconds), n
 - An initial post-run output check compared the twelve-month outputs to a one-month summary overwritten by a pilot command. The metrics writer was corrected so month/alternate-output runs use separate summary files; the full-year rollup was rebuilt from the twelve monthly metrics and full-run log. A subsequent Spark reread passed all full-year checks.
 - The first Docker command during setup had failed because Docker Desktop was stopped; starting the existing service resolved it. No software or system configuration was installed/changed during these tests.
 
+## Phase 3 — Gold analytics
+
+**Run date:** 2026-11-26
+**Environment:** Existing Docker Compose service; Spark/PySpark 4.3.0, Java 21, local `local[4]`, container limit 4 CPU / 8 GB RAM. Gold reads Silver Parquet only; no raw trip input is used.
+
+### Gold contract and January pilot
+
+Before the annual run, the datasets, grains, schemas, formulas, partition layout, and NULL/anomaly semantics were recorded in `docs/DATA_DICTIONARY.md`:
+
+- `demand_by_time`: source year/month + pickup date/hour/weekday.
+- `demand_by_pickup_zone`: same time keys + pickup zone ID/name/borough.
+- `demand_by_dropoff_zone`: same pickup time keys + drop-off zone ID/name/borough; this counts destination zones of trips that started in that time bucket.
+- `quality_summary`: source month + category/code; includes Silver accepted/rejected totals, reason codes, accepted anomaly flags, and NULL counts/rates for five optional columns in both Silver accepted and rejected.
+
+January pilot results:
+
+| Output | Rows | Parquet bytes |
+|---|---:|---:|
+| `demand_by_time` | 744 | 49,651 |
+| `demand_by_pickup_zone` | 77,507 | 3,381,642 |
+| `demand_by_dropoff_zone` | 116,056 | 4,620,183 |
+| `quality_summary` | 19 | 14,566 |
+
+Pilot input reconciled: **2,964,624 source = 2,963,736 accepted + 888 rejected**. Each of the three demand tables summed to 2,963,736 trips. The fresh Spark read matched output schemas, quality totals, reasons, flags, and accepted/rejected NULL counts. ETL elapsed **32.054 seconds**; validation elapsed **10.795 seconds**. PASS — `results/logs/phase3_gold_pilot_2024-01.log`, `phase3_gold_pilot_validation_2024-01.log`, `results/metrics/phase3_gold_etl_1months_gold.json`, and `phase3_gold_validation_1months_gold.json`.
+
+### Full-year Gold run and output reread
+
+All twelve months ran only after the January pilot passed. Full-year totals reconcile exactly with the Silver baseline:
+
+`41,169,720 source = 41,155,786 accepted + 13,934 rejected`
+
+| Gold dataset | Rows | Parquet bytes |
+|---|---:|---:|
+| `demand_by_time` | 8,783 | 597,910 |
+| `demand_by_pickup_zone` | 1,061,640 | 44,815,056 |
+| `demand_by_dropoff_zone` | 1,456,932 | 58,880,779 |
+| `quality_summary` | 231 | 151,681 |
+| **Total** | **2,527,586** | **104,445,426** |
+
+- Full-year Gold ETL elapsed **281.361 seconds** (4 min 41.361 sec); monthly timings, exact row counts, schemas and bytes are in `results/metrics/phase3_gold_etl.json` and `gold_etl_2024-MM.json`.
+- A separate Spark job reread all 12 Gold and Silver month partitions in **76.519 seconds**. **12/12 months PASS**, with all 10 checks per month: exact demand and quality schemas, each demand trip-count sum, accepted/rejected totals, rejection reason counts, anomaly flag counts, NULL counts and quality rate formulas. Evidence: `results/logs/phase3_gold_full_validation.log`, `results/metrics/phase3_gold_validation.json`.
+- Each of the five optional fields had 4,089,638 NULLs in accepted and 1,594 in rejected Silver rows per year; no value was imputed. Anomaly-flagged accepted trips remain included in demand measures.
+- Unit/regression suite: **9/9 PASS in 33.430 seconds**, including Gold grain/quality/null assertions and an injected mid-publish failure confirming all pre-existing monthly outputs are restored. Evidence: `results/logs/phase3_tests.log`.
+- Outputs are month-partitioned at `data/gold/<dataset>/year=2024/month=MM/`. ETL stages all four monthly outputs before publishing; failure rollback was exercised by the unit test.
+
+### Issues and limitations
+
+- Docker Desktop and the existing Spark service were stopped at the start; starting the installed app and `docker compose up -d spark` resolved it. No software or system configuration was changed. Recovery evidence: `results/logs/phase3_environment_recovery.log`.
+- Spark emitted its standard non-blocking native-Hadoop-library warning and used built-in Java classes; jobs and checks completed successfully.
+- Spark is local single-machine execution, not cluster scaling. The elapsed times above are one pipeline run each, not a controlled benchmark.
+
 ## Not covered / remaining
 
-Gold aggregation, CSV-versus-Parquet comparison, 1/3/6-month scaling experiments, dashboard smoke test, multi-node behavior, and final report/presentation are **NOT RUN**. The ETL has only been demonstrated on local single-machine Spark.
+Dashboard smoke tests, multi-node behavior, final report and presentation are **NOT RUN**. Phase 5 has not started. All Phase 4 timings below are local single-machine observations; none is a distributed-scaling claim.
+
+## Phase 4 — controlled experiments (complete)
+
+The benchmark is implemented in `src/nyc_taxi/experiments.py` and invoked by `scripts/run_experiments.py`. It reads existing Silver accepted Parquet and applies the three Gold demand aggregations; acquisition, Silver ETL, Gold ETL and quality-summary aggregation are excluded. The scaling windows are fixed: January, January–March, January–June and January–December. The January format inputs are both generated from the same 17-column Gold-demand projection of Silver accepted. CSV uses the projected Parquet schema explicitly; schema inference is disabled. Format-input preparation is measured separately and excluded from the per-format workload timings.
+
+The three repetitions for each workload and each format passed. Every scaling run reports source rows/bytes/file count, output rows/bytes/Parquet file count, stage timings, versions/configuration/resource limits and per-run cache notes. Format runs additionally check paired output schemas, row counts and summary measures. Temporary projected Parquet, CSV and aggregation outputs live under a unique ignored `data/benchmark_tmp/` run directory and are removed after final metrics are written. No Silver or Gold output was changed.
+
+### Scaling experiment
+
+Environment: Spark/PySpark 4.3.0, Python 3.10.12, Java 21.0.13; `local[4]`, driver memory 4g, 8 shuffle partitions, container cap 4 CPU / 8 GiB. One Spark/JVM session was reused for all repetitions per command. Spark startup was reported separately: 5.391 seconds. The scaling experiment suite took 760.726 seconds. Cache notes distinguish the Spark DataFrame cache (unpersisted between runs) from OS/page cache, which was uncontrolled and not flushed.
+
+| Fixed workload | Silver input rows | Input Parquet bytes / files | Three-demand output rows | Output Parquet bytes / files | Median elapsed (min–max), sec |
+|---|---:|---:|---:|---:|---:|
+| 2024-01 | 2,963,736 | 78,713,258 / 4 | 194,307 | 8,051,476 / 11 | 18.229 (16.798–29.078) |
+| 2024-01–03 | 9,551,920 | 252,514,104 / 12 | 590,278 | 23,522,293 / 10 | 33.058 (32.997–33.750) |
+| 2024-01–06 | 20,325,766 | 537,753,253 / 24 | 1,227,206 | 48,088,165 / 11 | 71.395 (70.335–72.145) |
+| 2024-01–12 | 41,155,786 | 1,091,910,157 / 51 | 2,527,355 | 96,917,481 / 12 | 118.400 (115.220–145.552) |
+
+These are results for one local machine/runtime and this aggregation workload only; they do not establish distributed scaling or general Spark performance.
+
+### January CSV vs projected Parquet
+
+Both inputs contained 2,963,736 Silver rows and the same 17 columns. The input preparation (reading/counting source projection and writing both temporary formats) took 23.689 seconds total: projected Parquet write 7.149s and CSV write 6.734s. This preparation is excluded from the three paired measured runs. The original January accepted partition was 78,713,258 bytes across four files; the matched projection was 37,949,698 bytes in Parquet (four files) and 356,776,992 bytes in CSV (four files). CSV used an explicit schema, not inference.
+
+| Input format | Median read (sec) | Median aggregation/write (sec) | Median measured run total (sec) | Output rows across 3 demand outputs | Output Parquet bytes / files |
+|---|---:|---:|---:|---:|---:|
+| Projected Parquet | 3.207 | 8.611 | 14.461 | 194,307 | 8,051,476 / 11 |
+| CSV | 6.989 | 8.450 | 18.364 | 194,307 | 8,048,784 / 11 |
+
+All three pairs passed row-count and aggregate-summary equality checks. Output Parquet byte counts are reported independently and are not an equality criterion. The format suite took 146.365 seconds including preparation and reported Spark startup separately at 5.239 seconds. This is a measurement of this local run and schema/workload only, not a general format-performance claim.
+
+### Test results
+
+The final regression suite passed **18/18 in 41.858 seconds**; see `results/logs/phase4_tests.log`. Tests cover fixed workload ranges, aggregate reconciliation, same-projection CSV/Parquet row and measure equality, required metrics fields, Spark/runtime metadata, unique rerun directories, and graceful resource/disk rejection. Primary outputs: `results/metrics/phase4_scaling_experiment.json`, `results/metrics/phase4_format_comparison.json`, `results/logs/phase4_scaling_experiment.log`, and `results/logs/phase4_format_comparison.log`.
+
+### Failures, recovery, and superseded results
+
+1. A scaling attempt failed during Spark boolean configuration lookup; that lookup was corrected. A later run produced nine measurements before the JVM ran out of heap at 12 months with `MEMORY_AND_DISK`. Partial evidence is retained in `phase4_scaling_attempt_1_failure.*`; changing input persistence to `DISK_ONLY` enabled the complete 12-run suite without changing container limits.
+2. The first CSV attempt failed because Spark CSV cannot serialize the Silver array-valued `quality_flags`; only demand-required columns are now projected. A subsequent three-pair run produced equal outputs but compared CSV projection bytes to the full Silver Parquet bytes. That result is archived as `phase4_format_comparison_attempt_2_superseded.json` and corresponding log, status **SUPERSEDED**. The final comparison stages the same projection in both formats and passed all three pairs.
+3. A missing `return` in the Spark configuration helper and an unreachable metrics validator were corrected. The final 18-test suite passes, and the final benchmark metrics include the captured runtime identifiers. Scaling elapsed/output observations were not altered when the static runtime identifiers were backfilled from a direct observation in the same running Spark container.
+
+All final temporary benchmark directories were cleaned. Dashboard, multi-node testing, final report and presentation remain **NOT RUN** and are not part of this phase.

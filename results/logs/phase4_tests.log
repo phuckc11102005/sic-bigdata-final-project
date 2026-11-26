@@ -1,0 +1,28 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/26 12:07:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+test_benchmark_metrics_contract_rejects_missing_fields (test_experiments.ExperimentTests) ... ok
+test_csv_and_parquet_aggregations_have_identical_rows_and_measures (test_experiments.ExperimentTests) ... [Stage 0:>                                                          (0 + 2) / 2]                                                                                ok
+test_csv_projection_uses_only_gold_demand_columns (test_experiments.ExperimentTests) ... ok
+test_each_rerun_gets_a_new_temp_output_directory (test_experiments.ExperimentTests) ... ok
+test_fixed_workload_month_ranges_and_invalid_selection (test_experiments.ExperimentTests) ... ok
+test_gold_equivalent_aggregate_reconciles_to_input_rows (test_experiments.ExperimentTests) ... ok
+test_insufficient_disk_or_container_resources_are_blocked (test_experiments.ExperimentTests) ... ok
+test_runtime_versions_are_populated_for_metrics (test_experiments.ExperimentTests) ... ok
+test_spark_configuration_is_reported (test_experiments.ExperimentTests) ... ok
+test_demand_grains_and_quality_counts (test_gold_etl.GoldAggregationTests) ... [Stage 0:>                                                          (0 + 2) / 2]                                                                                [Stage 18:>   (0 + 2) / 2][Stage 19:>   (0 + 0) / 2][Stage 20:>   (0 + 0) / 2][Stage 20:==> (1 + 1) / 2][Stage 21:>   (0 + 2) / 2][Stage 22:>   (0 + 0) / 2][Stage 23:>   (0 + 2) / 2][Stage 24:>   (0 + 0) / 2][Stage 25:>   (0 + 0) / 2][Stage 25:>   (0 + 2) / 2][Stage 26:>   (0 + 0) / 2][Stage 27:>   (0 + 0) / 2][Stage 27:>   (0 + 2) / 2][Stage 28:>   (0 + 0) / 2][Stage 30:>   (0 + 0) / 1]                                                                                ok
+test_failed_publish_preserves_all_existing_month_outputs (test_gold_etl.GoldAggregationTests) ... ok
+test_quality_reasons_and_flags_preserve_anomalous_rows (test_silver_etl.SilverQualityRuleTests) ... [Stage 0:>                                                          (0 + 2) / 2]                                                                                ok
+test_source_schema_contract_rejects_missing_columns (test_silver_etl.SilverQualityRuleTests) ... ok
+test_all_downloaded_files_match_recorded_hash_and_size (test_source_profile.SourceProfileTests) ... ok
+test_manifest_contains_complete_2024_scope (test_source_profile.SourceProfileTests) ... ok
+test_monthly_schema_is_consistent_and_contains_required_fields (test_source_profile.SourceProfileTests) ... ok
+test_trip_profiles_cover_each_month_and_reconcile_rows (test_source_profile.SourceProfileTests) ... ok
+test_zone_lookup_profile_is_readable (test_source_profile.SourceProfileTests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 41.858s
+
+OK

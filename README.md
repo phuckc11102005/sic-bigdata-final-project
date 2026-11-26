@@ -8,7 +8,7 @@
 - Đã tải 12 tệp Parquet và bảng zone lookup từ trang chính thức TLC.
 - Đã dùng Spark 4.3.0 local để đếm **41,169,720 dòng** taxi, đọc được schema thống nhất 19 cột; lookup có 265 dòng, 4 cột. Raw trip data chiếm 693,001,713 byte.
 - SHA-256, URL, thời điểm tải, byte, schema và row count được lưu trong `data/metadata/`.
-- Silver ETL đã chạy và kiểm tra trên đủ 12 tháng: 41,169,720 dòng nguồn, 41,155,786 accepted, 13,934 quarantine. Gold, dashboard, benchmark so sánh và báo cáo cuối: **NOT RUN**.
+- Silver ETL đã chạy và kiểm tra trên đủ 12 tháng: 41,169,720 dòng nguồn, 41,155,786 accepted, 13,934 quarantine. Gold demand/quality đã được tạo từ Silver và xác minh pilot/toàn năm bằng Spark. Dashboard, benchmark so sánh và báo cáo cuối: **NOT RUN**.
 - Spark chạy local trong một máy Windows, không phải cụm nhiều node.
 
 ## Kiến trúc
@@ -18,7 +18,7 @@ flowchart LR
   TLC[TLC Parquet + zone lookup] --> RAW[Raw bất biến, ngoài Git]
   RAW --> SPARK[PySpark local trong Docker]
   SPARK --> SILVER[Silver accepted và rejected]
-  SILVER --> GOLD[Gold aggregates dạng Parquet]
+  SILVER --> GOLD[Gold demand + quality Parquet]
   GOLD --> DB[DuckDB]
   DB --> DASH[Streamlit]
   SPARK --> EVIDENCE[Manifest, logs, metrics]
@@ -28,7 +28,7 @@ Chi tiết và giới hạn: [Kiến trúc](docs/SYSTEM_ARCHITECTURE.md), [luồ
 
 ## Công nghệ
 
-Docker Compose, Apache Spark/PySpark 4.3.0, Python 3.10, Java 21 và Parquet. DuckDB/Streamlit sẽ được thêm khi Gold data có thật. Không dùng ML, Kafka, Hive, HDFS hay multi-node cluster trong phạm vi đã duyệt.
+Docker Compose, Apache Spark/PySpark 4.3.0, Python 3.10, Java 21 và Parquet. DuckDB/Streamlit sẽ được thêm ở giai đoạn dashboard trên Gold data đã xác minh. Không dùng ML, Kafka, Hive, HDFS hay multi-node cluster trong phạm vi đã duyệt.
 
 ## Nguồn dữ liệu và điều khoản
 
@@ -57,10 +57,27 @@ docker compose exec spark python3 /workspace/src/nyc_taxi/profile_sources.py
 docker compose exec spark python3 /workspace/scripts/run_silver_etl.py --month 1
 # Chỉ chạy toàn năm sau khi pilot một tháng đạt kiểm thử
 docker compose exec spark python3 /workspace/scripts/run_silver_etl.py --all
+# Gold: pilot và validation một tháng trước khi xử lý toàn năm
+docker compose exec spark python3 /workspace/scripts/run_gold_etl.py --month 1
+docker compose exec spark python3 /workspace/scripts/validate_gold.py --month 1
+docker compose exec spark python3 /workspace/scripts/run_gold_etl.py --all
+docker compose exec spark python3 /workspace/scripts/validate_gold.py --all
 ```
 
 Script tải file thiếu, tiếp tục file `.part` nếu máy chủ hỗ trợ HTTP Range, và ghi URL/thời gian/bytes/SHA-256 vào `data/metadata/acquisition_manifest.json`. Spark profile kiểm tra hash, row count và schema trong `data/metadata/observed_source_profile.json`. Raw data nằm trong `data/raw/` và bị Git ignore.
 Silver ETL đọc từng file Parquet tháng, ghi accepted/rejected theo `data/silver/year=2024/month=MM/`, ghi thống kê thực tế vào `results/metrics/` và publish partition tháng theo staging/overwrite để chạy lại không append dữ liệu.
+Gold chỉ đọc Silver, ghi bốn dataset Parquet partition theo `year/month`; chi tiết grain, schema, công thức và NULL/anomaly semantics nằm trong `docs/DATA_DICTIONARY.md`. Gold publisher stage các output tháng và rollback các output đã thay nếu publish bị lỗi.
+
+Phase 4 benchmarks (do not rerun Silver or Gold ETL):
+
+```powershell
+docker compose exec spark python3 /workspace/scripts/run_experiments.py --scaling --repetitions 3
+docker compose exec spark python3 /workspace/scripts/run_experiments.py --format-comparison --repetitions 3
+```
+
+The scaling experiment aggregates fixed Silver accepted month ranges (January; January–March; January–June; all 12 months) using the same three demand aggregations as Gold. For format comparison, both temporary January inputs are written from the same demand-column projection of Silver accepted: projected Parquet and CSV. CSV uses the explicit projected-Parquet schema; inference is disabled. Preparation time is reported separately from measured reads and aggregation. Each experiment writes JSON metrics under `results/metrics/` and temporary Parquet/CSV artifacts under an ignored unique `data/benchmark_tmp/` directory, which the script removes after recording results. Session startup is reported separately; OS page cache is not controlled.
+
+Phase 4 completed with three repetitions per workload/format. Scaling median elapsed times were 18.229s (1 month), 33.058s (3), 71.395s (6), and 118.400s (12), all on Spark `local[4]` in the 4-CPU/8-GiB container. January format comparison processed 2,963,736 rows for both formats; median measured read times were 3.207s for projected Parquet and 6.989s for CSV, and median end-to-end aggregation-run times were 14.461s and 18.364s respectively. All paired output aggregations reconciled. These are local observations only, not a distributed-scaling or general format-performance claim. Detailed evidence is in `docs/TEST_REPORT.md` and the `phase4_*` metrics/log files.
 
 ## Kiểm thử
 
@@ -68,13 +85,13 @@ Silver ETL đọc từng file Parquet tháng, ghi accepted/rejected theo `data/s
 docker compose exec spark python3 -m unittest discover -s /workspace/tests -v
 ```
 
-Các bài kiểm thử gồm kiểm tra manifest/schema nguồn, unit test quy tắc Silver, đối soát 12 tháng và đọc lại output Parquet. Toàn năm: 41,169,720 dòng nguồn = 41,155,786 accepted + 13,934 quarantine; 4 bản sao exact duplicate được giữ trong quarantine. Mỗi năm-tháng có metrics và schema trong `results/metrics/`.
+Các bài kiểm thử gồm kiểm tra manifest/schema nguồn, unit test quy tắc Silver/Gold, đối soát 12 tháng và đọc lại output Gold Parquet để so schema, counts, reasons, flags và NULL counts với Silver. Toàn năm Silver: 41,169,720 dòng nguồn = 41,155,786 accepted + 13,934 quarantine; 4 bản sao exact duplicate được giữ trong quarantine. Mỗi năm-tháng có metrics và schema trong `results/metrics/`.
 
-Chạy đủ 12 tháng mất **957.174 giây (15 phút 57.174 giây)** (Spark local[4], container giới hạn 4 CPU/8 GB). Accepted Parquet chiếm 1,091,910,157 bytes; quarantine chiếm 1,076,271 bytes. Năm trường optional có 4,091,232 NULL mỗi trường trước xử lý (9,9375%) và 4,089,638 mỗi trường trong accepted (9,9370%); không impute. Xem `docs/TEST_REPORT.md` và `results/metrics/phase2_silver_etl.json` để biết chi tiết.
+Silver full-year ETL mất **957.174 giây**. Gold full-year ETL mất **281.361 giây** và Spark reread validation mất **76.519 giây**; đã tạo **2,527,586** hàng Gold, tổng Parquet **104,445,426 bytes**. Ba bảng demand cộng lại khớp **41,155,786** hàng Silver accepted; toàn bộ 12 tháng đều qua kiểm tra. Các lần chạy dùng Spark local[4], container giới hạn 4 CPU/8 GB; đây không phải benchmark multi-node. Metrics chi tiết tại `results/metrics/phase3_gold_etl.json` và `results/metrics/phase3_gold_validation.json`. Accepted Silver Parquet chiếm 1,091,910,157 bytes; quarantine chiếm 1,076,271 bytes. Năm trường optional có 4,091,232 NULL mỗi trường trước xử lý (9,9375%) và 4,089,638 mỗi trường trong accepted (9,9370%); không impute. Xem `docs/TEST_REPORT.md` để biết chi tiết.
 
 ## Giới hạn và kết quả
 
-Đã có kết quả chất lượng dữ liệu Silver và thời gian một lần chạy ETL đủ năm; phân tích demand, thí nghiệm scaling/định dạng, Gold và dashboard chưa chạy. Local Spark không chứng minh horizontal scaling. Bản ghi TLC không đại diện toàn bộ chuyến đi trong NYC; `tip_amount` không gồm tiền tip mặt.
+Đã có kết quả chất lượng Silver/Gold và thời gian ETL đủ năm. Thí nghiệm scaling/định dạng, dashboard và báo cáo cuối chưa chạy. Local Spark không chứng minh horizontal scaling. Bản ghi TLC không đại diện toàn bộ chuyến đi trong NYC; `tip_amount` không gồm tiền tip mặt.
 
 ## Tài liệu
 
@@ -86,4 +103,4 @@ Chạy đủ 12 tháng mất **957.174 giây (15 phút 57.174 giây)** (Spark lo
 
 ## GitHub
 
-Git repository cục bộ đã tồn tại và nhánh `main` đang track `origin/main`. Phiên này không tạo repository, không commit và không push. Mọi thay đổi Phase 2 hiện vẫn là thay đổi cục bộ chưa commit.
+Git repository cục bộ đã tồn tại và nhánh `main` đang track `origin/main`; Phase 2 đã merge tại `3a1cc03`. Phiên này không tạo repository, không commit và không push; thay đổi Phase 3 vẫn là local changes.

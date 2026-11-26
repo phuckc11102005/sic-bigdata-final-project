@@ -1,0 +1,58 @@
+﻿{
+    "aggregation":  "The same three Gold demand aggregations and measure formulas are applied to the same January accepted rows.",
+    "comparison":  {
+                       "status":  "NOT RUN"
+                   },
+    "completed_at_utc":  "2026-11-26T11:53:34.999753+00:00",
+    "disk_preflight":  {
+                           "free_bytes_before_run":  342432460800,
+                           "required_free_bytes":  2147483648
+                       },
+    "environment":  {
+                        "container_limits":  {
+                                                 "cpu_limit":  4.0,
+                                                 "memory_limit_bytes":  8589934592
+                                             },
+                        "jvm_session_behavior":  "One Spark/JVM session per script invocation, reused across repetitions.",
+                        "runtime_versions":  {
+                                                 "java":  "21.0.13",
+                                                 "platform":  "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+                                                 "pyspark":  "4.3.0",
+                                                 "python":  "3.10.12",
+                                                 "spark":  "4.3.0"
+                                             },
+                        "spark_configuration":  {
+                                                    "spark.driver.memory":  "4g",
+                                                    "spark.master":  "local[4]",
+                                                    "spark.sql.adaptive.enabled":  "true",
+                                                    "spark.sql.parquet.mergeSchema":  "false",
+                                                    "spark.sql.session.timeZone":  "America/New_York",
+                                                    "spark.sql.shuffle.partitions":  "8"
+                                                },
+                        "spark_master":  "local[4]",
+                        "spark_session_start_seconds":  5.023
+                    },
+    "experiment":  "January Silver accepted CSV vs Parquet read and aggregation",
+    "fixed_month":  "2024-01",
+    "input_layer":  "Existing January Silver accepted Parquet; CSV is generated from this Silver partition only.",
+    "methodology":  {
+                        "execution":  "Apache Spark local single-machine; no distributed cluster claim.",
+                        "os_page_cache":  "Not controlled or flushed; first/subsequent reads are labeled with cache uncertainty.",
+                        "repetitions_requested":  3,
+                        "session_start":  "One Spark session/JVM is started per command and reused across repetitions; startup is measured separately.",
+                        "spark_cache":  "Input DataFrames use DISK_ONLY within a repetition and are unpersisted afterward to avoid retaining trip-level rows in the local JVM heap."
+                    },
+    "runs":  [
+
+             ],
+    "schema_contract":  "CSV is read with an explicit schema copied from January Silver Parquet; schema inference is disabled.",
+    "started_at_utc":  "2026-11-26T11:53:32.001413+00:00",
+    "status":  "FAIL",
+    "error":  "AnalysisException: [UNSUPPORTED_DATA_TYPE_FOR_DATASOURCE] The CSV datasource doesn\u0027t support the column `quality_flags` of the type \"ARRAY\u003cSTRING\u003e\". SQLSTATE: 0A000",
+    "failure":  {
+                    "stage":  "temporary CSV generation",
+                    "reason":  "Spark CSV datasource does not support Silver quality_flags array",
+                    "data_rows_written":  false,
+                    "temporary_directory_cleaned":  true
+                }
+}
