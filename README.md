@@ -8,7 +8,7 @@
 - Đã tải 12 tệp Parquet và bảng zone lookup từ trang chính thức TLC.
 - Đã dùng Spark 4.3.0 local để đếm **41,169,720 dòng** taxi, đọc được schema thống nhất 19 cột; lookup có 265 dòng, 4 cột. Raw trip data chiếm 693,001,713 byte.
 - SHA-256, URL, thời điểm tải, byte, schema và row count được lưu trong `data/metadata/`.
-- Silver ETL đã chạy và kiểm tra trên đủ 12 tháng: 41,169,720 dòng nguồn, 41,155,786 accepted, 13,934 quarantine. Gold demand/quality đã được tạo từ Silver và xác minh pilot/toàn năm bằng Spark. Dashboard, benchmark so sánh và báo cáo cuối: **NOT RUN**.
+- Silver ETL đã chạy và kiểm tra trên đủ 12 tháng: 41,169,720 dòng nguồn, 41,155,786 accepted, 13,934 quarantine. Gold demand/quality đã được tạo từ Silver và xác minh pilot/toàn năm bằng Spark. Controlled experiments Phase 4 và dashboard Phase 5 đã chạy/kiểm chứng. Deliverables báo cáo/slide Phase 6 đã tạo; native Office render DOCX/PPTX **NOT RUN**, nên Phase 6 chưa được đánh dấu hoàn tất.
 - Spark chạy local trong một máy Windows, không phải cụm nhiều node.
 
 ## Kiến trúc
@@ -28,7 +28,7 @@ Chi tiết và giới hạn: [Kiến trúc](docs/SYSTEM_ARCHITECTURE.md), [luồ
 
 ## Công nghệ
 
-Docker Compose, Apache Spark/PySpark 4.3.0, Python 3.10, Java 21 và Parquet. DuckDB/Streamlit sẽ được thêm ở giai đoạn dashboard trên Gold data đã xác minh. Không dùng ML, Kafka, Hive, HDFS hay multi-node cluster trong phạm vi đã duyệt.
+Docker Compose, Apache Spark/PySpark 4.3.0, Python 3.10, Java 21 và Parquet. DuckDB/Streamlit chạy trong service dashboard riêng, chỉ đọc Gold data đã xác minh. Không dùng ML, Kafka, Hive, HDFS hay multi-node cluster trong phạm vi đã duyệt.
 
 ## Nguồn dữ liệu và điều khoản
 
@@ -79,6 +79,32 @@ The scaling experiment aggregates fixed Silver accepted month ranges (January; J
 
 Phase 4 completed with three repetitions per workload/format. Scaling median elapsed times were 18.229s (1 month), 33.058s (3), 71.395s (6), and 118.400s (12), all on Spark `local[4]` in the 4-CPU/8-GiB container. January format comparison processed 2,963,736 rows for both formats; median measured read times were 3.207s for projected Parquet and 6.989s for CSV, and median end-to-end aggregation-run times were 14.461s and 18.364s respectively. All paired output aggregations reconciled. These are local observations only, not a distributed-scaling or general format-performance claim. Detailed evidence is in `docs/TEST_REPORT.md` and the `phase4_*` metrics/log files.
 
+## Dashboard Phase 5
+
+Dashboard Streamlit tiếng Việt truy vấn trực tiếp bốn Gold Parquet datasets bằng DuckDB. App chỉ đọc `data/gold/`, không mount raw/Silver hoặc hiển thị trip-level records. Từ project root, chạy dashboard container riêng:
+
+```powershell
+docker compose up -d --build dashboard
+```
+
+Sau đó mở `http://localhost:8501`. Service chỉ bind localhost, mount Gold read-only và được giới hạn ở 1 CPU / 2 GiB RAM. Để chạy trực tiếp trên host, cài dependencies đã pin rồi chạy:
+
+```powershell
+py -3.10 -m pip install -r requirements-dashboard.txt
+py -3.10 -m streamlit run dashboard/app.py
+```
+
+Tùy chọn này cần Python 3.10 và Python Launcher đã cài; Docker Compose là cách chạy được kiểm chứng trong workspace. Lệnh host mặc định tìm Gold trong `data/gold/`; chỉ đặt `NYC_TAXI_GOLD_ROOT` nếu Gold nằm ở vị trí khác. Nếu ứng dụng báo thiếu/sai dữ liệu, xác nhận bốn thư mục Gold có Parquet Phase 3 và dashboard có quyền đọc; schema được kiểm tra trước truy vấn.
+
+Bộ lọc tháng/ngày áp dụng cho nhu cầu và khu vực. `quality_summary` có grain tháng nên chỉ áp dụng bộ lọc tháng. Drop-off zones được nhóm theo pickup time bucket theo hợp đồng Gold. Smoke-check và ảnh chụp app thật ở `docs/TEST_REPORT.md` và `results/screenshots/`.
+
+## Báo cáo và slide Phase 6
+
+- Báo cáo kỹ thuật chỉnh sửa được: [DOCX](reports/bao_cao_ky_thuat_sic_nyc_taxi.docx); bản PDF 13 trang: [PDF](reports/bao_cao_ky_thuat_sic_nyc_taxi.pdf).
+- Presentation chỉnh sửa được: [PPTX 15 slide](reports/presentation_sic_nyc_taxi.pptx); bản PDF 15 trang: [PDF slide](reports/presentation_sic_nyc_taxi.pdf).
+- Biểu đồ sinh từ metrics đã lưu tại `reports/figures/`. DOCX/PDF content checks và artifact inventory: `reports/phase6_artifact_validation.json`, `reports/phase6_cross_format_check.log`; PDF visual QA: `reports/phase6_visual_qa.log`.
+- Đã xem trực quan các trang PDF. WPS đã mở DOCX nhưng mới kiểm tra một phần; quan sát thấy bảng phạm vi nguồn chia qua trang mà không lặp header. PPTX chưa mở và WPS PDF export chưa chạy; Phase 6 còn chờ kiểm tra đầy đủ. PDF hiện tại được sinh từ cùng mô hình nội dung, không phải bản export từ WPS. Xem `docs/TEST_REPORT.md`.
+
 ## Kiểm thử
 
 ```powershell
@@ -91,7 +117,7 @@ Silver full-year ETL mất **957.174 giây**. Gold full-year ETL mất **281.361
 
 ## Giới hạn và kết quả
 
-Đã có kết quả chất lượng Silver/Gold và thời gian ETL đủ năm. Thí nghiệm scaling/định dạng, dashboard và báo cáo cuối chưa chạy. Local Spark không chứng minh horizontal scaling. Bản ghi TLC không đại diện toàn bộ chuyến đi trong NYC; `tip_amount` không gồm tiền tip mặt.
+Đã có kết quả Silver/Gold, Phase 4 experiments và dashboard Phase 5 được chạy/kiểm chứng trên Gold thực. Báo cáo và slide Phase 6 đã tạo nhưng native render DOCX/PPTX **NOT RUN**. Local Spark không chứng minh horizontal scaling. Bản ghi TLC không đại diện toàn bộ chuyến đi trong NYC; `tip_amount` không gồm tiền tip mặt.
 
 ## Tài liệu
 
@@ -103,4 +129,4 @@ Silver full-year ETL mất **957.174 giây**. Gold full-year ETL mất **281.361
 
 ## GitHub
 
-Git repository cục bộ đã tồn tại và nhánh `main` đang track `origin/main`; Phase 2 đã merge tại `3a1cc03`. Phiên này không tạo repository, không commit và không push; thay đổi Phase 3 vẫn là local changes.
+Git repository cục bộ đã tồn tại và nhánh `main` đang track `origin/main`; Phase 2 đã merge tại `3a1cc03`. Phiên này không tạo repository, không commit và không push; thay đổi Phase 3–6 vẫn là local changes.

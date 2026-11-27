@@ -1,0 +1,10 @@
+﻿test_empty_date_range_and_invalid_month_selection_are_explicit (test_dashboard_data.DashboardDataTests) ... ok
+test_gold_schemas_are_validated_including_partition_columns (test_dashboard_data.DashboardDataTests) ... ok
+test_missing_and_invalid_gold_data_fail_with_actionable_errors (test_dashboard_data.DashboardDataTests) ... ok
+test_quality_rates_use_all_selected_month_denominators_and_preserve_overlap (test_dashboard_data.DashboardDataTests) ... ok
+test_time_and_zone_queries_apply_month_date_and_borough_filters (test_dashboard_data.DashboardDataTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.770s
+
+OK

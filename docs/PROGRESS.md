@@ -1,7 +1,7 @@
 # Project Progress
 
-**Current phase:** Phase 4 — controlled experiments complete; Phase 3 Gold is complete. Phase 5 has not started.
-**Updated:** 2026-11-26.
+**Current phase:** Phase 6 — WPS formatting and exports done; full report/PDF visual review remains **NOT RUN**, so the phase is not yet complete.
+**Updated:** 2026-11-27.
 
 ## Completed
 
@@ -61,25 +61,43 @@
 - Corrected the Spark configuration helper's missing return and moved metrics validation onto the reachable execution path. Runtime identifiers missing from the prior scaling metrics were backfilled from a direct same-container observation; scaling times and outputs were not altered.
 - Primary evidence: `results/metrics/phase4_scaling_experiment.json`, `results/metrics/phase4_format_comparison.json`, and matching logs under `results/logs/`. Failure and superseded evidence remain alongside these files. Benchmark temp directories were cleaned.
 
+## Phase 5 — Dashboard and runtime evidence (complete)
+
+- Added a Vietnamese Streamlit dashboard with DuckDB queries directly over the four verified Gold Parquet datasets. The separate Compose service exposes port 8501 on localhost only, mounts `data/gold/` read-only, and is limited to 1 CPU / 2 GiB; the Spark service and its 4 CPU / 8 GiB limits were not changed.
+- Dashboard validates all four observed schemas before querying. Demand KPIs come only from `demand_by_time`; date/month and borough filters are applied to aggregate views. Quality remains at monthly grain, preserves NULLs, and explains that reason/flag categories may overlap. Drop-off demand is explicitly grouped by pickup time bucket.
+- Real Gold smoke-check: all four schemas validated; 2024 accepted demand **41,155,786**. January query returned **2,963,736 accepted** and **888 rejected**; top pickup zone was **JFK Airport (145,185 trips)**. Zone/month/date filters changed the results; an unmatched month/date range showed the explicit empty state. Missing/invalid Gold and invalid selections are covered by unit tests.
+- Dashboard-specific data tests: **5/5 PASS**. Project regression: **23 tests, 18 PASS and 5 SKIP** because DuckDB/Streamlit dependencies are intentionally isolated to the dashboard image. Dashboard health endpoint returned HTTP 200 after rebuild; Spark remained running.
+- Actual app screenshots: `results/screenshots/phase5_dashboard_overview.png` and `results/screenshots/phase5_dashboard_quality.png`. Smoke/test evidence: `results/logs/phase5_gold_dashboard_smoke.log`, `phase5_dashboard_tests.log`, and `phase5_regression_tests.log`.
+- Scope at Phase 5 completion was dashboard only; no acquisition, Silver/Gold ETL, Phase 4 benchmark, report, or slides were run during that phase.
+
+## Phase 6 — Report and presentation (WPS formatting/export done; final review pending)
+
+- Generated an editable Vietnamese technical report (`reports/bao_cao_ky_thuat_sic_nyc_taxi.docx`) and companion PDF (13 pages), plus an editable 15-slide presentation (`reports/presentation_sic_nyc_taxi.pptx`) and presentation PDF (15 pages).
+- Charts were generated from the saved Phase 2–4 JSON metrics. The dashboard images are the actual Phase 5 screenshots; no dashboard, ETL, or benchmark was rerun for these deliverables.
+- Structural/content validation: **PASS** — DOCX has 156 paragraphs, 8 tables, 6 images; PPTX has 15 slides, 6 images, and all shapes are within slide bounds. Required claims were found in both report formats; details are in `reports/phase6_artifact_validation.json` and `reports/phase6_cross_format_check.log`.
+- WPS formatting: enabled repeat-header formatting for the first row of the source-scope table and saved the DOCX. The repeated header was confirmed on the following page of the WPS-exported report PDF.
+- WPS visual review: **SAMPLE ONLY** for the report PDF (pages 1, 4, 5 and 13 checked; 13/13 shown); **PASS** for the presentation source (all 15 slides reviewed without visible clipping). Presentation PDF pages 1 and 15 were checked; WPS showed 15/15 pages. No clipping was observed in inspected views.
+- Both PDFs were exported from their editable DOCX/PPTX sources via WPS Microsoft Print to PDF. Current file sizes are recorded in `reports/phase6_artifact_validation.json`. The report DOCX has not been reviewed page by page, and current WPS-exported PDFs have not had full-page QA; these checks remain **NOT RUN**.
+- Phase 6 remains **incomplete** pending full report and current PDF visual review. No Phase 1–5 pipeline, dashboard, data, or benchmark was changed or rerun for Phase 6.
+
 ## Known issues and risks
 
 - A full-row exact comparison attempt for rerun testing exhausted Java heap during the comparison shuffle; both ETL reruns completed with identical counts. Staging/overwrite was separately exercised twice, with stable counts and no leftover staging/backup directories. Exact whole-output equality is not claimed.
 - Five optional fields remain roughly 9.94% NULL. Gold reports their accepted/rejected NULL counts/rates and does not impute them.
 - Negative fares/totals and other outlier cases remain accepted with flags; downstream financial analysis must decide how to treat them.
 - TLC cautions submitted records may be inaccurate; direct dataset license remains unconfirmed. Keep raw source local and excluded from distribution.
-- Spark is local single-machine; these benchmarks do not establish multi-node scaling or general performance. Dashboard, final report, and slides are **NOT RUN**.
+- Spark is local single-machine; these benchmarks do not establish multi-node scaling or general performance. Full WPS render/export checks remain pending.
 - Docker Desktop and the existing Spark Compose service were initially stopped; started for this work and recovered without installation/configuration changes. See `results/logs/phase3_environment_recovery.log`.
 
 ## Git and handoff
 
 - Current branch is `main`, tracking `origin/main`; Phase 2 merge commit is `3a1cc03`.
-- Phase 3 code, docs and evidence are local and uncommitted. No GitHub repository was created and no push was performed.
+- Phase 3–6 code, docs and evidence are local and uncommitted. No GitHub repository was created and no push was performed.
 - Raw data and Silver output remain excluded from Git. Metrics and logs are kept under `results/`.
 - `docs/DECISIONS.md` and `docs/NEXT_STEPS.md` were not present; current decisions and next work are captured in `docs/IMPLEMENTATION_PLAN.md`, this file, and `docs/TEST_REPORT.md`.
 
 ## Next steps
 
-1. Phase 4 is complete; no Silver/Gold rerun is needed. Proceed to Phase 5 only when authorized.
-2. Build the dashboard only from verified Gold outputs and test empty/error states.
-3. Complete the Vietnamese report and presentation using saved results in Phase 6.
-4. Before any commit/push, inspect staged/unstaged scope and request the user's separate confirmation for GitHub actions.
+1. Review all pages of the report DOCX and both current WPS-exported PDFs; record any remaining layout issues.
+2. Keep the repeated source-table header and confirm the final page-break layout during the full review. Do not rerun Silver/Gold, dashboard, or Phase 4 benchmark for this step.
+3. Before any commit/push, inspect staged/unstaged scope and request the user's separate confirmation for GitHub actions.

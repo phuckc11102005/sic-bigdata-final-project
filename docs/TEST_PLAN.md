@@ -47,9 +47,34 @@ The Gold contract is documented in `DATA_DICTIONARY.md`. The ETL consumes Silver
 
 Gold partitions use `data/gold/<dataset>/year=2024/month=MM/`. The month-by-month ETL time (281.361 seconds for this run) is a single local pipeline execution, **not** a controlled scaling benchmark.
 
+## Phase 5 — Dashboard
+
+The dashboard is a separate Streamlit/DuckDB service. It reads only the four verified Gold Parquet datasets; the Gold mount is read-only. Dashboard helper tests run in its dependency image, while the project regression suite runs in Spark.
+
+| ID | Objective | Command / evidence | Actual result | Status |
+|---|---|---|---|---|
+| DASH-01 | Validate all four Gold schemas and required partition columns; actionable missing/invalid data errors | `docker compose exec -T dashboard python -m unittest discover -s /app/tests -p test_dashboard_data.py -v` | **5/5 PASS**: schema validation, month/date/borough filtering, quality denominators and overlap, empty/invalid selections, and missing/invalid Gold errors | PASS |
+| DASH-02 | Run the application and query real Gold Parquet | `http://localhost:8501`, dashboard smoke log | Health endpoint HTTP 200; all four schemas validated; full-year accepted KPI 41,155,786. January returned 2,963,736 accepted / 888 rejected; top pickup zone JFK Airport, 145,185 trips | PASS |
+| DASH-03 | Check user-visible filters and empty state | Live app, month/date/zone/borough filters | January and Queens/drop-off selections changed displayed aggregates; January with February date range displayed the explicit no-demand empty state | PASS |
+| DASH-04 | Regression tests and runtime isolation | `docker compose exec spark python3 -m unittest discover -s /workspace/tests -v` | 23 tests: **18 PASS, 5 SKIP** (dashboard-specific tests run in DASH-01 because DuckDB is not installed in Spark). Dashboard HTTP 200; Spark container remained running | PASS |
+| DASH-05 | Save actual application screenshots | `results/screenshots/` | Overview and quality screenshots were captured from the running app with real Gold data | PASS |
+
+Evidence: `results/logs/phase5_dashboard_tests.log`, `phase5_regression_tests.log`, `phase5_gold_dashboard_smoke.log`, `results/screenshots/phase5_dashboard_overview.png`, and `phase5_dashboard_quality.png`.
+
+## Phase 6 — Report and presentation
+
+| ID | Objective | Command / evidence | Actual result | Status |
+|---|---|---|---|---|
+| DOC-01 | Generate editable Vietnamese report and PDF using saved, verified project evidence | `reports/build_deliverables.py`; `reports/phase6_artifact_validation.json` | DOCX: 156 paragraphs, 8 tables, 6 images. Companion PDF: 13 pages; key verified counts, local single-machine scope, pickup-time grain, and license caveat present in both formats | PASS |
+| DOC-02 | Generate editable 10–15 slide deck and PDF | `reports/presentation_sic_nyc_taxi.pptx`, `reports/presentation_sic_nyc_taxi.pdf`, artifact validation JSON | 15 slides and 6 images; all shapes within slide bounds; PDF has 15 pages | PASS |
+| DOC-03 | Visually inspect rendered PDF pages and compare report claims across DOCX/PDF | WPS-exported PDFs; `reports/phase6_cross_format_check.log` | Current report PDF sampled at pages 1, 4, 5 and 13 (13/13 pages); presentation PDF sampled at pages 1 and 15 (15/15 pages). All 15 editable slides were reviewed in WPS. Repeated source-table header is visible on report page 5; no clipping observed in inspected views. Prior montage review applied to the replaced PDFs | **SAMPLE ONLY** for current PDFs |
+| DOC-04 | Native WPS rendering and export-equivalence check | Open and export DOCX/PPTX in WPS Office | DOCX opened; first-row repeat-header formatting was enabled and confirmed in the WPS-exported PDF. PPTX opened and all 15 slides reviewed. Both PDFs exported with Microsoft Print to PDF. Full DOCX page-by-page review and all-page PDF comparison remain NOT RUN | **SAMPLE ONLY** |
+
+Phase 6 is **not complete** until the full DOCX and current WPS-exported PDFs receive page-by-page visual review. All 15 PPTX slides were reviewed in WPS. The deliverables use only saved Phase 2–4 metrics and actual Phase 5 screenshots; no data pipeline, dashboard, or benchmark was rerun for document generation. Spark/benchmark evidence remains local single-machine, not cluster scaling.
+
 ## Later phase tests
 
-Dashboard smoke checks, multi-node behavior and final report/presentation are **NOT RUN**. Silver/Gold full-year elapsed times are pipeline-run observations, not scaling claims.
+Multi-node behavior is **NOT RUN**. Silver/Gold full-year elapsed times and Phase 4 benchmark results remain local single-machine observations, not cluster-scaling claims.
 
 ## Phase 4 — controlled experiments
 

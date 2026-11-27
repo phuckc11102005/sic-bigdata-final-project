@@ -1,6 +1,6 @@
 # System Architecture
 
-**Status:** Approved design, finalized 2026-11-23. Acquisition, source profiling, Silver ETL and Gold analytics are implemented and validated on the selected 2024 data. Serving and broader experiments remain pending.
+**Status:** Approved design, updated 2026-11-27. Acquisition, source profiling, Silver ETL, Gold analytics, controlled experiments, and the Gold-backed dashboard are implemented and validated on the selected 2024 data.
 
 ## Components
 
@@ -9,11 +9,12 @@
 | TLC monthly Parquet and taxi-zone CSV | Official trip data and zone labels. |
 | Python acquisition/manifest script | Fetches twelve approved monthly files and lookup; records URL, date, bytes and SHA-256. Spark profiler records row counts and observed schema. |
 | Docker Compose Spark service | Spark 4.3.0 / Python 3.10 / Java 21, local mode, 4 CPU and 8 GB RAM limit. |
+| Docker Compose dashboard service | Separate Streamlit/DuckDB runtime, bound to `127.0.0.1:8501`, 1 CPU / 2 GB RAM; mounts only `data/gold/` read-only. |
 | Bronze | Source-aligned raw files kept unchanged outside Git. |
 | Silver | Typed, zone-enriched records and derived fields; rejected records retained with reason codes. |
 | Gold | Three accepted-trip demand aggregates (pickup time, pickup zone, drop-off zone) and a Silver quality summary with totals, reject reasons, anomaly flags and optional-field NULL counts/rates. |
 | Parquet | Source and analytical storage. CSV is produced only for one controlled format comparison. |
-| DuckDB + Streamlit | Local SQL over Gold Parquet and dashboard serving, after pipeline output exists. |
+| DuckDB + Streamlit | Schema-checked, aggregate-only queries over verified Gold Parquet and local dashboard serving. |
 | Run metadata | Schemas, row counts, rejects, timings, settings and output sizes. |
 
 ## Data layout
@@ -33,7 +34,7 @@ data/
 results/metrics/  results/logs/  results/screenshots/
 ```
 
-Raw and generated data are excluded from Git. The source tree and configuration are mounted at `/workspace` in Docker.
+Raw and generated data are excluded from Git. The source tree and configuration are mounted at `/workspace` in the Spark container. The dashboard container does not mount the source tree, raw data, or Silver data; its Gold mount is read-only.
 
 ## Processing contract
 
@@ -52,9 +53,10 @@ Gold dataset names, exact row grain, field types, metric formulas, NULL/anomaly 
 ## Runtime and recovery
 
 - Run one local Spark job at a time in a container capped at 4 CPU and 8 GB memory.
+- The dashboard is a separate local service capped at 1 CPU and 2 GB; it does not change Spark resource limits.
 - Process monthly inputs in batches; use deterministic, rerunnable outputs and write to a temporary target before publishing a completed output.
 - Keep raw files so processing can be repeated. Run one month with `--month N` to retry or continue from a specific month; `--all` intentionally rewrites all twelve monthly outputs.
-- Do not collect trip-level data to the Spark driver; aggregate in Spark before serving.
+- Do not collect trip-level data to the Spark driver or dashboard; serve aggregate Gold results only.
 - No HDFS, cluster manager, Kafka, Hive or ML runtime is included.
 
 ## Limits

@@ -48,9 +48,9 @@ Chỉ tạo thư mục khi có artifact thực tế cần lưu; raw và kết qu
 | 2. Hợp đồng dữ liệu và chất lượng | Chuẩn hóa schema, xác định quy tắc và reason code; giữ reject; kiểm tra số lượng trước/sau, zone join và khả năng chạy lại. | Hoàn tất; 12 tháng đã đối soát, đọc lại output đạt, 7/7 kiểm thử PASS. Xem `TEST_REPORT.md`. |
 | 3. Silver và Gold | Xử lý theo tháng; tạo accepted/rejected Parquet và aggregate theo giờ/ngày/zone; lưu log và metrics; kiểm tra reconcile. | Hoàn tất: Silver merge tại `3a1cc03`; Gold pilot tháng 1 và full-year ETL/validation PASS. 4 Gold Parquet datasets và metrics thực tế đã có. |
 | 4. Thực nghiệm | Chạy workload 1/3/6/12 tháng; so sánh CSV/Parquet trên cùng tháng; lưu cấu hình, thời gian, kích thước, số lần chạy và hạn chế. | Hoàn tất: 3 repetitions cho mỗi workload; 3 cặp CSV/projected-Parquet; kiểm tra aggregate PASS; 18/18 tests PASS. Chỉ là kết quả Spark local single-machine; xem `TEST_REPORT.md` và `PROGRESS.md`. |
-| 5. Dashboard và bằng chứng | Dashboard lấy dữ liệu Gold thật; kiểm tra trạng thái lỗi/rỗng; chụp ảnh từ ứng dụng đang chạy. | Chưa bắt đầu. |
-| 6. Tài liệu và báo cáo | README chạy sạch; test plan/report; báo cáo và slide tiếng Việt dựa trên số liệu đã lưu. | Chưa bắt đầu. |
-| 7. Git và bàn giao | Commit cục bộ theo milestone; rà secrets/file lớn; fresh-clone check. Không tạo GitHub repo/push nếu chưa được xác nhận. | Repo cục bộ đang track `origin/main`; Phase 2 đã merge tại `3a1cc03`; Phase 3 thay đổi trong phiên này chưa commit. Không tạo repo hoặc push. |
+| 5. Dashboard và bằng chứng | Dashboard lấy dữ liệu Gold thật; kiểm tra trạng thái lỗi/rỗng; chụp ảnh từ ứng dụng đang chạy. | Hoàn tất: Streamlit/DuckDB đọc 4 Gold datasets; schema/filter/empty/error cases đã kiểm tra; dashboard tests 5/5 PASS; regression 23 tests (18 PASS, 5 SKIP do dependencies riêng); app smoke-check đạt, screenshots tại `results/screenshots/`. |
+| 6. Tài liệu và báo cáo | Báo cáo tiếng Việt DOCX/PDF, slide PPTX, biểu đồ từ metrics đã xác minh; kiểm tra nội dung và render/layout. | Đã tạo DOCX (13 trang PDF) và PPTX (15 slide/PDF); cấu trúc, nội dung và PDF visual QA PASS. WPS đã mở DOCX nhưng mới kiểm tra một phần (**SAMPLE ONLY**); PPTX chưa mở, WPS PDF export chưa chạy. Phát hiện bảng nguồn bị tách trang không lặp header; Phase 6 chưa complete. |
+| 7. Git và bàn giao | Commit cục bộ theo milestone; rà secrets/file lớn; fresh-clone check. Không tạo GitHub repo/push nếu chưa được xác nhận. | Repo cục bộ đang track `origin/main`; Phase 2 đã merge tại `3a1cc03`; các thay đổi Phase 3–6 chưa commit. Không tạo repo hoặc push. |
 
 ## Quy tắc chuyển giai đoạn
 
@@ -58,6 +58,7 @@ Chỉ tạo thư mục khi có artifact thực tế cần lưu; raw và kết qu
 - Mỗi giai đoạn ghi lệnh thực chạy, log, trạng thái kiểm thử và commit phù hợp; số liệu chưa chạy phải ghi **NOT RUN**.
 - Nếu kiểm thử thất bại: lưu lỗi, xác định nguyên nhân, sửa nhỏ nhất, chạy lại lỗi và kiểm tra hồi quy liên quan.
 - Benchmark Spark được mô tả là local single-machine. Không suy diễn hiệu năng cụm nhiều node.
+- Dashboard chỉ truy vấn Gold aggregate đã xác minh; không mount raw/Silver và không hiển thị trip-level data.
 - Không tải raw data, secrets, reference archives hoặc dữ liệu cá nhân lên GitHub.
 
 ## Rủi ro cần theo dõi

@@ -119,7 +119,7 @@ All twelve months ran only after the January pilot passed. Full-year totals reco
 
 ## Not covered / remaining
 
-Dashboard smoke tests, multi-node behavior, final report and presentation are **NOT RUN**. Phase 5 has not started. All Phase 4 timings below are local single-machine observations; none is a distributed-scaling claim.
+Phase 5 dashboard checks and Phase 6 document checks are recorded below. Multi-node behavior is **NOT RUN**. All Phase 4 timings below are local single-machine observations; none is a distributed-scaling claim.
 
 ## Phase 4 — controlled experiments (complete)
 
@@ -161,4 +161,54 @@ The final regression suite passed **18/18 in 41.858 seconds**; see `results/logs
 2. The first CSV attempt failed because Spark CSV cannot serialize the Silver array-valued `quality_flags`; only demand-required columns are now projected. A subsequent three-pair run produced equal outputs but compared CSV projection bytes to the full Silver Parquet bytes. That result is archived as `phase4_format_comparison_attempt_2_superseded.json` and corresponding log, status **SUPERSEDED**. The final comparison stages the same projection in both formats and passed all three pairs.
 3. A missing `return` in the Spark configuration helper and an unreachable metrics validator were corrected. The final 18-test suite passes, and the final benchmark metrics include the captured runtime identifiers. Scaling elapsed/output observations were not altered when the static runtime identifiers were backfilled from a direct observation in the same running Spark container.
 
-All final temporary benchmark directories were cleaned. Dashboard, multi-node testing, final report and presentation remain **NOT RUN** and are not part of this phase.
+All final temporary benchmark directories were cleaned. Dashboard verification is recorded in Phase 5 below; Phase 6 artifact generation and remaining native-render verification are recorded in the following section.
+
+## Phase 5 — Dashboard and runtime evidence
+
+**Run date:** 2026-11-27
+
+**Runtime:** Docker Compose dashboard service, Streamlit 1.52.2, DuckDB 1.4.3; local-only port `127.0.0.1:8501`; service limit 1 CPU / 2 GiB. It mounts verified `data/gold/` read-only. The existing Spark service remained running with its unchanged 4 CPU / 8 GiB limits. No raw or Silver paths are mounted by the dashboard.
+
+### Implementation and real-data smoke check
+
+The app validates all four Gold schemas before querying Parquet: `demand_by_time`, `demand_by_pickup_zone`, `demand_by_dropoff_zone`, and `quality_summary`. Demand KPIs use `demand_by_time` alone to avoid double counting. Month/date/borough filters are applied in DuckDB, and zone results are aggregated and limited to the top 20 before returning to Streamlit. Quality remains monthly grain; the UI preserves NULL counts, shows rates and denominators, and warns that reason codes/anomaly flags may overlap. Drop-off demand is described as grouped by pickup time bucket, not drop-off time.
+
+Observed with the live app and real Gold data:
+
+- All four schemas validated. Full-year accepted demand KPI: **41,155,786**.
+- January demand query returned **2,963,736 accepted**; monthly quality showed **888 rejected**.
+- January top pickup zone: **JFK Airport (145,185 trips)**.
+- Month/date and borough/zone controls were exercised; the dashboard changed the displayed aggregates. A January selection with February-only dates showed the explicit empty state.
+- The app returned HTTP 200 from its health endpoint after rebuilding the image. No ETL or benchmark was run.
+
+### Test results and evidence
+
+- Dashboard helper tests: **5/5 PASS** (Parquet contract fixtures, filters, quality denominator/overlap semantics, empty state, and actionable missing/invalid Gold errors), `results/logs/phase5_dashboard_tests.log`.
+- Project regression command: **23 tests, 18 PASS, 5 SKIP**. The five dashboard cases are intentionally skipped in Spark because the service-specific DuckDB dependency is not installed there; they were run separately in the dashboard image. Evidence: `results/logs/phase5_regression_tests.log`.
+- Actual app screenshots: `results/screenshots/phase5_dashboard_overview.png` and `results/screenshots/phase5_dashboard_quality.png`.
+- Smoke query evidence: `results/logs/phase5_gold_dashboard_smoke.log`.
+
+The browser emitted non-fatal Vega-Lite version/empty-extent warnings during filter reruns; HTTP health, Gold queries, visible values, and the empty state remained functional. These warnings do not indicate missing Gold data.
+
+### Phase 6 — Report and presentation artifacts
+
+**Generation date:** 2026-11-27.
+
+Generated artifacts:
+
+- Editable report: `reports/bao_cao_ky_thuat_sic_nyc_taxi.docx`; companion PDF: `reports/bao_cao_ky_thuat_sic_nyc_taxi.pdf` (13 pages).
+- Editable presentation: `reports/presentation_sic_nyc_taxi.pptx` (15 slides); companion PDF: `reports/presentation_sic_nyc_taxi.pdf` (15 pages).
+- Charts: `reports/figures/`; dashboard screenshots embedded from the actual Phase 5 evidence under `results/screenshots/`.
+- Structural/content evidence: `reports/phase6_artifact_validation.json`; selected claim comparison across DOCX/PDF: `reports/phase6_cross_format_check.log`; visual PDF inspection: `reports/phase6_visual_qa.log`.
+
+The generator reads the saved Phase 2–4 metrics JSON and Phase 5 screenshots. Structural validation passed (DOCX: 156 paragraphs, 8 tables, 6 images; PPTX: 15 slides, 6 images, all shapes within slide bounds). Selected verified totals, benchmark scope, Gold pickup-time grain and license caveat were checked across the editable report and PDF. Earlier montage QA was performed on the PDFs before the WPS exports replaced them.
+
+**WPS review: SAMPLE ONLY for the report; PASS for the presentation slides.** WPS opened the 13-page DOCX. The cover, early pages and source-scope table break were viewed. The table's first row was configured to repeat and the repeated header was visible in the WPS-exported report PDF on page 5. All 15 PPTX slides were reviewed in WPS with no visible clipping.
+
+Both PDFs were exported from their editable source documents using WPS Microsoft Print to PDF. WPS showed 13/13 pages for the report and 15/15 for the presentation. Current exported PDF samples checked: report pages 1, 4, 5 and 13; presentation pages 1 and 15. No clipping was observed in inspected views. Full page-by-page DOCX review and full visual review of the current WPS-exported PDFs are **NOT RUN**; Phase 6 remains incomplete.
+
+No ETL, dashboard, or Phase 4 benchmark was rerun, and no Phase 1–5 data/metrics were changed for document generation. Spark and experiment results remain local single-machine observations; no distributed-scaling claim is made.
+
+### Remaining scope
+
+Phase 5 dashboard implementation and live verification remain complete. Phase 6 artifacts exist, presentation slides were reviewed and PDFs exported in WPS, but the report and current PDF exports still need full page-by-page review. Multi-node testing is **NOT RUN**. The dashboard does not read raw/trip-level rows.

@@ -16,3 +16,28 @@ services:
       PATH: /opt/spark/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     volumes:
       - .:/workspace
+
+  dashboard:
+    image: nyc-taxi-dashboard:local
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    working_dir: /app
+    command:
+      [
+        "streamlit",
+        "run",
+        "dashboard/app.py",
+        "--server.address=0.0.0.0",
+        "--server.port=8501",
+        "--server.headless=true"
+      ]
+    ports:
+      - "127.0.0.1:8501:8501"
+    cpus: 1.0
+    mem_limit: 2g
+    environment:
+      NYC_TAXI_GOLD_ROOT: /app/data/gold
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./data/gold:/app/data/gold:ro

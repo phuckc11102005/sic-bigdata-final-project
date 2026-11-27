@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-11-27 — Phase 6: report and presentation artifacts
+
+- Generated an editable Vietnamese technical report (DOCX + 13-page PDF), editable 15-slide presentation (PPTX + 15-page PDF), and evidence-derived charts under `reports/`.
+- Added structural/content validation and cross-format key-claim evidence; visually inspected rendered PDF montages and representative pages.
+- In WPS, enabled and confirmed repeat-header formatting for the source-scope table; reviewed all 15 presentation slides and exported both PDFs via Microsoft Print to PDF.
+- Sample-checked the current PDFs (report pages 1/4/5/13; presentation pages 1/15). Full report/PDF page-by-page review remains NOT RUN, so Phase 6 is still incomplete.
+
+## 2026-11-27 — Phase 5: Gold dashboard and runtime evidence
+
+- Added a separate Streamlit/DuckDB dashboard service that queries only verified Gold Parquet, with schema checks, Vietnamese demand/zone/quality views, and month/date/borough filters.
+- Mounted Gold read-only, exposed the service on localhost, and kept the existing Spark service and resource limits unchanged.
+- Added dashboard data/error-state tests and documented live Gold smoke checks, regression skips, runtime limits, and actual application screenshots.
+- Phase 5 is complete; Phase 6 artifacts are generated, but native Office render remains NOT RUN.
+
 ## 2026-11-26 — Phase 4: controlled experiments complete
 
 - Completed 1/3/6/12-month local Spark scaling workloads (three repetitions each) and three paired January CSV/projected-Parquet repetitions using only Silver accepted.

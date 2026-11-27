@@ -1,0 +1,1016 @@
+{
+  "overall": {
+    "total_trips": 41155786,
+    "active_days": 366,
+    "total_dist": 204804604.50999978,
+    "avg_dist": 4.976325917089757,
+    "avg_dur": 17.47412476826466,
+    "total_fare": 792867424.2800025,
+    "avg_fare": 19.265029327346646,
+    "total_tip": 136172226.5300005,
+    "avg_tip": 3.308701880459785,
+    "total_amount": 1145391078.710001,
+    "avg_total": 27.830620917068646,
+    "reported_passengers": 49447433
+  },
+  "monthly": [
+    {
+      "source_month": 1,
+      "trips": 2963736,
+      "days": 31,
+      "avg_trips_per_day": 95604.3870967742,
+      "avg_dist": 3.6530282757978463,
+      "avg_dur": 15.617573253263227,
+      "avg_fare": 18.16763413475424,
+      "avg_tip": 3.33657518753357,
+      "avg_total": 26.795211149036206
+    },
+    {
+      "source_month": 2,
+      "trips": 3006707,
+      "days": 29,
+      "avg_trips_per_day": 103679.55172413793,
+      "avg_dist": 3.8618377613781454,
+      "avg_dur": 15.986774512226622,
+      "avg_fare": 18.04670075268393,
+      "avg_tip": 3.3035149983021292,
+      "avg_total": 26.624884287028934
+    },
+    {
+      "source_month": 3,
+      "trips": 3581477,
+      "days": 31,
+      "avg_trips_per_day": 115531.51612903226,
+      "avg_dist": 4.518571265430436,
+      "avg_dur": 16.677766989243082,
+      "avg_fare": 18.68111773159513,
+      "avg_tip": 3.1915767433380107,
+      "avg_total": 27.120402616015696
+    },
+    {
+      "source_month": 4,
+      "trips": 3513191,
+      "days": 30,
+      "avg_trips_per_day": 117106.36666666667,
+      "avg_dist": 5.2852999367241935,
+      "avg_dur": 17.04923918170119,
+      "avg_fare": 18.96968405930677,
+      "avg_tip": 3.2309128737947894,
+      "avg_total": 27.493334956738753
+    },
+    {
+      "source_month": 5,
+      "trips": 3722653,
+      "days": 31,
+      "avg_trips_per_day": 120085.58064516129,
+      "avg_dist": 5.368581514312516,
+      "avg_dur": 18.028094775419593,
+      "avg_fare": 19.725243728061667,
+      "avg_tip": 3.3229423478363427,
+      "avg_total": 28.360899541268044
+    },
+    {
+      "source_month": 6,
+      "trips": 3538002,
+      "days": 30,
+      "avg_trips_per_day": 117933.4,
+      "avg_dist": 5.223635755434847,
+      "avg_dur": 17.578929152668636,
+      "avg_fare": 19.415996457887818,
+      "avg_tip": 3.253177262194877,
+      "avg_total": 27.92579507869131
+    },
+    {
+      "source_month": 7,
+      "trips": 3075787,
+      "days": 31,
+      "avg_trips_per_day": 99218.93548387097,
+      "avg_dist": 5.097816939209376,
+      "avg_dur": 17.230378880808935,
+      "avg_fare": 19.531816826067598,
+      "avg_tip": 3.264457490066773,
+      "avg_total": 28.085304522062135
+    },
+    {
+      "source_month": 8,
+      "trips": 2978114,
+      "days": 31,
+      "avg_trips_per_day": 96068.19354838709,
+      "avg_dist": 4.9465370566741225,
+      "avg_dur": 17.369113063950316,
+      "avg_fare": 19.719367975839752,
+      "avg_tip": 3.2651674247527134,
+      "avg_total": 28.27163353048271
+    },
+    {
+      "source_month": 9,
+      "trips": 3631820,
+      "days": 30,
+      "avg_trips_per_day": 121060.66666666667,
+      "avg_dist": 5.743221960339437,
+      "avg_dur": 18.6271728683323,
+      "avg_fare": 20.003430073627,
+      "avg_tip": 3.309937092146635,
+      "avg_total": 28.54007826103717
+    },
+    {
+      "source_month": 10,
+      "trips": 3832727,
+      "days": 31,
+      "avg_trips_per_day": 123636.35483870968,
+      "avg_dist": 5.124808357078395,
+      "avg_dur": 18.26985629726999,
+      "avg_fare": 19.71947870276176,
+      "avg_tip": 3.4256154638720675,
+      "avg_total": 28.429568596980666
+    },
+    {
+      "source_month": 11,
+      "trips": 3644458,
+      "days": 30,
+      "avg_trips_per_day": 121481.93333333333,
+      "avg_dist": 5.37103203000281,
+      "avg_dur": 17.808465625524203,
+      "avg_fare": 19.197064293236476,
+      "avg_tip": 3.3159531650522496,
+      "avg_total": 27.65194035985601
+    },
+    {
+      "source_month": 12,
+      "trips": 3667114,
+      "days": 31,
+      "avg_trips_per_day": 118294.0,
+      "avg_dist": 5.089168400546046,
+      "avg_dur": 18.699238365646654,
+      "avg_fare": 19.65978099399147,
+      "avg_tip": 3.460296513825314,
+      "avg_total": 28.319839388685445
+    }
+  ],
+  "hourly": [
+    {
+      "pickup_hour": 0,
+      "trips": 1191583,
+      "avg_dist": 4.368271291215135,
+      "avg_dur": 15.285022822581382
+    },
+    {
+      "pickup_hour": 1,
+      "trips": 773778,
+      "avg_dist": 4.260698404451924,
+      "avg_dur": 14.067239526927201
+    },
+    {
+      "pickup_hour": 2,
+      "trips": 504008,
+      "avg_dist": 3.4515377533689913,
+      "avg_dur": 13.071567680142644
+    },
+    {
+      "pickup_hour": 3,
+      "trips": 331668,
+      "avg_dist": 5.8846484737749805,
+      "avg_dur": 13.01746384939156
+    },
+    {
+      "pickup_hour": 4,
+      "trips": 243689,
+      "avg_dist": 10.333479024494347,
+      "avg_dur": 14.770565214952935
+    },
+    {
+      "pickup_hour": 5,
+      "trips": 264270,
+      "avg_dist": 20.517436939493695,
+      "avg_dur": 16.870401987865954
+    },
+    {
+      "pickup_hour": 6,
+      "trips": 586101,
+      "avg_dist": 13.761150262497424,
+      "avg_dur": 17.11462432811638
+    },
+    {
+      "pickup_hour": 7,
+      "trips": 1133481,
+      "avg_dist": 11.957507959992258,
+      "avg_dur": 16.4335395858716
+    },
+    {
+      "pickup_hour": 8,
+      "trips": 1562115,
+      "avg_dist": 7.00438805081573,
+      "avg_dur": 16.659736308359708
+    },
+    {
+      "pickup_hour": 9,
+      "trips": 1708611,
+      "avg_dist": 4.783463491690034,
+      "avg_dur": 16.783731463744513
+    },
+    {
+      "pickup_hour": 10,
+      "trips": 1831050,
+      "avg_dist": 4.422301439065016,
+      "avg_dur": 17.33000276708264
+    },
+    {
+      "pickup_hour": 11,
+      "trips": 1990667,
+      "avg_dist": 4.038736031691891,
+      "avg_dur": 17.87858708496532
+    },
+    {
+      "pickup_hour": 12,
+      "trips": 2178116,
+      "avg_dist": 4.106994508097826,
+      "avg_dur": 18.374404577166704
+    },
+    {
+      "pickup_hour": 13,
+      "trips": 2266239,
+      "avg_dist": 4.276975076326902,
+      "avg_dur": 19.02021547594937
+    },
+    {
+      "pickup_hour": 14,
+      "trips": 2431751,
+      "avg_dist": 5.085444850233431,
+      "avg_dur": 20.100607902152262
+    },
+    {
+      "pickup_hour": 15,
+      "trips": 2511277,
+      "avg_dist": 4.770264833389544,
+      "avg_dur": 20.610381398255413
+    },
+    {
+      "pickup_hour": 16,
+      "trips": 2560697,
+      "avg_dist": 4.6003024996709865,
+      "avg_dur": 20.56956439984893
+    },
+    {
+      "pickup_hour": 17,
+      "trips": 2812431,
+      "avg_dist": 4.33293716361397,
+      "avg_dur": 19.098596996690766
+    },
+    {
+      "pickup_hour": 18,
+      "trips": 2954934,
+      "avg_dist": 3.739079559814196,
+      "avg_dur": 17.139889644461324
+    },
+    {
+      "pickup_hour": 19,
+      "trips": 2597493,
+      "avg_dist": 4.265660665880528,
+      "avg_dur": 16.199837368827026
+    },
+    {
+      "pickup_hour": 20,
+      "trips": 2357692,
+      "avg_dist": 4.289213557156747,
+      "avg_dur": 15.742844951757913
+    },
+    {
+      "pickup_hour": 21,
+      "trips": 2405127,
+      "avg_dist": 4.4149545159153725,
+      "avg_dur": 15.569149286780574
+    },
+    {
+      "pickup_hour": 22,
+      "trips": 2227741,
+      "avg_dist": 4.382196117053104,
+      "avg_dur": 15.821797447129915
+    },
+    {
+      "pickup_hour": 23,
+      "trips": 1731267,
+      "avg_dist": 4.752250478984468,
+      "avg_dur": 16.01855026790591
+    }
+  ],
+  "weekday": [
+    {
+      "pickup_weekday": 1,
+      "trips": 5270516,
+      "day_count": 52,
+      "avg_trips_per_day": 101356.07692307692
+    },
+    {
+      "pickup_weekday": 2,
+      "trips": 5112032,
+      "day_count": 53,
+      "avg_trips_per_day": 96453.43396226416
+    },
+    {
+      "pickup_weekday": 3,
+      "trips": 5899527,
+      "day_count": 53,
+      "avg_trips_per_day": 111311.83018867925
+    },
+    {
+      "pickup_weekday": 4,
+      "trips": 6115862,
+      "day_count": 52,
+      "avg_trips_per_day": 117612.73076923077
+    },
+    {
+      "pickup_weekday": 5,
+      "trips": 6426027,
+      "day_count": 52,
+      "avg_trips_per_day": 123577.44230769231
+    },
+    {
+      "pickup_weekday": 6,
+      "trips": 6102085,
+      "day_count": 52,
+      "avg_trips_per_day": 117347.78846153847
+    },
+    {
+      "pickup_weekday": 7,
+      "trips": 6229737,
+      "day_count": 52,
+      "avg_trips_per_day": 119802.63461538461
+    }
+  ],
+  "pickup_boroughs": [
+    {
+      "borough": "Manhattan",
+      "trips": 36391670
+    },
+    {
+      "borough": "Queens",
+      "trips": 3885316
+    },
+    {
+      "borough": "Brooklyn",
+      "trips": 599510
+    },
+    {
+      "borough": "Bronx",
+      "trips": 126459
+    },
+    {
+      "borough": "Unknown",
+      "trips": 121391
+    },
+    {
+      "borough": "N/A",
+      "trips": 23681
+    },
+    {
+      "borough": "EWR",
+      "trips": 5930
+    },
+    {
+      "borough": "Staten Island",
+      "trips": 1829
+    }
+  ],
+  "top_pickup_zones": [
+    {
+      "pickup_location_id": 132,
+      "pickup_zone_name": "JFK Airport",
+      "pickup_borough": "Queens",
+      "trips": 1989281,
+      "avg_dist": 15.53563798679022,
+      "avg_dur": 43.28304821356731,
+      "avg_total": 76.53970941762368
+    },
+    {
+      "pickup_location_id": 237,
+      "pickup_zone_name": "Upper East Side South",
+      "pickup_borough": "Manhattan",
+      "trips": 1914988,
+      "avg_dist": 2.121170080439142,
+      "avg_dur": 12.668487278597395,
+      "avg_total": 20.45845529058155
+    },
+    {
+      "pickup_location_id": 161,
+      "pickup_zone_name": "Midtown Center",
+      "pickup_borough": "Manhattan",
+      "trips": 1914217,
+      "avg_dist": 2.855413842840191,
+      "avg_dur": 16.1482021804912,
+      "avg_total": 24.566348141302765
+    },
+    {
+      "pickup_location_id": 236,
+      "pickup_zone_name": "Upper East Side North",
+      "pickup_borough": "Manhattan",
+      "trips": 1729486,
+      "avg_dist": 2.9498090935688466,
+      "avg_dur": 12.757279609857115,
+      "avg_total": 20.761769410102133
+    },
+    {
+      "pickup_location_id": 162,
+      "pickup_zone_name": "Midtown East",
+      "pickup_borough": "Manhattan",
+      "trips": 1418503,
+      "avg_dist": 2.7803934076981096,
+      "avg_dur": 15.483560932428968,
+      "avg_total": 23.988204656599194
+    },
+    {
+      "pickup_location_id": 230,
+      "pickup_zone_name": "Times Sq/Theatre District",
+      "pickup_borough": "Manhattan",
+      "trips": 1390779,
+      "avg_dist": 3.4114538039473,
+      "avg_dur": 17.9879457723574,
+      "avg_total": 27.99239875638051
+    },
+    {
+      "pickup_location_id": 186,
+      "pickup_zone_name": "Penn Station/Madison Sq West",
+      "pickup_borough": "Manhattan",
+      "trips": 1361823,
+      "avg_dist": 2.5393806316973704,
+      "avg_dur": 17.73256791325552,
+      "avg_total": 24.831055827372655
+    },
+    {
+      "pickup_location_id": 142,
+      "pickup_zone_name": "Lincoln Square East",
+      "pickup_borough": "Manhattan",
+      "trips": 1314384,
+      "avg_dist": 2.840030447723031,
+      "avg_dur": 13.746446320101324,
+      "avg_total": 21.87452846352361
+    },
+    {
+      "pickup_location_id": 138,
+      "pickup_zone_name": "LaGuardia Airport",
+      "pickup_borough": "Queens",
+      "trips": 1295093,
+      "avg_dist": 9.614180448817164,
+      "avg_dur": 31.969489346839868,
+      "avg_total": 66.46098131948823
+    },
+    {
+      "pickup_location_id": 170,
+      "pickup_zone_name": "Murray Hill",
+      "pickup_borough": "Manhattan",
+      "trips": 1176269,
+      "avg_dist": 3.0539459001299756,
+      "avg_dur": 15.304619620738665,
+      "avg_total": 23.734245083395084
+    },
+    {
+      "pickup_location_id": 163,
+      "pickup_zone_name": "Midtown North",
+      "pickup_borough": "Manhattan",
+      "trips": 1169916,
+      "avg_dist": 2.78669606193949,
+      "avg_dur": 15.89668749722194,
+      "avg_total": 24.59494205566889
+    },
+    {
+      "pickup_location_id": 239,
+      "pickup_zone_name": "Upper West Side South",
+      "pickup_borough": "Manhattan",
+      "trips": 1141999,
+      "avg_dist": 4.005084592893697,
+      "avg_dur": 13.248193927198383,
+      "avg_total": 21.711289020393284
+    },
+    {
+      "pickup_location_id": 68,
+      "pickup_zone_name": "East Chelsea",
+      "pickup_borough": "Manhattan",
+      "trips": 1113571,
+      "avg_dist": 3.1133915484508763,
+      "avg_dur": 17.81405837616109,
+      "avg_total": 25.467483725779545
+    },
+    {
+      "pickup_location_id": 234,
+      "pickup_zone_name": "Union Sq",
+      "pickup_borough": "Manhattan",
+      "trips": 1105164,
+      "avg_dist": 2.8199183560087007,
+      "avg_dur": 14.747564660086585,
+      "avg_total": 22.363271188710456
+    },
+    {
+      "pickup_location_id": 48,
+      "pickup_zone_name": "Clinton East",
+      "pickup_borough": "Manhattan",
+      "trips": 1040436,
+      "avg_dist": 3.6615187671322356,
+      "avg_dur": 14.82209479167074,
+      "avg_total": 23.519757111441763
+    }
+  ],
+  "dropoff_boroughs": [
+    {
+      "borough": "Manhattan",
+      "trips": 36619502
+    },
+    {
+      "borough": "Queens",
+      "trips": 2132114
+    },
+    {
+      "borough": "Brooklyn",
+      "trips": 1666999
+    },
+    {
+      "borough": "Bronx",
+      "trips": 255513
+    },
+    {
+      "borough": "N/A",
+      "trips": 183890
+    },
+    {
+      "borough": "Unknown",
+      "trips": 176048
+    },
+    {
+      "borough": "EWR",
+      "trips": 111879
+    },
+    {
+      "borough": "Staten Island",
+      "trips": 9841
+    }
+  ],
+  "top_dropoff_zones": [
+    {
+      "dropoff_location_id": 236,
+      "dropoff_zone_name": "Upper East Side North",
+      "dropoff_borough": "Manhattan",
+      "trips": 1793088,
+      "avg_dist": 2.659435950717422,
+      "avg_dur": 12.761109698278428,
+      "avg_total": 21.445776855346764
+    },
+    {
+      "dropoff_location_id": 237,
+      "dropoff_zone_name": "Upper East Side South",
+      "dropoff_borough": "Manhattan",
+      "trips": 1723732,
+      "avg_dist": 2.5885811599482866,
+      "avg_dur": 12.740708145659157,
+      "avg_total": 20.466753085746532
+    },
+    {
+      "dropoff_location_id": 161,
+      "dropoff_zone_name": "Midtown Center",
+      "dropoff_borough": "Manhattan",
+      "trips": 1539839,
+      "avg_dist": 3.158969775411582,
+      "avg_dur": 16.612045122899247,
+      "avg_total": 24.484822776926706
+    },
+    {
+      "dropoff_location_id": 230,
+      "dropoff_zone_name": "Times Sq/Theatre District",
+      "dropoff_borough": "Manhattan",
+      "trips": 1310908,
+      "avg_dist": 4.626817923149454,
+      "avg_dur": 21.478903986142868,
+      "avg_total": 30.749519439960814
+    },
+    {
+      "dropoff_location_id": 170,
+      "dropoff_zone_name": "Murray Hill",
+      "dropoff_borough": "Manhattan",
+      "trips": 1212784,
+      "avg_dist": 3.424279937730044,
+      "avg_dur": 14.838378873182169,
+      "avg_total": 23.677000430414687
+    },
+    {
+      "dropoff_location_id": 162,
+      "dropoff_zone_name": "Midtown East",
+      "dropoff_borough": "Manhattan",
+      "trips": 1183311,
+      "avg_dist": 4.3041001309039,
+      "avg_dur": 15.083889202979282,
+      "avg_total": 23.88138276412529
+    },
+    {
+      "dropoff_location_id": 142,
+      "dropoff_zone_name": "Lincoln Square East",
+      "dropoff_borough": "Manhattan",
+      "trips": 1141571,
+      "avg_dist": 3.271624349252032,
+      "avg_dur": 14.416416207723099,
+      "avg_total": 22.736402956977656
+    },
+    {
+      "dropoff_location_id": 239,
+      "dropoff_zone_name": "Upper West Side South",
+      "dropoff_borough": "Manhattan",
+      "trips": 1131480,
+      "avg_dist": 3.322221541697602,
+      "avg_dur": 14.33054478794737,
+      "avg_total": 24.09193453706654
+    },
+    {
+      "dropoff_location_id": 68,
+      "dropoff_zone_name": "East Chelsea",
+      "dropoff_borough": "Manhattan",
+      "trips": 1075628,
+      "avg_dist": 3.96482608299525,
+      "avg_dur": 15.775514304201858,
+      "avg_total": 24.2288097093047
+    },
+    {
+      "dropoff_location_id": 141,
+      "dropoff_zone_name": "Lenox Hill West",
+      "dropoff_borough": "Manhattan",
+      "trips": 1061245,
+      "avg_dist": 3.1572817586890745,
+      "avg_dur": 13.385216765842664,
+      "avg_total": 22.496205164688654
+    },
+    {
+      "dropoff_location_id": 163,
+      "dropoff_zone_name": "Midtown North",
+      "dropoff_borough": "Manhattan",
+      "trips": 1018801,
+      "avg_dist": 3.5358994543586015,
+      "avg_dur": 17.200017177054214,
+      "avg_total": 25.494127528339725
+    },
+    {
+      "dropoff_location_id": 48,
+      "dropoff_zone_name": "Clinton East",
+      "dropoff_borough": "Manhattan",
+      "trips": 1002615,
+      "avg_dist": 3.8312067543374004,
+      "avg_dur": 18.15541575446877,
+      "avg_total": 26.345797928417145
+    },
+    {
+      "dropoff_location_id": 234,
+      "dropoff_zone_name": "Union Sq",
+      "dropoff_borough": "Manhattan",
+      "trips": 974914,
+      "avg_dist": 3.0112844312421387,
+      "avg_dur": 13.90761863781489,
+      "avg_total": 22.10098434323441
+    },
+    {
+      "dropoff_location_id": 186,
+      "dropoff_zone_name": "Penn Station/Madison Sq West",
+      "dropoff_borough": "Manhattan",
+      "trips": 909332,
+      "avg_dist": 3.916408539455339,
+      "avg_dur": 15.614214408672192,
+      "avg_total": 23.140062837335442
+    },
+    {
+      "dropoff_location_id": 164,
+      "dropoff_zone_name": "Midtown South",
+      "dropoff_borough": "Manhattan",
+      "trips": 897438,
+      "avg_dist": 4.288254063233341,
+      "avg_dur": 17.276880742736527,
+      "avg_total": 27.072288224924772
+    }
+  ],
+  "monthly_quality": [
+    {
+      "source_month": 1,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 140051,
+      "denominator_count": 2963736,
+      "record_rate": 0.04725488370084245
+    },
+    {
+      "source_month": 1,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 2963736,
+      "denominator_count": 2964624,
+      "record_rate": 0.9997004679176853
+    },
+    {
+      "source_month": 1,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 888,
+      "denominator_count": 2964624,
+      "record_rate": 0.0002995320823146544
+    },
+    {
+      "source_month": 2,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 185547,
+      "denominator_count": 3006707,
+      "record_rate": 0.06171103469676294
+    },
+    {
+      "source_month": 2,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3006707,
+      "denominator_count": 3007526,
+      "record_rate": 0.9997276831521988
+    },
+    {
+      "source_month": 2,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 819,
+      "denominator_count": 3007526,
+      "record_rate": 0.00027231684780114953
+    },
+    {
+      "source_month": 3,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 425926,
+      "denominator_count": 3581477,
+      "record_rate": 0.11892467828217242
+    },
+    {
+      "source_month": 3,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3581477,
+      "denominator_count": 3582628,
+      "record_rate": 0.9996787274592841
+    },
+    {
+      "source_month": 3,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1151,
+      "denominator_count": 3582628,
+      "record_rate": 0.00032127254071592136
+    },
+    {
+      "source_month": 4,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 408380,
+      "denominator_count": 3513191,
+      "record_rate": 0.11624190088156323
+    },
+    {
+      "source_month": 4,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3513191,
+      "denominator_count": 3514289,
+      "record_rate": 0.9996875612677273
+    },
+    {
+      "source_month": 4,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1098,
+      "denominator_count": 3514289,
+      "record_rate": 0.00031243873227273
+    },
+    {
+      "source_month": 5,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 404536,
+      "denominator_count": 3722653,
+      "record_rate": 0.10866873705392364
+    },
+    {
+      "source_month": 5,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3722653,
+      "denominator_count": 3723833,
+      "record_rate": 0.9996831222023115
+    },
+    {
+      "source_month": 5,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1180,
+      "denominator_count": 3723833,
+      "record_rate": 0.0003168777976885644
+    },
+    {
+      "source_month": 6,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 410691,
+      "denominator_count": 3538002,
+      "record_rate": 0.1160799230752272
+    },
+    {
+      "source_month": 6,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3538002,
+      "denominator_count": 3539193,
+      "record_rate": 0.9996634826074757
+    },
+    {
+      "source_month": 6,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1191,
+      "denominator_count": 3539193,
+      "record_rate": 0.00033651739252422796
+    },
+    {
+      "source_month": 7,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 278919,
+      "denominator_count": 3075787,
+      "record_rate": 0.09068215711946244
+    },
+    {
+      "source_month": 7,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3075787,
+      "denominator_count": 3076903,
+      "record_rate": 0.9996372976333671
+    },
+    {
+      "source_month": 7,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1116,
+      "denominator_count": 3076903,
+      "record_rate": 0.0003627023666329423
+    },
+    {
+      "source_month": 8,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 258613,
+      "denominator_count": 2978114,
+      "record_rate": 0.08683784435384273
+    },
+    {
+      "source_month": 8,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 2978114,
+      "denominator_count": 2979183,
+      "record_rate": 0.9996411767924294
+    },
+    {
+      "source_month": 8,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1069,
+      "denominator_count": 2979183,
+      "record_rate": 0.0003588232075706662
+    },
+    {
+      "source_month": 9,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 483614,
+      "denominator_count": 3631820,
+      "record_rate": 0.13316023371202318
+    },
+    {
+      "source_month": 9,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3631820,
+      "denominator_count": 3633030,
+      "record_rate": 0.9996669446715276
+    },
+    {
+      "source_month": 9,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1210,
+      "denominator_count": 3633030,
+      "record_rate": 0.000333055328472377
+    },
+    {
+      "source_month": 10,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 393803,
+      "denominator_count": 3832727,
+      "record_rate": 0.10274746936058843
+    },
+    {
+      "source_month": 10,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3832727,
+      "denominator_count": 3833771,
+      "record_rate": 0.9997276832653802
+    },
+    {
+      "source_month": 10,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1044,
+      "denominator_count": 3833771,
+      "record_rate": 0.00027231673461977776
+    },
+    {
+      "source_month": 11,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 373415,
+      "denominator_count": 3644458,
+      "record_rate": 0.1024610518216975
+    },
+    {
+      "source_month": 11,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3644458,
+      "denominator_count": 3646369,
+      "record_rate": 0.9994759170012689
+    },
+    {
+      "source_month": 11,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1911,
+      "denominator_count": 3646369,
+      "record_rate": 0.0005240829987310664
+    },
+    {
+      "source_month": 12,
+      "quality_category": "accepted_null_values",
+      "quality_code": "passenger_count",
+      "record_count": 326143,
+      "denominator_count": 3667114,
+      "record_rate": 0.08893724056574188
+    },
+    {
+      "source_month": 12,
+      "quality_category": "accepted_records",
+      "quality_code": "ALL_ACCEPTED",
+      "record_count": 3667114,
+      "denominator_count": 3668371,
+      "record_rate": 0.9996573410922723
+    },
+    {
+      "source_month": 12,
+      "quality_category": "rejected_records",
+      "quality_code": "ALL_REJECTED",
+      "record_count": 1257,
+      "denominator_count": 3668371,
+      "record_rate": 0.000342658907727708
+    }
+  ],
+  "top_days": [
+    {
+      "date": "2024-12-13",
+      "trips": 159805
+    },
+    {
+      "date": "2024-12-14",
+      "trips": 159121
+    },
+    {
+      "date": "2024-12-12",
+      "trips": 156769
+    },
+    {
+      "date": "2024-11-21",
+      "trips": 153108
+    },
+    {
+      "date": "2024-11-22",
+      "trips": 149977
+    }
+  ],
+  "lowest_days": [
+    {
+      "date": "2024-12-25",
+      "trips": 54755
+    },
+    {
+      "date": "2024-07-04",
+      "trips": 61799
+    },
+    {
+      "date": "2024-01-07",
+      "trips": 67528
+    },
+    {
+      "date": "2024-02-13",
+      "trips": 69058
+    },
+    {
+      "date": "2024-05-27",
+      "trips": 72558
+    }
+  ]
+}

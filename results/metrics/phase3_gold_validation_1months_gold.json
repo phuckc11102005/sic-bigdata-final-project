@@ -1,5 +1,5 @@
 {
-  "elapsed_seconds": 10.795,
+  "elapsed_seconds": 8.931,
   "engine": "Apache Spark local[4]",
   "months": [
     {
@@ -11,6 +11,7 @@
         "demand_by_pickup_zone_reconciles": true,
         "demand_by_time_reconciles": true,
         "demand_schemas_match_contract": true,
+        "quality_rates_reconcile": true,
         "quality_schema_matches_contract": true,
         "quality_totals_reconcile": true,
         "rejection_reason_counts_reconcile": true
@@ -33,5 +34,5 @@
   ],
   "passed": true,
   "source": "Silver and Gold Parquet reread",
-  "validated_at_utc": "2026-11-26T11:04:53.465851+00:00"
+  "validated_at_utc": "2026-11-27T02:36:30.327975+00:00"
 }
